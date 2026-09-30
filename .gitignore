@@ -25,3 +25,6 @@ tmp-*/
 /paper/*.log
 /paper/*.out
 /output/
+
+/experiments/entropy-reduction/results/tests-linear.log
+/experiments/entropy-reduction/results/check-linear.log

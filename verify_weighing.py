@@ -35,22 +35,22 @@ def main():
     rows = read_matrix(path)
     m, n = len(rows), len(rows[0])
 
-    # column i as an m-vector; accumulate subset sums over all 2^n subsets
+    # column i as an m-vector; accumulate subset sums and stop at the first
+    # collision instead of materializing a certificate that is already known
+    # to be invalid.
     cols = [[rows[j][i] for j in range(m)] for i in range(n)]
-    seen = {}
-    sums = [tuple([0] * m)]
+    seen = {tuple([0] * m): 0}
     for i, c in enumerate(cols):
-        nxt = []
-        for s in sums:
-            nxt.append(tuple(s[j] + c[j] for j in range(m)))
-        sums = sums + nxt
-    for idx, s in enumerate(sums):
-        if s in seen:
-            print(f"INVALID: subsets {seen[s]:0{n}b} and {idx:0{n}b} share the sum {s}")
-            return 1
-        seen[s] = idx
+        prior = list(seen.items())
+        bit = 1 << i
+        for s, mask in prior:
+            candidate = tuple(s[j] + c[j] for j in range(m))
+            if candidate in seen:
+                print(f"INVALID: subsets {seen[candidate]:0{n}b} and {mask | bit:0{n}b} share the sum {candidate}")
+                return 1
+            seen[candidate] = mask | bit
 
-    print(f"VALID certificate: M({n}) <= {m}  ({len(sums)} subset sums, all distinct)")
+    print(f"VALID certificate: M({n}) <= {m}  ({len(seen)} subset sums, all distinct)")
     return 0
 
 

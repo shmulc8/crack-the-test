@@ -9,11 +9,14 @@ archival checklist: [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
 
 ## 1. An exact value: β(Q₁₄) = 9
 
-[OEIS A303735](https://oeis.org/A303735) gives β(Q_n) for n ≤ 13 —
-`1,2,3,4,4,5,6,6,7,7,8,8,8` — and is tagged `hard,more`. Mladenović et al. (2012)
+[OEIS A303735](https://oeis.org/A303735) now gives β(Q_n) for n ≤ 15.
+Before this work, its entries through n = 13 were
+`1,2,3,4,4,5,6,6,7,7,8,8,8`; it is tagged `hard,more`. Mladenović et al. (2012)
 *conjectured* 8, 8, 8, 9, 9, 10, 10 for n = 11…17 from an approximation
 algorithm; Victor S. Miller confirmed the first three of those in 2023 with a
-MaxSAT solver. This repo proves the fourth:
+MaxSAT solver. This repo proves the fourth and supplies the matching n = 15
+certificate.
+The n = 14 and n = 15 entries were added to OEIS in September 2026:
 
 | | result |
 |---|---|
@@ -66,15 +69,27 @@ exactly and whose runtime is comparable.
 
 ## 2. Three improved upper bounds
 
-| n  | best published | this repo | certificate |
-|----|----------------|-----------|-------------|
-| 24 | 14 (Hertz 2020; Lu–Ye 2022) | **β(Q₂₄) ≤ 13** | [`matrices/beta_Q24_le_13.txt`](matrices/beta_Q24_le_13.txt) |
-| 26 | 15 (Hertz 2020; Lu–Ye 2022) | **β(Q₂₆) ≤ 14** | [`matrices/beta_Q26_le_14.txt`](matrices/beta_Q26_le_14.txt) |
-| 29 | 16 (Nikolić et al. 2017; Lu–Ye 2022) | **β(Q₂₉) ≤ 15** | [`matrices/beta_Q29_le_15.txt`](matrices/beta_Q29_le_15.txt) |
+<!-- CURRENT_RESULTS:BEGIN -->
+As of **2026-09-30**. Exact β(Q_n) for n=1..15: `[1, 2, 3, 4, 4, 5, 6, 6, 7, 7, 8, 8, 8, 9, 9]` (index n starts at 1).
+
+The following are certificate-backed upper bounds; each gives a strategy using q fixed landmark queries and one deduced final submission (q+1 attempts). Their optimality is not established:
+
+| n | previous published bound | certified statement | certificate | guaranteed attempts |
+|---:|---|---|---|---:|
+| 24 | 14 (Hertz 2020; Lu–Ye 2022) | `beta(Q_24) <= 13` | [`matrices/beta_Q24_le_13.txt`](matrices/beta_Q24_le_13.txt) | 14 |
+| 26 | 15 (Hertz 2020; Lu–Ye 2022) | `beta(Q_26) <= 14` | [`matrices/beta_Q26_le_14.txt`](matrices/beta_Q26_le_14.txt) | 15 |
+| 29 | 16 (Nikolić et al. 2017; Lu–Ye 2022) | `beta(Q_29) <= 15` | [`matrices/beta_Q29_le_15.txt`](matrices/beta_Q29_le_15.txt) | 16 |
+
+`M(14) = 8` is exact; its certificate is [`matrices/M14_le_8.txt`](matrices/M14_le_8.txt).
+
+`E(9)` remains **unresolved**: whether E(9) <= 15.
+<!-- CURRENT_RESULTS:END -->
 
 In riddle form: a score-only true/false test with 24 / 26 / 29 questions can be
-guaranteed perfect in **14 / 15 / 16** attempts — one fewer than previously known
-in each case. Interactive demo: **https://crack-the-test.netlify.app**
+guaranteed perfect in **14 / 15 / 16** attempts using fixed landmark queries
+followed by the deduced perfect submission — one fewer than the cited published construction in each case.
+These are guarantees, not claims of optimality among adaptive strategies.
+Interactive demo: **https://crack-the-test.netlify.app**
 
 ## Why a sign matrix is a certificate
 
@@ -93,6 +108,10 @@ nonexistence computation. Hence β(Q_n) = min { q : a q×n detecting matrix
 exists }, which is exactly what [`enumerate/`](enumerate/) decides.
 
 ## Verify it yourself
+
+Current result metadata lives in [`results.json`](results.json). Run
+`python3 sync_results.py --check` to check the summary above, or `--write`
+after updating the metadata. The certificate checks below verify the mathematics.
 
 Every upper-bound certificate in `matrices/` reduces to one finite check — the
 matrix has no nonzero ternary kernel vector — done exhaustively by
@@ -114,8 +133,9 @@ Expected output ends with `VALID certificate: beta(Q_n) <= q`.
 M(14) weighing certificate, and requires both kinds of deliberately broken
 certificate plus an empty matrix to be rejected.
 
-For the exact value, `enumerate/ladder.sh` reproduces every published term of
-A303735 and then settles 8×14.
+For the lower bound, `enumerate/ladder.sh` checks the negative and positive
+ladder instances for n = 4…13 and then settles 8×14. The 9×15 certificate
+and column deletion supply the remaining upper bounds for n = 14, 15.
 
 ## How the results were found
 
@@ -127,8 +147,9 @@ Details in [`enumerate/README.md`](enumerate/README.md).
 
 **The upper bounds** came from simulated annealing over ±1 sign matrices, scored
 by exact ternary-kernel size (millions of candidates over ~10 CPU-days). The
-15×29 fell to annealing directly. The other two came from a cheaper trick — good
-matrices contain smaller good ones: the 14×26 turned up inside a random
+15×29 fell to annealing directly. The other two came from a cheaper trick —
+deleting columns preserves detection, while row/column slices must be checked
+again: the 14×26 turned up inside a random
 row/column slice of an already-solved 15×29, and the 13×24 came from
 industrializing that observation, slicing many 13×23 children and scanning all
 2¹³ candidate extension columns for each; two independent slices extended by the

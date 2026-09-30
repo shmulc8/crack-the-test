@@ -141,8 +141,9 @@ emits exactly that set for the complete `3x4`, `4x4`, and `5x6` instances.
 
 The flag is left off the decisive `beta(Q14)`/`beta(Q15)` runs by choice, not
 distrust: those verdicts are already reachable with the smaller stabilizer and
-are cross-checked by the independent Rust enumerator, which implements no
-pivoting. Keeping the headline results on the minimal-symmetry path means their
+are cross-checked by the separate Rust enumerator, also run with pivoting
+disabled. The current Rust implementation supports `--pivots` as well.
+Keeping the headline results on the minimal-symmetry path means their
 soundness rides on the simplest canonicalization and stays reproducible by a
 second, independent implementation. Row pivoting earns its place on the open
 cases where the baseline does not finish in reach -- such as the `q=9, n=16`
@@ -187,8 +188,10 @@ branch is assigned to exactly one part. Assignment occurs before canonical
 testing of the child. A noncanonical child is soundly rejected by its assigned
 part; a canonical child is explored by exactly that part.
 
-This argument depends on all processes reaching the same split frontier. The
-recorded node counts through depth 6 are identical:
+This argument depends on all processes reaching the same split frontier.
+Matching counts alone cannot prove frontier identity or coverage: a shared
+omission can leave the counts equal. The recorded node counts through depth 6
+are identical:
 
     0, 1, 6, 18, 143, 1082, 11364
 

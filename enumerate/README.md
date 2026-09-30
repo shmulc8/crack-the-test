@@ -86,7 +86,7 @@ The technique is classical; the new value of a(14) is the result.
 ## Reproducing
 
 ```sh
-./ladder.sh                       # every published term, plus 8x14
+./ladder.sh                       # n=4..13 ladder controls, plus 8x14
 cc -O3 -o enum enum.c
 ./enum 7 11 --maxsol 1            # ~2 s   -> no matrix exists
 ./enum 8 13 --maxsol 1            # instant -> matrix exists
@@ -185,7 +185,7 @@ nonexistence proof; a full verdict still requires every frontier unit.
 ## Independent checks
 
 - The identical machinery, same flags, **does** find matrices for 8×11, 8×12 and
-  8×13 in every part — so the work-splitting is not silently dropping branches.
+  8×13 in every part, checking that splitting retains these known positive cases.
 - β(Q₁₁), β(Q₁₂), β(Q₁₃) reproduce A303735, i.e. an outside computation by a
   different author using a different method (MaxSAT).
 - The 8×13 output agrees with Brendan McKay's independently computed 2014
@@ -196,5 +196,7 @@ nonexistence proof; a full verdict still requires every frontier unit.
 - `verify_extensions.py` rebuilds supplied 8×13 matrices from scratch in Python
   and tries all 128 possible extension columns. The recorded run is explicitly
   a 40-class sample, so it is a positive control rather than a second exhaustive
-  proof. The script only prints an exhaustive conclusion when invoked with an
-  exact `--expect-complete COUNT` assertion.
+  proof. `--expect-complete COUNT` checks the supplied record count and rejects
+  duplicate representatives; its conclusion remains conditional on independent
+  evidence that the supplied classification covers every orbit. A count alone
+  cannot establish coverage or detect classes lost through pruning.

@@ -8,9 +8,11 @@ broken_27=$(mktemp "${TMPDIR:-/tmp}/crack-broken-27.XXXXXX")
 empty_matrix=$(mktemp "${TMPDIR:-/tmp}/crack-empty.XXXXXX")
 enum_bin=$(mktemp "${TMPDIR:-/tmp}/crack-enum.XXXXXX")
 sample_log=$(mktemp "${TMPDIR:-/tmp}/crack-sample.XXXXXX")
+duplicate_log=$(mktemp "${TMPDIR:-/tmp}/crack-duplicate.XXXXXX")
 sa_bin=$(mktemp "${TMPDIR:-/tmp}/crack-sa.XXXXXX")
 frontier_dir=$(mktemp -d "${TMPDIR:-/tmp}/crack-frontier.XXXXXX")
-trap 'rm -f "$verify_bin" "$broken_m14" "$broken_27" "$empty_matrix" "$enum_bin" "$sample_log" "$sa_bin"; rm -rf "$frontier_dir"' EXIT HUP INT TERM
+trap 'rm -f "$verify_bin" "$broken_m14" "$broken_27" "$empty_matrix" "$enum_bin" "$sample_log" "$duplicate_log" "$sa_bin"; rm -rf "$frontier_dir"' EXIT HUP INT TERM
+python3 sync_results.py --check
 cc -O2 -o "$verify_bin" verify.c
 JS="bun"; command -v bun >/dev/null || JS="node"
 
@@ -22,6 +24,19 @@ for m in matrices/beta_Q15_le_9.txt matrices/beta_Q24_le_13.txt \
   "$JS" verify.js "$m" >"$sample_log"
   tail -1 "$sample_log"
 done
+
+echo "== exact kernel multiplicity control (1x6 all-plus matrix)"
+printf '%s\n' '++++++' >"$empty_matrix"
+if "$JS" verify.js "$empty_matrix" >"$sample_log"; then
+  echo "FAIL: JS verifier accepted an all-plus 1x6 matrix"; exit 1
+else
+  status=$?
+  [ "$status" -eq 1 ] || { echo "FAIL: JS verifier crashed on multiplicity control"; exit 1; }
+fi
+# Independently enumerating ternary vectors gives 141 zero-sum assignments,
+# including the all-zero vector: the checker must report exactly 140.
+grep -q '^nonzero ternary kernel vectors: 140$' "$sample_log"
+: >"$empty_matrix"
 
 echo "== matrices/M14_le_8.txt (weighing certificate for M(14) <= 8)"
 python3 verify_weighing.py matrices/M14_le_8.txt
@@ -54,6 +69,23 @@ printf '%s\n' "$extension_output" | grep -q '^SAMPLE PASS:'
 if python3 enumerate/verify_extensions.py "$sample_log" 8 13 --expect-complete 2 >/dev/null 2>&1; then
   echo "FAIL: extension checker accepted an incomplete classification"; exit 1
 fi
+printf '%s\n' \
+  'SOLUTION #1: types 0 1 2 5' \
+  'SOLUTION #2: types 0 1 2 5' \
+  'SOLUTION #3: types 0 1 2 5' \
+  'SOLUTION #4: types 0 1 2 5' >"$duplicate_log"
+if python3 enumerate/verify_extensions.py "$duplicate_log" 4 4 --expect-complete 4 >/dev/null 2>&1; then
+  echo "FAIL: extension checker accepted duplicate representatives as a complete classification"; exit 1
+fi
+printf '%s\n' 'SOLUTION #1: types 0 1 2 5' >"$duplicate_log"
+python3 enumerate/verify_extensions.py "$duplicate_log" 4 4 --expect-complete 1 >"$sample_log"
+grep -q '^CONDITIONAL PASS:' "$sample_log"
+printf '%s\n' 'SOLUTION damaged' >>"$duplicate_log"
+if python3 enumerate/verify_extensions.py "$duplicate_log" 4 4 >/dev/null 2>&1; then
+  echo "FAIL: extension checker silently ignored a malformed solution line"; exit 1
+fi
+"$enum_bin" 4 5 --maxsol 1 --report 99999 >"$sample_log"
+grep -q '^solutions found: 1$' "$sample_log"
 echo "enumerator and extension checker controls passed"
 echo "== q=9 packing, known-positive prefix, and frontier-driver controls"
 q9_control=$(python3 enumerate/q9_positive_control.py matrices/beta_Q15_le_9.txt)

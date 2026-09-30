@@ -22,8 +22,8 @@ such that no nonzero z ∈ {−1,0,1}ⁿ has Wz = 0. See the root README for why
 | β(Q₁₁) = β(Q₁₂) = β(Q₁₃) = 8 | reproduced | agrees with OEIS A303735 (Miller, MaxSAT, 2023) |
 
 β(Q₁₄) = 9 confirms the value Mladenović et al. (2012) predicted from an
-approximation algorithm and extends the exact values in A303735, which stop at
-n = 13.
+approximation algorithm and extended the previously known exact values through
+n = 13. A303735 now includes this work's n = 14 and n = 15 entries.
 
 ---
 
@@ -190,8 +190,8 @@ of the search. The lower bound inherits whatever confidence 8×14 carries.
 ## 5. Open
 
 - **a(16) of A303735.** The conjecture is 10, i.e. no 9×16 detecting matrix.
-  This needs q = 9, which the current code does not support: the 64-bit packing
-  uses 8 bits × 8 coordinates and would have to become 7 bits × 9. The search is
+  The current C code supports q = 9 using 7 bits × 9 coordinates in a
+  64-bit word, with known-positive controls and a frontier driver. The search is
   also substantially larger (256 column types instead of 128). Earlier
   exploratory extrapolations varied by more than an order of magnitude, so no
   compute estimate is claimed here without a reproducible q = 9 benchmark.
@@ -207,10 +207,11 @@ of the search. The lower bound inherits whatever confidence 8×14 carries.
 - **Optimisations left on the table**, if a bigger case is attempted: replacing
   the brute-force permutation loop in the canonicity test with partition
   refinement (nauty-style) would allow canonicalising at the depths where the
-  nodes actually are (11–12), and there is an additional symmetry of up to 8×
-  from the freedom of *which* row is normalised to all +1 — permuting another row
-  into position 0 and renormalising is not a bit-permutation-plus-XOR, so it lies
-  outside the group currently used.
+  nodes actually are (11–12). Optional row-pivot symmetry is now implemented
+  in C and Rust
+  (`--pivots`). The historical decisive run left pivoting disabled. Benchmark
+  pivoting and canonicalization depth on the same complete frontier before
+  choosing a configuration for a larger case.
 - **Upper bounds beyond n = 29.** Recomputing the Nikolić dynamic-programming
   cascade with our three improved seeds yields nothing new: the Lu–Ye bound
   dominates every path for n > 29.

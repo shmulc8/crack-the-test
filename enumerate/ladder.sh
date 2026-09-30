@@ -1,5 +1,5 @@
 #!/bin/bash
-# Reproduce every published term of OEIS A303735 and the new 8x14 result.
+# Check n=4..13 positive/negative ladder instances and the 8x14 lower bound.
 set -euo pipefail
 cd "$(dirname "$0")"
 

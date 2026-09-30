@@ -41,9 +41,10 @@ A 60-second 7x11 run still returned UNKNOWN (506,315 visited states, 1,030
 linear rejections). A 30-second 8x14 run also returned UNKNOWN (108,314
 visited states, 73 linear rejections), conditional on the existing E(7)<=10
 bound. These runs do not demonstrate a speedup on the larger cases.
-See `results/linear-*.json.gz`, `results/check-linear.log`, and
-`results/tests-linear.log`. Ten tests pass, including complete small-instance
+See `results/linear-*.json.gz`. Regenerate the certificate-chain check and
+the ten tests with the commands below; they include complete small-instance
 comparisons, positive controls, and corrupted/scaled linear witnesses.
+Disposable console logs are not retained as proof artifacts.
 
 ## What works
 

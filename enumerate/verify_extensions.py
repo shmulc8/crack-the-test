@@ -6,14 +6,18 @@ detecting matrix leaves an 8x13 detecting matrix (a subset of a set with
 distinct subset sums still has distinct subset sums). So if EVERY 8x13
 detecting matrix — up to symmetry — admits no 14th column, no 8x14 exists.
 
-This script takes the classification produced by
+This script takes a classification produced by
     enum3 8 13 --maxsol <big> --canondepth 13
 (one "SOLUTION #k: types ..." line per isomorphism class), rebuilds each class
 from scratch, re-verifies that it really is detecting, then tries all 2^(q-1)
 column types as a 14th column.
 
-Sharing no code with the C search, this is a genuine second opinion: it would
-catch a bug in the C incremental test, the packing, or the pruning.
+Sharing no code with the C search, this checks detectingness and extensions
+using independent arithmetic on the supplied representatives. It cannot
+detect classes omitted by the C search or its pruning. The
+``--expect-complete`` count is only a consistency check; it does not establish
+that the supplied representatives cover every class. A nonexistence claim
+therefore remains conditional on an independently established classification.
 
 usage: verify_extensions.py <classification.log> [q] [n]
 """
@@ -24,7 +28,7 @@ parser.add_argument("classification_log")
 parser.add_argument("q", nargs="?", type=int, default=8)
 parser.add_argument("n", nargs="?", type=int, default=13)
 parser.add_argument("--expect-complete", type=int, metavar="COUNT",
-                    help="assert the exact class count before making an exhaustive conclusion")
+                    help="check the supplied count; completeness must be established externally")
 args = parser.parse_args()
 LOG = args.classification_log
 q, n = args.q, args.n
@@ -51,20 +55,35 @@ def subset_sums(types):
     return sums
 
 classes = []
-for line in open(LOG):
-    m = re.match(r"SOLUTION #\d+: types ([\d ]+)", line)
-    if m:
-        classes.append([int(x) for x in m.group(1).split()])
+with open(LOG) as stream:
+    for line in stream:
+        line = line.rstrip()
+        m = re.match(r"SOLUTION #\d+: types\b(.*)$", line)
+        if line.startswith("SOLUTION") and m is None:
+            raise SystemExit(f"malformed solution line: {line}")
+        if m:
+            raw_types = m.group(1).split()
+            if not raw_types or any(not re.fullmatch(r"\d+", token) for token in raw_types):
+                raise SystemExit(f"malformed solution line: {line}")
+            classes.append([int(x) for x in raw_types])
 
 print(f"read {len(classes)} classes of {q}x{n} from {LOG}")
 if not classes:
     raise SystemExit("no solution classes found")
 if args.expect_complete is not None and len(classes) != args.expect_complete:
-    raise SystemExit(f"expected {args.expect_complete} classes for a complete classification, got {len(classes)}")
+    raise SystemExit(f"expected {args.expect_complete} classes, got {len(classes)}")
+if len({tuple(cls) for cls in classes}) != len(classes):
+    raise SystemExit("duplicate class representatives found; classification is malformed")
 bad_class, extendable, checked = 0, [], 0
 for i, cls in enumerate(classes):
     if len(cls) != n:
         print(f"  class {i}: wrong size {len(cls)}"); bad_class += 1; continue
+    if any(t < 0 or t >= NT for t in cls):
+        print(f"  class {i}: column type outside 0..{NT - 1}: {cls}"); bad_class += 1; continue
+    if cls != sorted(cls):
+        print(f"  class {i}: column types are not sorted: {cls}"); bad_class += 1; continue
+    if len(set(cls)) != len(cls):
+        print(f"  class {i}: repeated column type: {cls}"); bad_class += 1; continue
     sums = subset_sums(cls)
     if sums is None:
         print(f"  *** class {i} {cls} is NOT detecting — C search is wrong ***")
@@ -92,11 +111,12 @@ print(f"classes admitting a {n+1}-th column: {len(extendable)}")
 if extendable:
     for i, cls, t in extendable[:5]:
         print(f"  EXTENDS: class {i} {cls} + type {t}")
-    print(f"*** A {q}x{n+1} DETECTING MATRIX EXISTS — the search verdict is WRONG ***")
+    print(f"EXTENSION FOUND: a {q}x{n+1} detecting matrix exists; the supplied classes are not all extension-maximal")
     raise SystemExit(1)
 elif bad_class:
     raise SystemExit(1)
 elif args.expect_complete is not None:
-    print(f"*** every {q}x{n} class is extension-maximal => NO {q}x{n+1} MATRIX EXISTS ***")
+    print(f"CONDITIONAL PASS: all {checked} supplied classes are extension-maximal; "
+          f"NO {q}x{n+1} follows only if an external source proves these are all classes")
 else:
     print(f"SAMPLE PASS: all {checked} supplied classes are extension-maximal; this is not an exhaustive proof")

@@ -35,13 +35,16 @@ for (let i = 0; i < n; i++) {
   for (let r = 0; r < aq; r++) a += W[fq + r][i] * a32[r];
   dKey[i] = k; dAux[i] = a;
 }
-const BITS = n >= 27 ? 25 : 22, SIZE = 1 << BITS, MASK = SIZE - 1;
-const tKey = new Float64Array(SIZE).fill(-1), tAux = new Float64Array(SIZE), tIdx = new Uint32Array(SIZE);
+const sizeL = Math.pow(3, nL), sizeR = Math.pow(3, nR);
+// Keep the table below half full, without allocating the largest table for
+// tiny controls. At n=30 this remains the original 2^25-slot capacity.
+const BITS = Math.ceil(Math.log2(2 * sizeL)), SIZE = 1 << BITS, MASK = SIZE - 1;
+const tKey = new Float64Array(SIZE).fill(-1), tAux = new Float64Array(SIZE);
+const tCount = new Uint32Array(SIZE), tIdx = new Uint32Array(SIZE);
 const hash = (key) => {
   const lo = key % 33554432, hi = Math.floor(key / 33554432);
   return (Math.imul(lo, 0x9e3779b1) ^ Math.imul(hi, 0x85ebca77)) & MASK;
 };
-const sizeL = Math.pow(3, nL), sizeR = Math.pow(3, nR);
 // left half: insert every z_L with key = packed(OFF + sum_j W_L z_L)
 {
   let key = 0, aux = 0; // start at z = (-1,...,-1)
@@ -50,8 +53,9 @@ const sizeL = Math.pow(3, nL), sizeR = Math.pow(3, nR);
   const dg = new Int8Array(nL);
   for (let idx = 0; idx < sizeL; idx++) {
     let h = hash(key * 31 + aux);
-    while (tKey[h] !== -1) h = (h + 1) & MASK;
-    tKey[h] = key; tAux[h] = aux; tIdx[h] = idx;
+    while (tKey[h] !== -1 && (tKey[h] !== key || tAux[h] !== aux)) h = (h + 1) & MASK;
+    if (tKey[h] === -1) { tKey[h] = key; tAux[h] = aux; tIdx[h] = idx; }
+    tCount[h]++;
     if (idx === sizeL - 1) break;
     let i = 0;
     while (dg[i] === 2) { dg[i] = 0; key -= 2 * dKey[i]; aux -= 2 * dAux[i]; i++; }
@@ -70,15 +74,19 @@ const examples = [];
     let h = hash(key * 31 + aux);
     while (tKey[h] !== -1) {
       if (tKey[h] === key && tAux[h] === aux) {
-        const z = new Int8Array(n);
-        let a = tIdx[h];
-        for (let i = 0; i < nL; i++) { z[i] = (a % 3) - 1; a = Math.floor(a / 3); }
-        let b = idx;
-        for (let i = 0; i < nR; i++) { z[nL + i] = (b % 3) - 1; b = Math.floor(b / 3); }
-        if (z.some((v) => v !== 0)) {
-          nullCount++;
-          if (examples.length < 10) examples.push(z);
+        nullCount += tCount[h];
+        if (idx === (sizeR - 1) / 2) nullCount--; // the unique all-zero pair
+        if (examples.length < 10) {
+          let a = tIdx[h];
+          if (a !== (sizeL - 1) / 2 || idx !== (sizeR - 1) / 2) {
+            const z = new Int8Array(n);
+            for (let i = 0; i < nL; i++) { z[i] = (a % 3) - 1; a = Math.floor(a / 3); }
+            let b = idx;
+            for (let i = 0; i < nR; i++) { z[nL + i] = (b % 3) - 1; b = Math.floor(b / 3); }
+            if (z.some((v) => v !== 0)) examples.push(z);
+          }
         }
+        break; // equal signatures occupy one slot, with their multiplicity
       }
       h = (h + 1) & MASK;
     }
