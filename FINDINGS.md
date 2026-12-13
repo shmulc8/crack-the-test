@@ -16,14 +16,13 @@ such that no nonzero z ∈ {−1,0,1}ⁿ has Wz = 0. See the root README for why
 |---|---|---|
 | **β(Q₁₄) = 9** | proved | no 8×14 and no 7×14 detecting matrix exists (exhaustive) |
 | **β(Q₁₅) = 9** | proved | no 8×15 (column deletion from 8×14); 9×15 matrix in `matrices/` |
-| **M(14) = 8** | proved | Erdős–Rényi coin weighing; β(Q₁₄)=9 gives ≥ 8, certificate `matrices/M14_le_8.txt` gives ≤ 8 |
+| **M(14) = 8** | literature-derived; independently certified here | Erdős–Rényi coin weighing; β(Q₁₄)=9 gives ≥ 8, certificate `matrices/M14_le_8.txt` gives ≤ 8 |
 | **D(7) = 12** | reproved | largest dissociated set in {0,1}⁷; `E(8) = 13` gives `D(7) ≤ 12` via `E(q) ≥ D(q−1)+1`, McKay's sets give ≥ 12 |
 | β(Q₂₄) ≤ 13, β(Q₂₆) ≤ 14, β(Q₂₉) ≤ 15 | certified | explicit matrices in `matrices/` |
 | β(Q₁₁) = β(Q₁₂) = β(Q₁₃) = 8 | reproduced | agrees with OEIS A303735 (Miller, MaxSAT, 2023) |
 
 β(Q₁₄) = 9 confirms the value Mladenović et al. (2012) predicted from an
-approximation algorithm and extends the exact values in A303735, which stop at
-n = 13.
+approximation algorithm. OEIS A303735 now records the values through n = 15.
 
 ---
 
@@ -212,5 +211,5 @@ of the search. The lower bound inherits whatever confidence 8×14 carries.
   into position 0 and renormalising is not a bit-permutation-plus-XOR, so it lies
   outside the group currently used.
 - **Upper bounds beyond n = 29.** Recomputing the Nikolić dynamic-programming
-  cascade with our three improved seeds yields nothing new: the Lu–Ye bound
+  cascade with the three certificate bounds yields nothing new: the Lu–Ye bound
   dominates every path for n > 29.

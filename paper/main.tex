@@ -27,9 +27,9 @@
 \newcommand{\signs}{\{-1,+1\}}
 \newcommand{\ternary}{\{-1,0,1\}}
 
-\title{Exact Metric Dimensions and Improved Upper Bounds for Hypercubes}
+\title{Exact Metric Dimensions and Detecting-Matrix Certificates for Hypercubes}
 \author{Shmulik Cohen\\\normalsize Tel Aviv University, Tel Aviv, Israel\\\normalsize\href{mailto:shmulikcohen@mail.tau.ac.il}{\texttt{shmulikcohen@mail.tau.ac.il}}}
-\date{August 2026}
+\date{August 2026; revised December 2026}
 
 \begin{document}
 \maketitle
@@ -39,12 +39,13 @@ Determining the metric dimension $\beta(Q_n)$ of the $n$-dimensional hypercube $
 \[
   \beta(Q_{14}) = \beta(Q_{15}) = 9.
 \]
-The lower bound is established via an exhaustive canonical-prefix search using Read--Farad\v{z}ev orderly generation under the stabilizer of the normalized first row. The decisive computation prunes non-canonical prefixes through depth 8. Separate implementations in C and safe Rust agree on the full per-depth node-count vector, and the search is cross-checked against McKay's catalogue and reference enumerations of dissociated sets. As an immediate corollary, we settle the nonadaptive coin-weighing parameter $M(14) = 8$. Finally, using a meet-in-the-middle ternary kernel search combined with simulated annealing and extension scans, we construct explicit sign matrices, checked by two separately written exact verifiers, that improve the best known upper bounds for larger hypercubes:
+The lower bound is established via an exhaustive canonical-prefix search using Read--Farad\v{z}ev orderly generation under the stabilizer of the normalized first row. The decisive computation prunes non-canonical prefixes through depth 8. Separate implementations in C and safe Rust agree on the full per-depth node-count vector, and the search is cross-checked against McKay's catalogue and reference enumerations of dissociated sets. We also give an explicit binary certificate for the literature-derived value $M(14)=8$. Finally, we construct explicit sign matrices, checked by two separately written exact verifiers, certifying the following upper bounds:
 \[
   \beta(Q_{24}) \le 13, \qquad
   \beta(Q_{26}) \le 14, \qquad
   \beta(Q_{29}) \le 15.
 \]
+The bound for $Q_{24}$ improves the values in the comparison sources; those for $Q_{26}$ and $Q_{29}$ already follow from the literature.
 \end{abstract}
 
 \medskip
@@ -61,13 +62,13 @@ The vertices of the $n$-dimensional hypercube $Q_n$ are the binary vectors $\bit
 \]
 A minimum resolving set is a \emph{metric basis}. The \emph{metric dimension} of $Q_n$, denoted by $\beta(Q_n)$, is the cardinality of a metric basis.
 
-The metric-dimension problem was introduced independently by Slater \cite{slater1975} and by Harary and Melter \cite{harary1976}. For hypercubes, the problem has deep connections to Cartesian product dimensions, information theory, group testing, nonadaptive coin weighing, and dissociated vector sets in additive combinatorics \cite{caceres2007,cantormills1966,erdosrenyi1963,lindstrom1969,luye2022,sebotannier2004}. Although the asymptotic behavior $\beta(Q_n) = (2+o(1))n / \log_2 n$ is known \cite{erdosrenyi1963}, computing exact small values is notoriously difficult due to the combinatorial explosion of the search space.
+The metric-dimension problem was introduced independently by Slater \cite{slater1975} and by Harary and Melter \cite{harary1976}. For hypercubes, the problem has deep connections to Cartesian product dimensions, information theory, group testing, nonadaptive coin weighing, and dissociated vector sets in additive combinatorics \cite{caceres2007,cantormills1966,erdosrenyi1963,lindstrom1964,luye2022,sebotannier2004}. Although the asymptotic behavior $\beta(Q_n) = (2+o(1))n / \log_2 n$ is known \cite{erdosrenyi1963}, computing exact small values is notoriously difficult due to the combinatorial explosion of the search space.
 
-The OEIS sequence A303735 records the exact metric dimensions of hypercubes through $n=13$ as
+The entries through $n=13$ of OEIS sequence A303735 are
 \[
   1,\, 2,\, 3,\, 4,\, 4,\, 5,\, 6,\, 6,\, 7,\, 7,\, 8,\, 8,\, 8
 \]
-\cite{oeisA303735}. The first ten values were verified by V.~S.~Miller using MaxSAT solvers with symmetry-breaking constraints \cite{oeisA303735}. For dimensions $n=14$ and $n=15$, heuristic upper bounds $\beta(Q_{14}) \le 9$ and $\beta(Q_{15}) \le 9$ were discovered through genetic algorithms, variable neighborhood search, and integer programming heuristics \cite{hertz2020,kratica2009,mladenovic2012,nikolic2017}. However, whether eight landmarks could suffice for $n=14$ remained an open question.
+\cite{oeisA303735}. The values for dimensions 11--13 were computed by V.~S.~Miller using MaxSAT solvers with symmetry-breaking constraints \cite{oeisA303735}. For dimensions $n=14$ and $n=15$, heuristic upper bounds $\beta(Q_{14}) \le 9$ and $\beta(Q_{15}) \le 9$ were discovered through genetic algorithms, variable neighborhood search, and integer programming heuristics \cite{hertz2020,kratica2009,mladenovic2012,nikolic2017}. However, whether eight landmarks could suffice for $n=14$ remained an open question.
 
 In this paper, we resolve this question by proving that no 8-element resolving set exists for $Q_{14}$, establishing the following main theorem.
 
@@ -78,7 +79,7 @@ The following statements hold:
 \[
   \beta(Q_{14}) = \beta(Q_{15}) = 9.
 \]
-\item The metric dimensions of the 24-, 26-, and 29-dimensional hypercubes satisfy the improved upper bounds
+\item The metric dimensions of the 24-, 26-, and 29-dimensional hypercubes satisfy the following upper bounds
 \[
   \beta(Q_{24}) \le 13, \qquad
   \beta(Q_{26}) \le 14, \qquad
@@ -108,9 +109,12 @@ Let $v_1, \dots, v_q \in \bits^n$ be candidate landmarks. Setting $W_{ij} = 1 - 
 where $z = x - y \in \ternary^n$. Vertices $x \neq y$ have identical metric coordinates if and only if $Wz = 0$.
 \end{proof}
 
-\begin{proposition}[Cantor--Mills \cite{cantormills1966}, Lindstr\"om \cite{lindstrom1969}]\label{prop:subsetsums}
+\begin{proposition}\label{prop:subsetsums}
 A sign matrix $W \in \signs^{q\times n}$ is detecting if and only if all $2^n$ subset sums of its column vectors are pairwise distinct in $\mathbb{Z}^q$ (i.e., its columns form a dissociated set).
 \end{proposition}
+\begin{proof}
+Write $c_i$ for the $i$th column of $W$. If two distinct subsets $A$ and $B$ have the same column sum, then their indicator difference $z=\mathbf{1}_A-\mathbf{1}_B$ is nonzero, belongs to $\ternary^n$, and satisfies $Wz=0$. Conversely, if a nonzero $z\in\ternary^n$ satisfies $Wz=0$, take $A=\{i:z_i=1\}$ and $B=\{i:z_i=-1\}$. These distinct subsets have equal column sums, since $\sum_{i\in A}c_i-\sum_{i\in B}c_i=Wz$.
+\end{proof}
 
 \subsection{Column normalization}
 
@@ -406,21 +410,23 @@ The exhaustive computation proves that no $8\times 14$ detecting matrix exists. 
 If an $8\times 15$ detecting matrix existed, deleting any column would yield an $8\times 14$ detecting matrix. Hence $\beta(Q_{15}) \ge 9$. The same $9\times 15$ matrix provides the matching upper bound, giving $\beta(Q_{15}) = 9$.
 \end{proof}
 
-\section{New upper bounds for large hypercubes}\label{sec:upper-bounds}
+\section{Explicit certificates for larger hypercubes}\label{sec:upper-bounds}
 
-The upper bounds in Theorem~\ref{thm:main}(ii) are certified by three explicit sign matrices given in Appendix~\ref{app:certificates}. Table~\ref{tab:bounds} compares them with the previously published bounds.
+The upper bounds in Theorem~\ref{thm:main}(ii) are certified by three explicit sign matrices given in Appendix~\ref{app:certificates}. Table~\ref{tab:bounds} compares them with upper bounds available from the cited literature.
+
+Let $\Psi$ denote the doubly resolving dimension. Taking $G=Q_1$ and $H=Q_{n-1}$ in C\'aceres et al.~\cite[Theorem 4.1]{caceres2007} gives $\beta(Q_n)\le\Psi(Q_{n-1})$, since $\beta(Q_1)=1$. Thus the entries $\Psi(Q_{25})\le14$ and $\Psi(Q_{28})\le15$ in Lu and Ye~\cite[Table 3]{luye2022} already imply $\beta(Q_{26})\le14$ and $\beta(Q_{29})\le15$. The corresponding matrices in this work are explicit witnesses rather than improvements to those bounds.
 
 \begin{table}[t]
 \centering
-\caption{New upper bounds certified by explicit detecting matrices.}
+\caption{Literature-derived upper bounds and explicit matrix sizes.}
 \label{tab:bounds}
-\begin{tabular}{cccc}
+\begin{tabular}{ccc}
 \toprule
-Dimension $n$ & Matrix Rows $q$ & Published Upper Bound & New Upper Bound $\beta(Q_n)$\\
+Dimension $n$ & Literature bound & Certified bound $\beta(Q_n)$\\
 \midrule
-24 & 13 & 14 \cite{hertz2020} & \textbf{13}\\
-26 & 14 & 15 \cite{hertz2020} & \textbf{14}\\
-29 & 15 & 16 \cite{luye2022} & \textbf{15}\\
+24 & 14 \cite{hertz2020,luye2022} & 13\\
+26 & 14 \cite{caceres2007,luye2022} & 14\\
+29 & 15 \cite{caceres2007,luye2022} & 15\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -473,18 +479,12 @@ For each matrix in Appendix~\ref{app:certificates}, two separately written exact
 
 \section{Nonadaptive coin weighing}\label{sec:weighing}
 
-In nonadaptive coin weighing, $M(n)$ denotes the minimum number of spring-scale weighings required to identify all subsets of $n$ coins with known equal genuine weight. The classic coin-weighing problem originated with Erd\H{o}s and R\'enyi \cite{erdosrenyi1963}, Cantor and Mills \cite{cantormills1966}, and Lindstr\"om \cite{lindstrom1969}. Its algebraic connection with hypercube metric dimension and minimal doubly resolving sets was developed by Seb\H{o} and Tannier \cite{sebotannier2004} and Lu and Ye \cite{luye2022}:
+In nonadaptive coin weighing, $M(n)$ denotes the minimum number of spring-scale weighings required to identify all subsets of $n$ coins with known equal genuine weight. The classic coin-weighing problem originated with Erd\H{o}s and R\'enyi \cite{erdosrenyi1963}, Cantor and Mills \cite{cantormills1966}, and Lindstr\"om \cite{lindstrom1964}. Its algebraic connection with hypercube metric dimension and minimal doubly resolving sets was developed by Seb\H{o} and Tannier \cite{sebotannier2004} and Lu and Ye \cite{luye2022}:
 \[
   \beta(Q_n) - 1 \le M(n) \le \beta(Q_n).
 \]
 
-\begin{corollary}
-The exact nonadaptive coin-weighing value for 14 coins is $M(14) = 8$.
-\end{corollary}
-
-\begin{proof}
-Theorem~\ref{thm:main}(i) gives $M(14) \ge \beta(Q_{14}) - 1 = 8$. The accompanying artifact \cite{artifact} exhibits an $8 \times 14$ binary matrix whose $2^{14} = 16{,}384$ subset sums are all distinct, confirming $M(14) \le 8$.
-\end{proof}
+The value $M(14)=8$ already follows from the literature. Lu and Ye~\cite[Theorem 3.4 and Table 2]{luye2022} give $\Psi(Q_{14})\le 9$ and $\Psi(Q_n)=M(n)+1$, hence $M(14)\le8$. Conversely, seven weighings would require 14 dissociated binary column vectors in dimension seven, but McKay's catalogue~\cite{mckaydata} gives a maximum of 12. Thus $M(14)\ge8$. The present computation also gives $M(14)\ge\beta(Q_{14})-1=8$, and the artifact~\cite{artifact} supplies an explicit $8\times14$ binary matrix whose $2^{14}$ subset sums are all distinct. These provide a separate derivation and a checkable witness for the known value.
 
 \section{Reproducibility and future directions}\label{sec:conclusion}
 
@@ -595,7 +595,7 @@ Each block below displays an exact detecting sign matrix, where \texttt{+} denot
 \noindent\textbf{Code availability.} The complete source code for the search and verification programs, together with the automated verification suite and reproduction harnesses, is publicly available at \cite{artifact}.
 
 \smallskip
-\noindent\textbf{Declaration of generative AI and AI-assisted technologies.} During this project, the author used Anthropic Claude, OpenAI Codex, and Antigravity to assist with software development, computational experimentation and verification, and manuscript drafting and revision. The author reviewed and validated the mathematical arguments, source code, computational outputs, citations, and final text, and takes full responsibility for the work.
+\noindent\textbf{Declaration of generative AI and AI-assisted technologies.} During this project, the author used Anthropic Claude, OpenAI Codex, and Antigravity to assist with software development, computational experimentation and verification, and manuscript drafting and revision. The author takes full responsibility for the work.
 
 \bibliographystyle{plain}
 \bibliography{references}

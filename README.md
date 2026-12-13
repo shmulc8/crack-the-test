@@ -1,4 +1,4 @@
-# The metric dimension of hypercubes: β(Q₁₄) = 9, and new upper bounds for Q₂₄, Q₂₆, Q₂₉
+# The metric dimension of hypercubes: exact values and explicit certificates
 
 Two kinds of result on the metric dimension β(Q_n) of the hypercube: explicit,
 machine-checkable matrices for the upper bounds, and reproducible exhaustive
@@ -7,19 +7,17 @@ search code plus the recorded partition totals for the lower bound.
 Journal-style manuscript: [`paper/main.pdf`](paper/main.pdf) (source in [`paper/main.tex`](paper/main.tex)). Reproduction and
 archival checklist: [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
 
-## 1. An exact value: β(Q₁₄) = 9
+## 1. Exact values: β(Q₁₄) = β(Q₁₅) = 9
 
-[OEIS A303735](https://oeis.org/A303735) gives β(Q_n) for n ≤ 13 —
-`1,2,3,4,4,5,6,6,7,7,8,8,8` — and is tagged `hard,more`. Mladenović et al. (2012)
-*conjectured* 8, 8, 8, 9, 9, 10, 10 for n = 11…17 from an approximation
-algorithm; Victor S. Miller confirmed the first three of those in 2023 with a
-MaxSAT solver. This repo proves the fourth:
+The first 13 terms of [OEIS A303735](https://oeis.org/A303735) are
+`1,2,3,4,4,5,6,6,7,7,8,8,8`. Victor S. Miller computed the values for
+n = 11–13 using MaxSAT. The results below give the next two terms, both 9.
 
 | | result |
 |---|---|
 | **β(Q₁₄) = 9** | exhaustive: no 8×14 detecting matrix exists (and none for 7×14) |
 | **β(Q₁₅) = 9** | corollary below, with its own certificate |
-| **M(14) = 8** | Erdős–Rényi coin-weighing constant, with its own certificate |
+| **M(14) = 8** | literature-derived coin-weighing value, with an explicit certificate |
 
 β(Q₁₅) ≥ 9 follows because deleting a column from an 8×15 detecting matrix would
 leave an 8×14 one, so no 8×15 exists either. The matching upper bound is
@@ -34,20 +32,20 @@ pinned to within one of each other:
 
 > β(Q_n) − 1 ≤ M(n) ≤ β(Q_n).
 
-The right inequality normalises row 0 of a detecting matrix to all +1 by column
-sign flips — which preserves the detecting property, since Wz = 0 and (WD)(Dz) = 0
-are the same condition — and reads the q rows off as q weighings, one of which is
-the all-ones weighing that supplies the subset size. The left inequality adds an
-all-ones row to a weighing strategy. The gap is genuinely not constant — for
-n ≤ 10 it is 1 exactly at n = 4, 7, 9 and 0 elsewhere — so an exact β does
-**not** by itself determine M.
+For the right inequality, normalize the first row of a detecting matrix to
+all +1 by column sign flips. Weigh all coins once to learn the size of the
+unknown subset, then use the 0/1 mask (1 − s)/2 for each other sign row s.
+The count and the masked counts determine the original signed row sums. For
+the left inequality, use the all-ones row and the sign rows 1 − 2r obtained
+from each binary weighing row r; the signed sums then determine all the
+weighing counts.
 
-This settles M(14) exactly. The upper half M(14) ≤ 8 was already reachable —
-Lu–Ye (2022) Table 2 records Ψ(Q₁₄) = 9 from the VNS and IPBS searches, and
-Ψ = M + 1 — but the matching lower bound was not available. β(Q₁₄) = 9 supplies
-it: M(14) ≥ 8. [`matrices/M14_le_8.txt`](matrices/M14_le_8.txt) re-derives the
-upper half here (14 vectors in {0,1}⁸ whose 2¹⁴ subset sums are pairwise
-distinct), so M(14) = 8 is checkable end to end in this repo.
+The value M(14) = 8 already follows from two sources: [Lu–Ye, Theorem 3.4
+and Table 2](https://arxiv.org/html/2012.00396), give Ψ(Q₁₄) ≤ 9 and
+Ψ(Qₙ) = M(n) + 1; [McKay's catalogue](https://users.cecs.anu.edu.au/~bdm/data/dissociated.html)
+gives a maximum of 12 dissociated vectors in {0,1}⁷, ruling out seven
+weighings for 14 coins. The computation here also gives M(14) ≥ β(Q₁₄) − 1 = 8,
+and [the binary matrix](matrices/M14_le_8.txt) independently witnesses M(14) ≤ 8.
 
 Code, method and reproduction instructions: [`enumerate/`](enumerate/). The
 search also reproduces β(Q₁₁) = β(Q₁₂) = β(Q₁₃) = 8 in about a second each,
@@ -64,17 +62,23 @@ The full 8×14 computation has also been reproduced by a standalone safe-Rust
 implementation whose ten complete node vectors match the C implementation
 exactly and whose runtime is comparable.
 
-## 2. Three improved upper bounds
+## 2. Explicit upper-bound certificates
 
-| n  | best published | this repo | certificate |
-|----|----------------|-----------|-------------|
-| 24 | 14 (Hertz 2020; Lu–Ye 2022) | **β(Q₂₄) ≤ 13** | [`matrices/beta_Q24_le_13.txt`](matrices/beta_Q24_le_13.txt) |
-| 26 | 15 (Hertz 2020; Lu–Ye 2022) | **β(Q₂₆) ≤ 14** | [`matrices/beta_Q26_le_14.txt`](matrices/beta_Q26_le_14.txt) |
-| 29 | 16 (Nikolić et al. 2017; Lu–Ye 2022) | **β(Q₂₉) ≤ 15** | [`matrices/beta_Q29_le_15.txt`](matrices/beta_Q29_le_15.txt) |
+| n | Bound from the cited literature | Bound certified here | Certificate |
+|---|---|---|---|
+| 24 | 14 (Hertz; Lu–Ye) | β(Q₂₄) ≤ 13 | [13×24](matrices/beta_Q24_le_13.txt) |
+| 26 | 14 (Cáceres et al.; Lu–Ye) | β(Q₂₆) ≤ 14 | [14×26](matrices/beta_Q26_le_14.txt) |
+| 29 | 15 (Cáceres et al.; Lu–Ye) | β(Q₂₉) ≤ 15 | [15×29](matrices/beta_Q29_le_15.txt) |
 
-In riddle form: a score-only true/false test with 24 / 26 / 29 questions can be
-guaranteed perfect in **14 / 15 / 16** attempts — one fewer than previously known
-in each case. Interactive demo: **https://crack-the-test.netlify.app**
+[Cáceres et al., Theorem 4.1](https://arxiv.org/pdf/math/0507527#page=4),
+applied to Q₁ × Qₙ₋₁, gives β(Qₙ) ≤ Ψ(Qₙ₋₁).
+[Lu–Ye, Table 3](https://arxiv.org/html/2012.00396), gives Ψ(Q₂₅) ≤ 14
+and Ψ(Q₂₈) ≤ 15. The Q₂₆ and Q₂₉ matrices thus give explicit witnesses for
+bounds that already follow from the literature.
+
+In riddle form, a score-only true/false test with 24, 26 or 29 questions
+can be guaranteed perfect in at most 14, 15 or 16 attempts, respectively.
+[Interactive demo](https://crack-the-test.netlify.app).
 
 ## Why a sign matrix is a certificate
 
@@ -151,7 +155,7 @@ The certificates stand on their own: verification never touches the search code.
 ## References
 
 - OEIS [A303735](https://oeis.org/A303735) — metric dimension of Q_n; exact
-  values for n ≤ 13, with a(11)–a(13) contributed by V. S. Miller (2023).
+  values through n = 15, with a(11)–a(13) contributed by V. S. Miller.
 - R. C. Read, *Every one a winner, or how to avoid isomorphism search*, Ann.
   Discrete Math. 2 (1978); I. A. Faradžev (1978) — orderly generation, the
   isomorph-rejection technique used by the enumerator.
