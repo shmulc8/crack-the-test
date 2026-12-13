@@ -1,6 +1,6 @@
 # Ten landmarks are optimal for the 16-, 17- and 18-cubes
 
-The [research note](paper/main.pdf) gives a computer-assisted proof of
+The [revised paper](../../paper/main.pdf) gives a computer-assisted proof of
 **β(Q₁₆) = β(Q₁₇) = β(Q₁₈) = 10**. The same exclusion gives E(9) = 15, D(8) = 14
 and M(15) = M(16) = M(17) = 9. Here E and D denote the maximum widths of detecting
 sign and binary matrices at a given height. M is the minimum height for
@@ -13,8 +13,8 @@ The 9×16 exclusion supplies all three lower bounds by column deletion.
 
 The [interactive examples](cube-collisions.html) show a tie on all nine
 rows, separation by a different ten-row detector, and the three Walsh
-frames. The [TeX source](paper/main.tex)
-and [source package](paper/arxiv.tar.gz) include a proof and replay instructions.
+frames. The [TeX source](../../paper/main.tex)
+and [source package](../../paper/arxiv.tar.gz) include a proof and replay instructions.
 The proof uses exhaustive integer calculations. The [Lean checks](lean/)
 cover several reductions and explicit certificates. The global enumeration
 remains external to Lean.
@@ -38,8 +38,8 @@ python3 lean/check.py
 * The first command enumerates the subset sums of six upper-bound
   certificates, checks the two near-misses, regenerates all three frames
   and 41 sixth-row representatives, and validates the 64 recorded parts.
-  The counts and two 64-bit fingerprints per level must agree with a
-  separate base enumeration. These fingerprints never enter pruning.
+  The counts and two 64-bit fingerprints per level must agree with the
+  recorded totals from a separate base enumeration. These fingerprints never enter pruning.
 * The next two commands test malformed records and known-positive
   15-column controls. A stale or duplicated partition must be rejected.
 * The fourth command repeats the complete frame calculation, including
@@ -166,7 +166,7 @@ triangles. These are search counts and may repeat isomorphic matrices.
   has 356 two-key groups and four three-key groups, or 368 pairs. The
   optimal unrestricted number remains unknown.
 
-### Independent comparisons
+### Historical comparisons
 
 Before consolidation, a different extension program joined signed sums
 of two halves in base nine. It used ascending cliques with no pivot swap
@@ -175,8 +175,9 @@ counts and fingerprints for canonical bases agree with the Rust replay.
 A second, anchor-based Rust generator fed a separate batch calculation
 with the same support limits. Its [aggregate totals](records/totals.txt)
 are checked against the single-pass Rust run. These comparisons use
-the same mathematical reductions. The repository maintains one main
-split engine.
+the same mathematical reductions. Only the current split engine and the
+comparison records are distributed. The retired programs are outside the
+replay package.
 
 ## Literature and claim boundaries
 
@@ -188,7 +189,7 @@ an eight-row binary matrix of width fifteen would give a nine-row sign
 matrix of width sixteen, now excluded. The binary width-fourteen
 certificate supplies the matching lower endpoint for D(8).
 
-[Henry Chan Jung, version 1.0.0](https://doi.org/10.5281/zenodo.24935772)
+[Henry Chan Jung, version 1.0.1](https://doi.org/10.5281/zenodo.24935772)
 constructs ten rows at width sixteen and explicitly leaves the nine-row
 case open. The result at sixteen is the lower bound. At eighteen, the new
 certificate also improves on the upper bound of eleven obtained by

@@ -2,7 +2,7 @@
 
 [Read the sixteen-page preprint](main.pdf) · [LaTeX](main.tex) · [Source archive with checks](arxiv.tar.gz)
 
-This is a separate manuscript from the earlier [exact-value paper](../paper/main.tex).
+This is a separate manuscript from the revised [exact-value paper](../paper/main.tex).
 It is staged locally for author review. No external upload is part of the build.
 
 The [novelty audit](NOVELTY.md) compares the actual theorems of Mow with
@@ -15,7 +15,7 @@ two-bit example before deriving the Q₂₉ pair count.
 - Theorems 1 and 4 give an explicit expansion for sign measurements as q/n tends to zero. The second-order constant in the binary logarithmic denominator changes from log₂(πe/8) in the parity-entropy estimate to log₂(π/4). The proof is uniform in the input alphabet size.
 - Theorem 6 identifies the optimum of a matrix-independent Jensen bound on a fixed grid. In the 12×29 case its rigorous upper estimate is below the detection threshold. A matrix-dependent law uses odd inner products to cross the same threshold. This establishes 13 ≤ β(Q₂₉) ≤ 15. Corollary 8 counts at least 979,184 unresolved pairs. Corollary 9 strengthens this to **2,406,510** by a continuous deformation.
 - Projected spheres supply five rational finite exclusions. Sections 6 and 7 add nine more. The [ellipsoid](../experiments/finite-bounds/ELLIPSOID.md) uses parity classes of rows. The [harmonic test](../experiments/finite-bounds/HARMONIC.md) handles a multiple of four even if the rows are orthogonal. The ancillary verifier reports 999 strict improvements over parity entropy for 20 ≤ n ≤ 1025. This comparison concerns a defined inequality.
-- Two ternary detectors are strictly wider than augmenting an optimal sign matrix with unit columns at heights five and six. They give β(Q₂₂) ≤ 12, β(Q₂₇) ≤ 14 and two families by doubling. The accompanying [larger table](../experiments/finite-bounds/) and [exact Q₁₆ and Q₁₇ computation](../experiments/q16/) are separate repository results.
+- Two ternary detectors are strictly wider than augmenting an optimal sign matrix with unit columns at heights five and six. They give β(Q₂₂) ≤ 12, β(Q₂₇) ≤ 14 and two families by doubling. The accompanying [larger table](../experiments/finite-bounds/) and [exact Q₁₆–Q₁₈ computation](../experiments/q16/) are separate repository results.
 
 ## Rebuild and test
 

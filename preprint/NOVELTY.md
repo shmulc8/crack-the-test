@@ -10,12 +10,12 @@ or the benchmark counts new.
 
 The earlier submission contained an invalid Lindström reference to
 Studia Scientiarum Mathematicarum Hungarica 4 (1969), 119–124. Do not
-use it. The new papers derive the needed implications and cite
+use it. The revised arguments derive the needed implications and cite
 [Mow](https://doi.org/10.1109/TIT.2008.2008139) for the augmentation.
 The shifted Lu–Ye bounds and M(14) = 8 are prior results. See the
-[earlier manuscript directory](../paper/) for the later historical revision.
+[revised manuscript](../paper/) for the corrected comparisons.
 
-The [separate nine-row paper](../experiments/q16/paper/main.tex) addresses
+The [revised exact-value paper](../paper/main.tex) addresses
 the exact dimensions at 16, 17 and 18. Its five-row ternary computation
 classifies all 30 width-eleven equivalence classes and excludes width
 twelve. This is stronger than providing a single seed. The comparison to

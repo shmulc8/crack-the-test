@@ -118,4 +118,4 @@ uses rational arithmetic.
 For Q₁₆, a different Fourier transform is useful. It is a finite Walsh
 transform of the column counts of five orthogonal rows. It reduces the
 large-distance case to just three possible frames. The remaining
-exclusions require a discrete search. The [proof and replay](../experiments/q16/) cover both branches and give β(Q₁₆) = β(Q₁₇) = 10.
+exclusions require a discrete search. The [proof and replay](../experiments/q16/) cover both branches and give β(Q₁₆) = β(Q₁₇) = β(Q₁₈) = 10.

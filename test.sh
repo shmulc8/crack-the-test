@@ -14,6 +14,7 @@ sample_log="$frontier_dir/sample"
 duplicate_log="$frontier_dir/duplicate"
 sa_bin="$build/search"
 python3 sync_results.py --check
+python3 paper/check_matrices.py
 cargo build --locked --release --bins
 cargo test --locked --release --bins --quiet
 

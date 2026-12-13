@@ -31,6 +31,19 @@ the stored Q₁₆ partitions, the Q₁₈ extension tests, and the analytic tab
 It ends with `ALL CHECKS PASSED`. Use `CHECK_RUST=1 ./test.sh` for extra
 ladder and partition tests. Neither mode repeats the expensive split search.
 
+## Rebuild the revised manuscript
+
+~~~sh
+python3 paper/check_matrices.py
+./paper/build.sh
+~~~
+
+The [paper directory](paper/) describes the TeX dependencies. The first
+command checks all seven displayed matrices against their source files.
+The build unpacks the new distribution, checks both verification methods
+and exercises the proof records, small controls and Lean checks. It omits
+the long enumeration runs described below.
+
 ## Fresh 9×16 proof
 
 ~~~sh
@@ -92,6 +105,13 @@ the same ten full node vectors. Current code uses Rust.
 The [cross-validation instructions](enumerate/crossvalidate/) link to
 McKay's dataset. The dataset is external and its SHA-256 is recorded in
 [the comparison report](enumerate/crossvalidate/RESULT.md).
+
+## Restricted Q₁₉ searches
+
+The [Q₁₉ instructions](experiments/q19/) reproduce the retained-column
+and orthogonal-row exclusions. Neither is needed for the paper's exact
+values. The quick suite checks the scalar comparison for the tenth-row
+filter. Run the full commands separately to cover every puncture.
 
 ## Evidence to retain
 

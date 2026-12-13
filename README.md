@@ -1,26 +1,30 @@
 # The metric dimension of hypercubes: exact values and explicit certificates
 
-**β(Q₁₆) = β(Q₁₇) = β(Q₁₈) = 10.** The [computer-assisted proof](experiments/q16/paper/main.pdf)
-excludes every nine-row sign detector at width sixteen. The
-[replay package](experiments/q16/) includes the Walsh reduction, partition
-records, a Rust replay engine and direct checks of the
-upper bounds. This also gives **D(8) = 14** and **M(15) = M(16) = M(17) = 9**.
+[Revised paper](paper/main.pdf) · [Source and checks](paper/) · [Reproducibility guide](REPRODUCIBILITY.md) · [Results](FINDINGS.md)
+
+| Cube dimensions | Exact metric dimension | Matching certificate |
+|---|---:|---|
+| 14, 15 | 9 | [8 binary weighings on 14 coins](matrices/M14_le_8.txt) |
+| 16, 17, 18 | 10 | [9 binary weighings on 17 coins](matrices/M17_le_9.txt) |
+
+One [search](experiments/q16/) supplies both lower bounds. Its first stage
+rules out an 8×14 detecting matrix. Comparing the closest two rows and
+handling the remaining orthogonal frames then rules out a 9×16 matrix.
+Adding one row and one column to each binary certificate gives the
+matching sign matrices. This also proves **D(8) = 14** and
+**M(15) = M(16) = M(17) = 9**.
 
 Explore the [interactive comparison](experiments/q16/cube-collisions.html).
 [Four edits across three questions](experiments/q18/four-changes.html) took
 a strategy with 64 ties to a [10×18 detector](matrices/beta_Q18_le_10.txt).
 The [search and verification](experiments/q18/) also give **T(5) = 11**
-with 30 equivalence classes. The next open case here is 10 ≤ β(Q₁₉) ≤ 11.
+with 30 equivalence classes. The [Q₁₉ experiments](experiments/q19/) leave 10 ≤ β(Q₁₉) ≤ 11.
 
 The [Lean checks](experiments/q16/lean/) cover both the Q₁₈ and M(17) certificates,
 algebraic reductions and one complete exclusion branch. The full exclusion relies on enumeration in Rust.
 
 [Collision bounds for detecting sign matrices and the metric dimension of hypercubes](preprint/main.pdf)
 is a separate preprint on lower bounds and ternary constructions. See the [source, checks and prior-art comparison](preprint/).
-
-The [earlier manuscript](paper/main.pdf) is retained for historical comparison.
-Its citation and novelty issues are discussed in the [literature audit](preprint/NOVELTY.md).
-Use the current results below and the [reproducibility guide](REPRODUCIBILITY.md).
 
 ## What did we check exhaustively?
 
@@ -63,7 +67,7 @@ pairs tied on the 16-question quiz.
 
 The first 13 terms of [OEIS A303735](https://oeis.org/A303735) are
 `1,2,3,4,4,5,6,6,7,7,8,8,8`. Victor S. Miller computed the values for
-n = 11–13 using MaxSAT. The results below give the next two terms, both 9.
+n = 11–13 using MaxSAT. The next two terms, both 9, are also in the sequence.
 
 | | result |
 |---|---|
