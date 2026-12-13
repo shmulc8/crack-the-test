@@ -8,7 +8,8 @@ q16=../experiments/q16
 q18=../experiments/q18
 anc="$temp/source/anc"
 mkdir -p "$anc/lean" "$anc/q18" "$anc/verification" "$temp/check"
-cp main.tex references.bib check_matrices.py "$temp/source/"
+cp main.tex references.bib "$temp/source/"
+cp check_matrices.py ../LICENSE "$anc/"
 cp "$q16"/*.rs "$q16"/*.py "$q16"/six.csv "$anc/"
 sed -n '/^## Reproduction/,$p' "$q16/README.md" >"$anc/README.md"
 cp -R "$q16/records" "$q16/certificates" "$anc/"
@@ -34,7 +35,7 @@ find "$anc" -name .DS_Store -delete
   }
   bibtex main >bib.log || { cat bib.log; exit 1; }
   if grep -E 'Warning--|error message' bib.log; then exit 1; fi
-  COPYFILE_DISABLE=1 tar -czf "$temp/arxiv.tar.gz" main.tex references.bib main.bbl check_matrices.py anc
+  COPYFILE_DISABLE=1 tar -czf "$temp/arxiv.tar.gz" main.tex references.bib main.bbl anc
 )
 (cd "$temp/check"
   tar -xzf "$temp/arxiv.tar.gz"
@@ -45,8 +46,8 @@ find "$anc" -name .DS_Store -delete
   done
   if grep -E 'Warning|Overfull|undefined references|undefined citations' build.log; then exit 1; fi
   grep 'Output written' build.log
-  python3 check_matrices.py
   cd anc
+  python3 check_matrices.py
   rustc --edition=2021 -O verify.rs -o verify
   for matrix in certificates/beta_Q*.txt certificates/M*.txt; do
     ./verify "$matrix"
@@ -59,5 +60,7 @@ find "$anc" -name .DS_Store -delete
   python3 lean/check.py
   python3 q18/blockers.py --lean --z3
 )
+python3 preflight.py "$temp/arxiv.tar.gz" "$temp/check/build.log" "$temp/metadata.txt"
+cp "$temp/metadata.txt" metadata.txt
 cp "$temp/check/main.pdf" main.pdf
 cp "$temp/arxiv.tar.gz" arxiv.tar.gz

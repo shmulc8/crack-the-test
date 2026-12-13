@@ -189,7 +189,7 @@ an eight-row binary matrix of width fifteen would give a nine-row sign
 matrix of width sixteen, now excluded. The binary width-fourteen
 certificate supplies the matching lower endpoint for D(8).
 
-[Henry Chan Jung, version 1.0.1](https://doi.org/10.5281/zenodo.24935772)
+[Henry Chan Jung, version 1.0.2](https://doi.org/10.5281/zenodo.24978843)
 constructs ten rows at width sixteen and explicitly leaves the nine-row
 case open. The result at sixteen is the lower bound. At eighteen, the new
 certificate also improves on the upper bound of eleven obtained by

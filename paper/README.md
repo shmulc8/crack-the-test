@@ -1,6 +1,6 @@
 # Exact Metric Dimensions and Detecting-Matrix Certificates for Hypercubes
 
-[PDF](main.pdf) · [LaTeX](main.tex) · [Bibliography](references.bib) · [Source with proof files](arxiv.tar.gz)
+[PDF](main.pdf) · [LaTeX](main.tex) · [Bibliography](references.bib) · [Source with proof files](arxiv.tar.gz) · [arXiv fields](metadata.txt)
 
 This revision extends the Q₁₄–Q₁₅ manuscript through Q₁₈. The earlier
 [eight-row enumeration](../enumerate/) remains a cross-check. The empty list
@@ -26,11 +26,14 @@ Rust enumerations. The [prior-art comparison](../preprint/NOVELTY.md)
 distinguishes the new calculations from the known augmentation, M(14)
 and the shifted bounds at Q₂₆ and Q₂₉. The next case remains open here.
 
+See the [claim-by-claim literature audit](LITERATURE.md) for the scope of the search,
+method precedents and remaining priority questions.
+
 ## Where the comparisons come from
 
 - [Hertz, Tables 1 and 2](https://www.gerad.ca/~alainh/Hypercubes.pdf#page=8)
   lists 10 at dimensions 16 and 17, then 11 at dimensions 18 and 19.
-  [Jung, version 1.0.1](https://zenodo.org/records/24935772) supplies a
+  [Jung, version 1.0.2](https://zenodo.org/records/24978843) supplies a
   10×16 detector and leaves the 9×16 exclusion open.
 - [Mow, p. 96](https://doi.org/10.1109/TIT.2008.2008139) gives the
   binary-to-sign augmentation in Theorem 7, equation (8), and the
@@ -43,16 +46,36 @@ and the shifted bounds at Q₂₆ and Q₂₉. The next case remains open here.
   give five classes with one row distinguished. The paper explains
   how allowing that row to change leaves three classes.
 
+## arXiv submission
+
+Use [arxiv.tar.gz](arxiv.tar.gz) for the [TeX source submission](https://info.arxiv.org/help/submit_tex.html).
+Select pdfLaTeX and `main.tex`. The archive has a compiled `main.bbl`,
+the BibTeX database and a separate [ancillary directory](https://info.arxiv.org/help/ancillary_files.html)
+for source code, instructions and certificates. The PDF is for reading.
+The checks run locally. Producing the article requires only the TeX files and bibliography.
+
+The [submission fields](metadata.txt) come from the same TeX source and
+build log. [math.CO](https://arxiv.org/category_taxonomy) fits the graph theory
+and enumeration results. The author chooses the [distribution license](https://info.arxiv.org/help/license/index.html)
+and confirms the byline, affiliation, declarations, and arXiv-generated preview.
+The MIT notice in `anc` accompanies the software.
+
+The main computational dependency is the exhaustive Rust search. The
+[replay record](../REPRODUCIBILITY.md) documents the full run.
+The submitted Lean files prove selected reductions and certificates.
+
 ## Build and replay
 
 From the repository root, run `./paper/build.sh`. This needs pdfLaTeX,
-BibTeX, the packages named in the preamble, Rust 2021 on a 64-bit target,
+BibTeX, the plainurl bibliography style, the packages named in the preamble, Rust 2021 on a 64-bit target,
 Python 3.10+, Lean 4.34.1 and Z3. The build checks a newly unpacked
 distribution before replacing the PDF and archive. Its quick checks include
-the 64 saved partition records. Follow the [reproduction guide](../REPRODUCIBILITY.md)
+the 64 saved partition records. [Preflight](preflight.py) also checks
+archive paths, internal documentation links, reference keys, title, author and
+abstract before generating the submission fields. Follow the [reproduction guide](../REPRODUCIBILITY.md)
 to regenerate the full computation.
 
-In an unpacked archive run `pdflatex main.tex` twice with the included
-bibliography and `python3 check_matrices.py` at the top level. Run the
+In an unpacked archive run `pdflatex main.tex` three times at the top level
+with the included bibliography. Run `python3 check_matrices.py` and the
 commands in Section 9 from the directory named `anc`. The archive is a local
 build product. No upload or submission is part of the build.

@@ -1,0 +1,106 @@
+run,source,query,mode,limit,page,received,provider_total,status
+00-arxiv,arxiv,metric dimension hypercubes,cli,25,1,25,,ok
+00-openalex,openalex,metric dimension hypercubes,cli,25,1,25,,ok
+00-crossref,crossref,metric dimension hypercubes,cli,25,1,25,,ok
+00-semantic,semantic,metric dimension hypercubes,cli,25,1,0,,429 encountered
+00-zenodo,zenodo,metric dimension hypercubes,cli,25,1,0,,"CLI failed (see direct) {'zenodo': ""'str' object has no attribute 'isoformat'""}"
+01-arxiv,arxiv,resolving sets hypercubes,cli,25,1,25,,ok
+01-openalex,openalex,resolving sets hypercubes,cli,25,1,25,,ok
+01-crossref,crossref,resolving sets hypercubes,cli,25,1,25,,ok
+01-semantic,semantic,resolving sets hypercubes,cli,25,1,0,,429 encountered
+01-zenodo,zenodo,resolving sets hypercubes,cli,25,1,0,,"CLI failed (see direct) {'zenodo': ""'str' object has no attribute 'isoformat'""}"
+02-arxiv,arxiv,nonadaptive coin weighing detecting matrices,cli,25,1,25,,ok
+02-openalex,openalex,nonadaptive coin weighing detecting matrices,cli,25,1,25,,ok
+02-crossref,crossref,nonadaptive coin weighing detecting matrices,cli,25,1,25,,ok
+02-semantic,semantic,nonadaptive coin weighing detecting matrices,cli,25,1,7,,429 encountered
+02-zenodo,zenodo,nonadaptive coin weighing detecting matrices,cli,25,1,0,,"CLI failed (see direct) {'zenodo': ""'str' object has no attribute 'isoformat'""}"
+03-arxiv,arxiv,dissociated sets binary vectors,cli,25,1,25,,ok
+03-openalex,openalex,dissociated sets binary vectors,cli,25,1,25,,ok
+03-crossref,crossref,dissociated sets binary vectors,cli,25,1,25,,ok
+03-semantic,semantic,dissociated sets binary vectors,cli,25,1,0,,429 encountered
+03-zenodo,zenodo,dissociated sets binary vectors,cli,25,1,0,,"CLI failed (see direct) {'zenodo': ""'str' object has no attribute 'isoformat'""}"
+04-arxiv,arxiv,detecting matrices multiuser coding,cli,25,1,25,,ok
+04-openalex,openalex,detecting matrices multiuser coding,cli,25,1,25,,ok
+04-crossref,crossref,detecting matrices multiuser coding,cli,25,1,25,,ok
+04-semantic,semantic,detecting matrices multiuser coding,cli,25,1,0,,429 encountered
+04-zenodo,zenodo,detecting matrices multiuser coding,cli,25,1,0,,"CLI failed (see direct) {'zenodo': ""'str' object has no attribute 'isoformat'""}"
+05-arxiv,arxiv,ternary signature codes uniquely decodable,cli,25,1,25,,ok
+05-openalex,openalex,ternary signature codes uniquely decodable,cli,25,1,25,,ok
+05-crossref,crossref,ternary signature codes uniquely decodable,cli,25,1,25,,ok
+05-semantic,semantic,ternary signature codes uniquely decodable,cli,25,1,0,,429 encountered
+05-zenodo,zenodo,ternary signature codes uniquely decodable,cli,25,1,0,,"CLI failed (see direct) {'zenodo': ""'str' object has no attribute 'isoformat'""}"
+06-arxiv,arxiv,partial Hadamard matrices classification,cli,25,1,0,,empty (unconfirmed)
+06-openalex,openalex,partial Hadamard matrices classification,cli,25,1,25,,ok
+06-crossref,crossref,partial Hadamard matrices classification,cli,25,1,25,,ok
+06-semantic,semantic,partial Hadamard matrices classification,cli,25,1,0,,429 encountered
+06-zenodo,zenodo,partial Hadamard matrices classification,cli,25,1,0,,"CLI failed (see direct) {'zenodo': ""'str' object has no attribute 'isoformat'""}"
+07-arxiv,arxiv,orthogonal arrays J characteristics,cli,25,1,0,,empty (unconfirmed)
+07-openalex,openalex,orthogonal arrays J characteristics,cli,25,1,25,,ok
+07-crossref,crossref,orthogonal arrays J characteristics,cli,25,1,25,,ok
+07-semantic,semantic,orthogonal arrays J characteristics,cli,25,1,25,,ok
+07-zenodo,zenodo,orthogonal arrays J characteristics,cli,25,1,0,,"CLI failed (see direct) {'zenodo': ""'str' object has no attribute 'isoformat'""}"
+08-arxiv,arxiv,binary Mastermind nonadaptive,cli,25,1,0,,empty (unconfirmed)
+08-openalex,openalex,binary Mastermind nonadaptive,cli,25,1,15,,ok
+08-crossref,crossref,binary Mastermind nonadaptive,cli,25,1,25,,ok
+08-semantic,semantic,binary Mastermind nonadaptive,cli,25,1,0,,429 encountered
+08-zenodo,zenodo,binary Mastermind nonadaptive,cli,25,1,0,,"CLI failed (see direct) {'zenodo': ""'str' object has no attribute 'isoformat'""}"
+09-arxiv,arxiv,hypercubes distance matrix resolving pairs,cli,25,1,0,,empty (unconfirmed)
+09-openalex,openalex,hypercubes distance matrix resolving pairs,cli,25,1,25,,ok
+09-crossref,crossref,hypercubes distance matrix resolving pairs,cli,25,1,25,,ok
+09-semantic,semantic,hypercubes distance matrix resolving pairs,cli,25,1,0,,429 encountered
+09-zenodo,zenodo,hypercubes distance matrix resolving pairs,cli,25,1,0,,"CLI failed (see direct) {'zenodo': ""'str' object has no attribute 'isoformat'""}"
+10-arxiv,arxiv,balanced detecting matrices,cli,25,1,0,,empty (unconfirmed)
+10-openalex,openalex,balanced detecting matrices,cli,25,1,25,,ok
+10-crossref,crossref,balanced detecting matrices,cli,25,1,25,,ok
+10-semantic,semantic,balanced detecting matrices,cli,25,1,0,,429 encountered
+10-zenodo,zenodo,balanced detecting matrices,cli,25,1,0,,"CLI failed (see direct) {'zenodo': ""'str' object has no attribute 'isoformat'""}"
+11-arxiv,arxiv,coin weighing binary search matrices,cli,25,1,0,,empty (unconfirmed)
+11-openalex,openalex,coin weighing binary search matrices,cli,25,1,25,,ok
+11-crossref,crossref,coin weighing binary search matrices,cli,25,1,25,,ok
+11-semantic,semantic,coin weighing binary search matrices,cli,25,1,0,,429 encountered
+11-zenodo,zenodo,coin weighing binary search matrices,cli,25,1,0,,"CLI failed (see direct) {'zenodo': ""'str' object has no attribute 'isoformat'""}"
+00-zenodo-direct,zenodo,metric dimension hypercubes,publication mostrecent,25,1,25,66979,ok
+01-zenodo-direct,zenodo,resolving sets hypercubes,publication mostrecent,25,1,25,55321,ok
+02-zenodo-direct,zenodo,nonadaptive coin weighing detecting matrices,publication mostrecent,25,1,25,40957,ok
+03-zenodo-direct,zenodo,dissociated sets binary vectors,publication mostrecent,25,1,25,81374,ok
+04-zenodo-direct,zenodo,detecting matrices multiuser coding,publication mostrecent,25,1,25,54355,ok
+05-zenodo-direct,zenodo,ternary signature codes uniquely decodable,publication mostrecent,25,1,25,45546,ok
+06-zenodo-direct,zenodo,partial Hadamard matrices classification,publication mostrecent,25,1,25,197954,ok
+07-zenodo-direct,zenodo,orthogonal arrays J characteristics,publication mostrecent,25,1,25,860936,ok
+08-zenodo-direct,zenodo,binary Mastermind nonadaptive,publication mostrecent,25,1,25,25952,ok
+09-zenodo-direct,zenodo,hypercubes distance matrix resolving pairs,publication mostrecent,25,1,25,204278,ok
+10-zenodo-direct,zenodo,balanced detecting matrices,publication mostrecent,25,1,25,55397,ok
+11-zenodo-direct,zenodo,coin weighing binary search matrices,publication mostrecent,25,1,25,107336,ok
+12-zenodo-direct,zenodo,"""detecting matrix"" AND hypercube",publication mostrecent,25,1,1,1,ok
+13-zenodo-direct,zenodo,"""dissociated sets"" AND binary",publication mostrecent,25,1,0,0,ok
+14-zenodo-direct,zenodo,"""resolving the hypercube""",publication mostrecent,25,1,0,0,ok
+15-zenodo-direct,zenodo,"""A303735""",publication mostrecent,25,1,1,1,ok
+16-zenodo-direct,zenodo,"""detecting matrices"" AND ternary",publication mostrecent,25,1,0,0,ok
+t00-openalex,openalex,"""metric dimension"" AND hypercube*",title.search newest,100,1,0,,HTTP 400 wildcard (see x00-x02)
+t01-openalex,openalex,resolving AND hypercube*,title.search newest,100,1,0,,HTTP 400 wildcard (see x00-x02)
+t02-openalex,openalex,"""detecting matrices""",title.search newest,100,1,7,7,ok
+t03-openalex,openalex,"""dissociated sets""",title.search newest,100,1,40,40,ok
+t04-openalex,openalex,"""nonadaptive"" AND ""coin weighing""",title.search newest,100,1,0,0,ok
+t05-openalex,openalex,"""partial Hadamard matrices""",title.search newest,100,1,21,21,ok
+t06-openalex,openalex,"""uniquely decodable"" AND ""CDMA""",title.search newest,100,1,7,7,ok
+t07-openalex,openalex,"""binary"" AND ""mastermind""",title.search newest,100,1,0,0,ok
+t08-openalex,openalex,"""orthogonal arrays"" AND ""strength""",title.search newest,100,1,100,124,ok
+t09-openalex,openalex,"""resolvability"" AND ""Hamming""",title.search newest,100,1,1,1,ok
+t10-openalex,openalex,"""signature codes"" AND ""adder""",title.search newest,100,1,15,15,ok
+t11-openalex,openalex,"""detecting matrix""",title.search newest,100,1,28,28,ok
+t12-openalex,openalex,"""doubly resolving"" AND hypercube*",title.search newest,100,1,0,,HTTP 400 wildcard (see x00-x02)
+t13-openalex,openalex,"""metric dimension"" AND ""Hamming graphs""",title.search newest,100,1,9,9,ok
+x00-openalex,openalex,"""metric dimension"" AND (hypercubes OR hypercube)",title.search newest,100,1,4,4,ok
+x01-openalex,openalex,resolving AND (hypercube OR hypercubes),title.search newest,100,1,9,9,ok
+x02-openalex,openalex,"""doubly resolving"" AND (hypercube OR hypercubes)",title.search newest,100,1,2,2,ok
+x03-openalex,openalex,"""coin weighing""",title.search newest,100,1,27,27,ok
+x04-openalex,openalex,"""resolving the hypercube""",title.search newest,100,1,1,1,ok
+x05-openalex,openalex,"""metric dimensions"" AND hypercubes",title.search newest,100,1,1,1,ok
+x06-openalex,openalex,"""detection problem"" AND combinatory",title.search newest,100,1,2,2,ok
+x07-openalex,openalex,"""detecting sets"" AND coins",title.search newest,100,1,0,0,ok
+x08-openalex,openalex,"""uniquely decodable"" AND ""ternary""",title.search newest,100,1,2,2,ok
+x09-openalex,openalex,"""two-level orthogonal arrays""",title.search newest,100,1,20,20,ok
+x10-openalex,openalex,"""orderly"" AND ""isomorphism"" AND read",title.search newest,100,1,0,0,ok
+x11-openalex,openalex,"""Mastermind"" AND (static OR nonadaptive OR non-adaptive)",title.search newest,100,1,6,6,ok
+x12-openalex,openalex,"""binary hypercube"" AND ""dissociated""",title.search newest,100,1,0,0,ok
+x13-openalex,openalex,"""partial Hadamard"" AND classification",title.search newest,100,1,1,1,ok

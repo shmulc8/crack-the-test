@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter
 import json
+import re
 from zipfile import ZipFile
 from itertools import product
 from pathlib import Path
@@ -63,11 +64,15 @@ def audit(cols, expected, label):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--jung-archive", type=Path, help="optional Zenodo 24935772 ZIP")
+    parser.add_argument("--jung-archive", type=Path, help="optional Zenodo 24978843 ZIP")
     archive = parser.parse_args().jung_archive
     if archive:
         with ZipFile(archive) as z:
-            path = "informatica-metric-dim-q16-1.0.0/witnesses/witnesses_metric_dim_q16.json"
+            paths = [name for name in z.namelist() if re.fullmatch(
+                r"informatica-metric-dim-q16-1\.0\.\d+/witnesses/witnesses_metric_dim_q16\.json", name)]
+            if len(paths) != 1:
+                raise ValueError("expected one Jung witness file")
+            path = paths[0]
             witness = json.loads(z.read(path))["near_miss_9x16_err6"]["rows"]
         if len(witness) != 9 or any(len(r) != 16 or set(r) - {-1, 1} for r in witness):
             raise ValueError("invalid archived matrix")

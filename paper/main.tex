@@ -7,6 +7,11 @@
 \usepackage{microtype}
 \usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Exact Metric Dimensions and Detecting-Matrix Certificates for Hypercubes},
+  pdfauthor={Shmulik Cohen},
+  pdfkeywords={metric dimension, hypercube, detecting matrix, coin weighing}
+}
 
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}
@@ -19,24 +24,27 @@
 
 \title{Exact Metric Dimensions and\\Detecting-Matrix Certificates for Hypercubes}
 \author{Shmulik Cohen\\\normalsize Tel Aviv University, Tel Aviv, Israel\\\normalsize\href{mailto:shmulikcohen@mail.tau.ac.il}{\texttt{shmulikcohen@mail.tau.ac.il}}}
-\date{August 2026; revised December 2026}
+\date{August 2026, revised December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We determine the metric dimension of the binary hypercube in dimensions
-fourteen through eighteen. The minimum is nine landmarks in dimensions
-fourteen and fifteen, and ten in the next three dimensions. A single computer-assisted exclusion underlies
-both lower bounds. Splitting a putative nine-row detector at a closest
-pair of rows gives a smaller detecting matrix on their agreement
-coordinates. If every pair is far apart, Walsh inversion reduces the
-search to three types of orthogonal frames. In fact, any nine landmarks
-in dimension sixteen fail to distinguish two vertices at distance at most
-twelve. A covering argument then forces at least 768 unresolved
-pairs for nine landmarks in dimension eighteen. Two explicit binary matrices give the matching upper bounds
-and show, together with the exclusion, that fifteen, sixteen and
-seventeen coins each require nine nonadaptive binary weighings.
+We prove that the binary hypercubes of dimensions 16, 17 and 18 each
+have metric dimension 10. The proof also recovers the earlier value 9
+in dimensions 14 and 15. The key step is a computer-assisted exclusion
+of nine landmarks in dimension 16. After allowing landmarks to be
+replaced by their antipodes, we choose a closest pair. If the pair
+differs in at most six coordinates, we enumerate the possible matrices
+on the agreement coordinates and test which columns can be added back.
+Otherwise five rows are mutually orthogonal, and Walsh inversion
+reduces the search to three types of frames. In fact, any nine landmarks
+in dimension 16 fail to distinguish two vertices at distance at most 12.
+A covering argument then forces at least 768 unresolved pairs for nine
+landmarks in dimension 18. An explicit binary detecting matrix with
+nine rows and 17 columns gives the matching upper bound of 10 landmarks
+and shows, together with the exclusion, that 15, 16 and 17 coins each
+require nine nonadaptive binary weighings.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -77,8 +85,24 @@ reports ten landmarks at sixteen and seventeen, and eleven at
 eighteen and nineteen. Jung \cite{jung} gives an
 explicit construction at sixteen by extending the earlier nine-row
 example at fifteen and leaves the nine-row exclusion open.
-We give a ten-landmark construction at eighteen and exclude nine
-landmarks already at sixteen.
+The comparison is summarized below. The upper bounds in the middle
+column are from Hertz \cite[Tables 1 and 2]{hertz2020}.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+Dimension & Earlier upper bound & Exact value here\\
+\midrule
+16 & 10 & 10\\
+17 & 10 & 10\\
+18 & 11 & 10\\
+\bottomrule
+\end{tabular}
+\end{center}
+One lower bound and one construction suffice for all three equalities.
+Deleting coordinates preserves detection, so a nine-row detector at
+width seventeen or eighteen would yield one at sixteen. Conversely,
+our ten-row detector at width eighteen restricts to the two smaller
+widths.
 
 \paragraph{Why compare two landmarks first?}
 Suppose two landmarks agree on thirteen coordinates and disagree on
@@ -101,6 +125,9 @@ are independent of the proof of Theorem~\ref{thm:main}.
 Call a matrix $W$ \emph{detecting} if all subset sums of its columns
 are distinct over the integers. Equivalently, $Wx$ determines every
 binary input $x$.
+
+We recall the sign criterion of Beardon \cite[Theorem 2.2]{beardon},
+in the form given by Laird et al.\ \cite[Corollary 2.3]{laird}.
 
 \begin{lemma}\label{lem:equivalence}
 The cube $Q_n$ can be resolved with at most $q$ landmarks if and only
@@ -134,7 +161,9 @@ the baseline and rescaling gives a count. Write $D(k)$ for the
 maximum size of a subset of $\{0,1\}^k$ with distinct subset sums,
 also called a dissociated set. Thus $M(n)\le k$ if and only if
 $D(k)\ge n$. McKay's catalogue \cite{mckaydata} covers heights through
-seven.
+seven. McKay also reported sets of size fourteen at height eight
+and size sixteen at height nine \cite{mckayanswer}. The question at
+height eight is whether a fifteenth column is possible.
 
 The equality $M(14)=8$ already follows from Lu and Ye
 \cite[Theorem 3.4 and Table 2]{luye2022} and McKay's bound $D(7)=12$.
@@ -195,6 +224,11 @@ These checks do not depend on the lower-bound search.
 \section{Splitting at a closest pair}\label{sec:split}
 It remains to exclude an $8\times14$ and a $9\times16$ sign detector.
 We start with the latter. The former will occur as a subproblem.
+For the balanced formulation and row symmetries see Miller
+\cite[slides 11 and 19]{miller}. Deleting one binary row together
+with its support gives a necessary test on the remaining columns.
+We use a closest pair to choose that row, then characterize exactly
+which columns can be put back.
 
 The \emph{projective distance} between two rows is the smaller of the
 numbers of agreements and disagreements. Fix a pair at minimum
@@ -208,7 +242,8 @@ After permuting columns the matrix has the form
  1-2A & 1-2B
  \end{pmatrix},\qquad m=16-d ,
 \]
-where $A,B$ have seven binary rows. For a binary matrix $C$, define
+where $A,B$ have seven binary rows. Call a vector \emph{balanced}
+if its entries sum to zero. For a binary matrix $C$, define
 \[
  \Delta(C)=\{Cz:z\in\ternary^{\operatorname{width}(C)},\
                     \mathbf1^\top z=0\}.
@@ -226,6 +261,8 @@ separately on each block. The other seven equations become $Ax+Bz=0$.
 The set $\Delta(A)$ is invariant under negation.
 \end{proof}
 
+Clique extension is also used to generate partial Hadamard matrices
+\cite{alvarez}. Here adjacency tests avoidance of balanced differences.
 For a given $A$ make a graph on the 128 seven-bit columns, joining
 $u\ne v$ when $u-v\notin\Delta(A)$. The columns of $B$ must be distinct
 and form a clique. For $d\le6$ there are only two further tests.
@@ -250,6 +287,9 @@ since they also act on $B$, and complements merely negate coordinates
 of balanced sums. We do not change the distinguished row.
 
 \subsection{Orderly generation}
+We use the orderly generation scheme of the earlier enumeration
+\cite{cohen}, also used by Jung \cite[Section 5]{jung} for the
+five-row example.
 Sort the distinct column types and take the lexicographically least
 list in each orbit. Its first element is zero by translation. Every
 prefix is least in its own orbit. Indeed, an image reducing the sorted
@@ -362,8 +402,9 @@ balanced relation. Its support has size $2|P|\le12$.
 This gives the first line of the table. For $d\le2$ the agreement
 block has $m=16-d\ge14$ columns. The relation from
 Lemma~\ref{fourteen} on fourteen of them extends by zeros and defeats
-all nine rows. For $3\le d\le6$ the remaining four lines exclude
-every completion by Lemma~\ref{extend}.
+all nine rows. For $3\le d\le6$ the remaining four lines
+exclude every completion with minimum projective distance $d$ by
+Lemma~\ref{extend} and the row-distance tests.
 
 \section{When every pair of rows is far apart}\label{sec:far}
 Suppose $d\ge7$. All distances are then in $\{7,8,9\}$. Classify
@@ -376,6 +417,8 @@ $\mathrm{OA}(16,4,2,2)$. Stufken and Tang \cite[Theorem 2 and
 Table 3]{stufken} give five classes under ordinary array isomorphism.
 Our equivalence permits the distinguished row to change. We give
 the short reduction explicitly to specify the larger symmetry group.
+Fourier methods for partial Hadamard matrices have also been used
+for asymptotic counting \cite{delauney}.
 
 \begin{lemma}\label{walsh}
 Up to signed permutations of rows and columns there are precisely
@@ -492,7 +535,9 @@ Table~2 is eleven.
 
 \section{How many pairs must collide?}\label{sec:collisions}
 For a sign matrix $W$ of width $n$, let $C(W)$ count unordered
-pairs of distinct vertices with identical distance lists. For a nonzero
+pairs of distinct vertices with identical distance lists. This count
+is a familiar search objective \cite{hertz2020}. We seek a lower
+bound valid for every choice of landmarks. For a nonzero
 ternary difference $z$ with support size $s$, exactly $2^{n-s}$ pairs
 have difference $z$ up to sign. The vertices are fixed on the support
 and agree arbitrarily elsewhere. Thus
@@ -579,7 +624,9 @@ of cost one. They need not themselves be supports.
 The complements now cover all $t$-sets by blocks of size $n-12$,
 each costing one unit. For $t=0$ one block is necessary. For $t=1$
 we need at least $\lceil n/(n-12)\rceil$ blocks, giving five at
-fifteen and four at seventeen. At eighteen, fix any coordinate $i$. All seventeen
+fifteen and four at seventeen. At eighteen we apply the
+Sch\"onheim covering bound \cite[Theorem I]{schonheim} to pairs
+covered by six-sets. Fix any coordinate $i$. All seventeen
 pairs $\{i,j\}$ with $j\ne i$ must be covered. A six-set containing
 $i$ covers only five of these pairs. Thus the number $b_i$ of blocks
 through $i$ satisfies $5b_i\ge17$, so $b_i\ge4$. With $b$ blocks,
@@ -614,7 +661,8 @@ Any rejected partial set remains invalid under extension.
 Removing columns $1,13,14$ works. The insertion order first gave a
 solution differing in six entries after undoing the sign normalizations.
 A closer match is possible by reordering the insertions. In the original
-labeling either of the following sets of four entry flips suffices:
+labeling, with both row and column indices starting at one, either
+of the following sets of four entry flips suffices.
 \[
 \begin{array}{cccc}
  (3,13)&(4,14)&(6,14)&(7,1)\\
@@ -675,9 +723,8 @@ python3 q18/verify.py --full --python --repair
 python3 lean/check.py
 python3 q18/blockers.py --lean --z3
 \end{verbatim}
-To check the printed matrices against the input files, run
-\texttt{python3 check\_matrices.py} in the archive root. From the
-ancillary directory, compile \texttt{rustc -O --edition=2021 verify.rs}
+In the same directory, run \texttt{python3 check\_matrices.py}
+to compare the printed matrices with the input files. Compile \texttt{rustc -O --edition=2021 verify.rs}
 and run \texttt{./verify --count} on a certificate file to check the
 kernel by two methods.
 
@@ -706,7 +753,7 @@ ternary matrices. Z3 rules out shorter representations for thirty
 selected targets. The global exclusions rely on the Rust enumeration.
 
 \section*{Acknowledgments}
-The author thanks Victor S. Miller for insightful discussions and for sharing independent MaxSAT data on smaller hypercubes, and Noga Alon and Shahar Maoz for their advice regarding the submission of this work.
+The author thanks Victor S. Miller for discussions of how small row supports reduce the search and for sharing independent MaxSAT data on smaller hypercubes, and Noga Alon and Shahar Maoz for their advice regarding the submission of this work.
 
 \appendix
 \section{Why a paired construction stops at seventeen}
@@ -715,6 +762,12 @@ The closest pair of a ten-row width-eighteen detector must have
 projective distance at least three. Otherwise its agreement block
 would give a nine-row detector on at least sixteen columns. We give
 a further restriction for a family of width-seventeen detectors.
+
+The ternary problem is also studied under the name of uniquely
+decodable signature codes. Replacing each binary input $x$ by
+$2x-\mathbf1$ preserves injectivity. Kulhandjian, D'Amours and
+Kulhandjian \cite[Section II]{kulhandjian} report exhaustive results
+at heights three and four, with widths five and eight respectively.
 
 \begin{theorem}\label{tern}
 The maximum width of a five-row detecting matrix with ternary entries
@@ -826,15 +879,17 @@ checks that $Wz=0$ has no nonzero ternary solution by joining opposite
 signed sums of two halves of the columns. By Lemma~\ref{lem:equivalence}
 this gives the indicated upper bound.
 
-Let $\Psi$ denote the doubly resolving dimension. Taking $G=Q_1$ and $H=Q_{n-1}$ in C\'aceres et al.~\cite[Theorem 4.1]{caceres2007} gives $\beta(Q_n)\le\Psi(Q_{n-1})$, since $\beta(Q_1)=1$. Thus the entries $\Psi(Q_{25})\le14$ and $\Psi(Q_{28})\le15$ in Lu and Ye~\cite[Table 3]{luye2022} already imply $\beta(Q_{26})\le14$ and $\beta(Q_{29})\le15$. Lu and Ye also explicitly note $\beta(Q_{28})\le\Psi(Q_{28})\le15$. The corresponding matrices in this work are witnesses for those literature-derived bounds. For $Q_{24}$, the same product construction with $\Psi(Q_{23})\le14$ recovers 14, not 13.
+Let $\Psi$ denote the doubly resolving dimension. Taking $G=Q_1$ and $H=Q_{n-1}$ in C\'aceres et al.~\cite[Theorem 4.1]{caceres2007} gives $\beta(Q_n)\le\Psi(Q_{n-1})$, since $\beta(Q_1)=1$. Thus the entries $\Psi(Q_{25})\le14$ and $\Psi(Q_{28})\le15$ in Lu and Ye~\cite[Table 3]{luye2022} already imply $\beta(Q_{26})\le14$ and $\beta(Q_{29})\le15$. Lu and Ye also explicitly note $\beta(Q_{28})\le\Psi(Q_{28})\le15$. The corresponding matrices in this work are witnesses for those literature-derived bounds. For $Q_{24}$, the same product construction with $\Psi(Q_{23})\le14$
+gives 14. The certificate for 13 already appears in the earlier
+manuscript \cite{cohen}. Table~\ref{tab:bounds} compares the bounds.
 
-\begin{table}[t]
+\begin{table}[!hb]
 \centering
-\caption{Upper bounds derived from the cited literature and certified by the matrices here.}
+\caption{Upper bounds compared with the earlier certificates \cite{cohen}.}
 \label{tab:bounds}
 \begin{tabular}{ccc}
 \toprule
-Dimension $n$ & Literature bound & Certified bound $\beta(Q_n)$\\
+Dimension $n$ & Comparison bound & Certified upper bound\\
 \midrule
 24 & 14 \cite{hertz2020,luye2022} & 13\\
 26 & 14 \cite{caceres2007,luye2022} & 14\\
@@ -939,6 +994,6 @@ In each block, \texttt{+} denotes $+1$ and \texttt{-} denotes $-1$.
 \smallskip
 \noindent\textbf{Declaration of generative AI and AI-assisted technologies.} During this project, the author used Anthropic Claude, OpenAI Codex, and Antigravity to assist with software development, computational experimentation and verification, and manuscript drafting and revision. The author takes full responsibility for the work.
 
-\bibliographystyle{plain}
+\bibliographystyle{plainurl}
 \bibliography{references}
 \end{document}

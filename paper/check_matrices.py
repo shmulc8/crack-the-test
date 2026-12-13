@@ -3,10 +3,12 @@ from pathlib import Path
 import re
 
 root = Path(__file__).resolve().parent
-text = (root / 'main.tex').read_text()
-path = root / 'anc' / 'certificates'
-if not path.exists():
+if root.name == 'anc':
+    path = root / 'certificates'
+    text = (root.parent / 'main.tex').read_text()
+else:
     path = root.parent / 'matrices'
+    text = (root / 'main.tex').read_text()
 
 for name in ('M14_le_8', 'M17_le_9', 'beta_Q15_le_9', 'beta_Q18_le_10',
              'beta_Q24_le_13', 'beta_Q26_le_14', 'beta_Q29_le_15'):

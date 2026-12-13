@@ -1,0 +1,14 @@
+Title
+Exact Metric Dimensions and Detecting-Matrix Certificates for Hypercubes
+
+Authors
+Shmulik Cohen
+
+Abstract
+We prove that the binary hypercubes of dimensions 16, 17 and 18 each have metric dimension 10. The proof also recovers the earlier value 9 in dimensions 14 and 15. The key step is a computer-assisted exclusion of nine landmarks in dimension 16. After allowing landmarks to be replaced by their antipodes, we choose a closest pair. If the pair differs in at most six coordinates, we enumerate the possible matrices on the agreement coordinates and test which columns can be added back. Otherwise five rows are mutually orthogonal, and Walsh inversion reduces the search to three types of frames. In fact, any nine landmarks in dimension 16 fail to distinguish two vertices at distance at most 12. A covering argument then forces at least 768 unresolved pairs for nine landmarks in dimension 18. An explicit binary detecting matrix with nine rows and 17 columns gives the matching upper bound of 10 landmarks and shows, together with the exclusion, that 15, 16 and 17 coins each require nine nonadaptive binary weighings.
+
+Comments
+16 pages. Includes ancillary source code, certificates and verification instructions.
+
+Suggested primary category
+math.CO (Combinatorics)

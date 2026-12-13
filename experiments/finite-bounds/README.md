@@ -208,7 +208,7 @@ scores, by freely setting the common coordinates outside the support.
 
 | 9×16 matrix | Nonzero kernel vectors | Unordered colliding key pairs | Keys with unique scores |
 |---|---:|---:|---:|
-| [Jung, §5 and archive](https://zenodo.org/records/24935772) | 6 | 9,216 | 50,176 |
+| [Jung, §5 and archive](https://zenodo.org/records/24978843) | 6 | 9,216 | 50,176 |
 | [Minimize kernel count](near_Q16_9.txt) | 2 | 4,096 | 57,344 |
 | [Earlier pair search](near_Q16_pairs.txt) | 20 | 448 | 64,640 |
 | [Best pair count found here](../q16/certificates/near368.txt) | 16 | 368 | 64,812 |
@@ -225,12 +225,12 @@ row distance up to sign is at least seven.
 Trying every absent normalized column in the repo's original 9×15 gives a
 minimum of eight nonzero vectors. Dropping the last column of the first new
 matrix gives another detecting 9×15 whose 241 extensions have minimum two.
-For the archive comparison, pass `--jung-archive /path/to/informatica-metric-dim-q16-1.0.0.zip`
+For the archive comparison, pass `--jung-archive /path/to/informatica-metric-dim-q16-1.0.2.zip`
 to `near.py`. It reads the witness JSON without running archived code.
 
 ## Related work
 
-- [Henry Chan Jung, December 2026](https://zenodo.org/records/24935772)
+- [Henry Chan Jung, December 2026](https://zenodo.org/records/24978843)
   gives a 10×16 extension of Cohen's 9×15 and DRAT exclusions for Q₃…Q₉.
   Proposition 1 provides the single-bit padding comparison above.
 - [Zijie Gu, October 2026, Theorem 1.2 and Lemma 2.1](https://arxiv.org/pdf/2610.26970)
