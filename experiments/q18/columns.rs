@@ -1,4 +1,4 @@
-//! Keep 15 columns and test every completion by three or four new columns.
+//! Keep 14 or 15 columns and test every completion by three or four new columns.
 //! Only signed sums in [-4,4]^10 can block a completion.
 use super::WIDTH;
 // Ten six-bit lanes. Even after adding or subtracting 15 columns, each
@@ -60,10 +60,11 @@ fn extend(
     choices: &[u64],
     goal: usize,
     counts: &mut [u64; 5],
+    stop_at_goal: bool,
 ) -> bool {
     counts[picked.len()] += 1;
     if picked.len() == goal {
-        return true;
+        return stop_at_goal;
     }
     // Test relations by the last new column used. Its coefficient
     // can be fixed to +1. Each earlier one can be zero or either sign.
@@ -86,7 +87,7 @@ fn extend(
         }
         picked.push(x);
         // A failed subset already has a collision. Keep earlier survivors.
-        if extend(table, picked, &good, goal, counts) {
+        if extend(table, picked, &good, goal, counts, stop_at_goal) {
             return true;
         }
         picked.pop();
@@ -95,7 +96,11 @@ fn extend(
     false
 }
 
-pub fn check(rows: &[u64], goal: usize, start: usize, end: usize) {
+/// In keep14 mode count all completions to width 18. Otherwise stop
+/// after finding the first detector of the requested width.
+pub fn check(rows: &[u64], goal: usize, start: usize, end: usize, keep14: bool) {
+    let removed = if keep14 { 4 } else { 3 };
+    let mut histogram = std::collections::BTreeMap::<u64, u64>::new();
     // Normalize all columns so the first row is negative. Negate that
     // entire row in the input first to reproduce the discovery ordering.
     let types: Vec<_> = (0..512).map(|i| column(1023 ^ (2 * i + 1))).collect();
@@ -112,7 +117,7 @@ pub fn check(rows: &[u64], goal: usize, start: usize, end: usize) {
     let mut counts = [0u64; 5];
     let mut tested = 0;
     for drop in (0usize..1 << WIDTH)
-        .filter(|d| d.count_ones() == 3)
+        .filter(|d| d.count_ones() == removed)
         .skip(start)
         .take(end - start)
     {
@@ -123,10 +128,12 @@ pub fn check(rows: &[u64], goal: usize, start: usize, end: usize) {
             .filter_map(|(j, &x)| (drop & (1 << j) == 0).then_some(x))
             .collect();
         if !core(&fixed, &mut table) {
+            assert!(!keep14, "the input must be a detector in --keep14 mode");
             continue;
         }
         let mut picked = Vec::new();
-        if extend(&table, &mut picked, &types, goal, &mut counts) {
+        let before = counts[goal];
+        if extend(&table, &mut picked, &types, goal, &mut counts, !keep14) {
             println!("drop={drop}");
             for i in 0..10 {
                 println!(
@@ -144,6 +151,13 @@ pub fn check(rows: &[u64], goal: usize, start: usize, end: usize) {
             }
             break;
         }
+        if keep14 {
+            *histogram.entry(counts[goal] - before).or_insert(0) += 1;
+        }
+    }
+    if keep14 {
+        println!("keep14 range={start}..{end} tested={tested}/3060 histogram={histogram:?} levels={counts:?}");
+        return;
     }
     println!(
         "add={goal} range={start}..{end} tested={tested} levels={:?}",

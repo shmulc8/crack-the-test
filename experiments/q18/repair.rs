@@ -124,17 +124,21 @@ fn main() {
         assert_eq!(std::env::args().len(), 2);
         return edits::check(&rows);
     }
-    if let Some(flag @ ("--columns" | "--extend")) = std::env::args().nth(1).as_deref() {
+    if let Some(flag @ ("--columns" | "--extend" | "--keep14")) = std::env::args().nth(1).as_deref()
+    {
+        let keep14 = flag == "--keep14";
+        let total = if keep14 { 3060 } else { 816 };
         let range: Vec<usize> = std::env::args()
             .skip(2)
             .map(|s| s.parse().unwrap())
             .collect();
         let (start, end) = match range.as_slice() {
-            [] => (0, 816),
-            &[start, end] if start < end && end <= 816 => (start, end),
-            _ => panic!("expected --columns or --extend [start end]"),
+            [] => (0, total),
+            &[start, end] if start < end && end <= total => (start, end),
+            _ => panic!("expected {flag} [start end] within 0..{total}"),
         };
-        return columns::check(&rows, if flag == "--columns" { 3 } else { 4 }, start, end);
+        let goal = if flag == "--columns" { 3 } else { 4 };
+        return columns::check(&rows, goal, start, end, keep14);
     }
     let args: Vec<_> = std::env::args()
         .skip(1)
