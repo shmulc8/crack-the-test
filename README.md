@@ -41,7 +41,7 @@ from each binary weighing row r; the signed sums then determine all the
 weighing counts.
 
 The value M(14) = 8 already follows from two sources: [Lu–Ye, Theorem 3.4
-and Table 2](https://arxiv.org/html/2012.00396), give Ψ(Q₁₄) ≤ 9 and
+and Table 2](https://arxiv.org/html/2012.00396) give Ψ(Q₁₄) ≤ 9 (VNS and IPBS columns) and
 Ψ(Qₙ) = M(n) + 1; [McKay's catalogue](https://users.cecs.anu.edu.au/~bdm/data/dissociated.html)
 gives a maximum of 12 dissociated vectors in {0,1}⁷, ruling out seven
 weighings for 14 coins. The computation here also gives M(14) ≥ β(Q₁₄) − 1 = 8,
@@ -72,9 +72,9 @@ exactly and whose runtime is comparable.
 
 [Cáceres et al., Theorem 4.1](https://arxiv.org/pdf/math/0507527#page=4),
 applied to Q₁ × Qₙ₋₁, gives β(Qₙ) ≤ Ψ(Qₙ₋₁).
-[Lu–Ye, Table 3](https://arxiv.org/html/2012.00396), gives Ψ(Q₂₅) ≤ 14
+[Lu–Ye, Table 3](https://arxiv.org/html/2012.00396) gives Ψ(Q₂₅) ≤ 14
 and Ψ(Q₂₈) ≤ 15. The Q₂₆ and Q₂₉ matrices thus give explicit witnesses for
-bounds that already follow from the literature.
+bounds that already follow from the literature. Lu–Ye also explicitly note β(Q₂₈) ≤ Ψ(Q₂₈) ≤ 15.
 
 In riddle form, a score-only true/false test with 24, 26 or 29 questions
 can be guaranteed perfect in at most 14, 15 or 16 attempts, respectively.
@@ -164,6 +164,7 @@ The certificates stand on their own: verification never touches the search code.
 - N. Nikolić, M. Čangalović, I. Grujičić, *Symmetry properties of resolving sets and
   metric bases in hypercubes*, Optim. Lett. 11 (2017) — greedy bounds to n=22, then
   dynamic-programming bounds for 23 ≤ n ≤ 90.
+- J. Cáceres et al., [*On the Metric Dimension of Cartesian Products of Graphs*](https://doi.org/10.1137/050641867), SIAM J. Discrete Math. 21 (2007), 423–441.
 - A. Hertz, *An IP-based swapping algorithm for the metric dimension and minimal doubly
   resolving set problems in hypercubes*, Optim. Lett. (2020).
 - C. Lu, Q. Ye, *A bridge between the minimal doubly resolving set problem in (folded)

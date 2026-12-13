@@ -56,6 +56,14 @@ meets the same-runtime requirement while using no `unsafe` Rust and no external
 crate dependencies. `run_8x14_rust_audit.sh` preserves the source, binary,
 environment, ten logs, structural check, and hashes.
 
+## December 2026 C replay
+
+On December 13, 2026, a fresh run of the C audit script (source SHA-256
+5d933a5216b6681b3df71b46adde8d9e3655babfca8d313a37bf92b0f3559a0e) found zero solutions in every partition.
+All ten complete per-depth node vectors matched the recorded vectors above,
+and the audit bundle passed its SHA-256 manifest check. This replays the
+existing search; it is not a third-party proof or a different formulation.
+
 ## Ladder reproduced from scratch (matches OEIS A303735 exactly)
   no 7x11, 7x12, 7x13, 7x14   (each ~1s)
   8x11, 8x12, 8x13 all exist  (found instantly)

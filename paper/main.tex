@@ -62,7 +62,7 @@ The vertices of the $n$-dimensional hypercube $Q_n$ are the binary vectors $\bit
 \]
 A minimum resolving set is a \emph{metric basis}. The \emph{metric dimension} of $Q_n$, denoted by $\beta(Q_n)$, is the cardinality of a metric basis.
 
-The metric-dimension problem was introduced independently by Slater \cite{slater1975} and by Harary and Melter \cite{harary1976}. For hypercubes, the problem has deep connections to Cartesian product dimensions, information theory, group testing, nonadaptive coin weighing, and dissociated vector sets in additive combinatorics \cite{caceres2007,cantormills1966,erdosrenyi1963,lindstrom1964,luye2022,sebotannier2004}. Although the asymptotic behavior $\beta(Q_n) = (2+o(1))n / \log_2 n$ is known \cite{erdosrenyi1963}, computing exact small values is notoriously difficult due to the combinatorial explosion of the search space.
+The metric-dimension problem was introduced independently by Slater \cite{slater1975} and by Harary and Melter \cite{harary1976}. For hypercubes, the problem has deep connections to Cartesian product dimensions, information theory, group testing, nonadaptive coin weighing, and dissociated vector sets in additive combinatorics \cite{caceres2007,cantormills1966,erdosrenyi1963,lindstrom1964,luye2022,sebotannier2004}. Although the asymptotic behavior $\beta(Q_n) = (2+o(1))n / \log_2 n$ is known \cite{erdosrenyi1963,lindstrom1964,sebotannier2004}, computing exact small values is notoriously difficult due to the combinatorial explosion of the search space.
 
 The entries through $n=13$ of OEIS sequence A303735 are
 \[
@@ -97,8 +97,9 @@ Let $W \in \signs^{q\times n}$ be a sign matrix with rows $r_1, \dots, r_q \in \
   Wz \neq 0 \quad \text{for every nonzero } z \in \ternary^n.
 \]
 
-\begin{lemma}[Seb\H{o}--Tannier \cite{sebotannier2004}, Lu--Ye \cite{luye2022}]\label{lem:equivalence}
-A resolving set of size $q$ in $Q_n$ exists if and only if there exists a $q\times n$ detecting sign matrix $W \in \signs^{q \times n}$ satisfying $Wz \neq 0$ for all nonzero $z \in \ternary^n$.
+The sign-matrix formulation is a direct rephrasing of Hamming distance; see also the related coin-weighing reductions \cite{sebotannier2004,luye2022}.
+\begin{lemma}\label{lem:equivalence}
+A resolving set of at most $q$ vertices in $Q_n$ exists if and only if there exists a $q\times n$ detecting sign matrix $W \in \signs^{q \times n}$ satisfying $Wz \neq 0$ for all nonzero $z \in \ternary^n$.
 \end{lemma}
 
 \begin{proof}
@@ -106,11 +107,11 @@ Let $v_1, \dots, v_q \in \bits^n$ be candidate landmarks. Setting $W_{ij} = 1 - 
 \[
   d(x,v_i) - d(y,v_i) = \sum_{j=1}^n (x_j - y_j)(1 - 2(v_i)_j) = \sum_{j=1}^n z_j W_{ij},
 \]
-where $z = x - y \in \ternary^n$. Vertices $x \neq y$ have identical metric coordinates if and only if $Wz = 0$.
+where $z = x - y \in \ternary^n$. Vertices $x \neq y$ have identical metric coordinates if and only if $Wz = 0$. Every nonzero ternary $z$ is the difference of two distinct binary vectors (take the indicators of its positive and negative supports). Repeating a row to reach $q$ rows does not change the kernel, and repeated landmarks can be discarded.
 \end{proof}
 
 \begin{proposition}\label{prop:subsetsums}
-A sign matrix $W \in \signs^{q\times n}$ is detecting if and only if all $2^n$ subset sums of its column vectors are pairwise distinct in $\mathbb{Z}^q$ (i.e., its columns form a dissociated set).
+A sign matrix $W \in \signs^{q\times n}$ is detecting if and only if all $2^n$ subset sums of its column vectors are pairwise distinct in $\mathbb{Z}^q$ (i.e., its columns are distinct and form a dissociated set).
 \end{proposition}
 \begin{proof}
 Write $c_i$ for the $i$th column of $W$. If two distinct subsets $A$ and $B$ have the same column sum, then their indicator difference $z=\mathbf{1}_A-\mathbf{1}_B$ is nonzero, belongs to $\ternary^n$, and satisfies $Wz=0$. Conversely, if a nonzero $z\in\ternary^n$ satisfies $Wz=0$, take $A=\{i:z_i=1\}$ and $B=\{i:z_i=-1\}$. These distinct subsets have equal column sums, since $\sum_{i\in A}c_i-\sum_{i\in B}c_i=Wz$.
@@ -233,7 +234,7 @@ With at most 14 columns, each coordinate $v_j$ satisfies $-14 \le v_j \le 14$, s
 
 \section{Symmetry reduction and orderly generation}\label{sec:orderly}
 
-The full automorphism group preserving detecting matrices consists of row signed permutations $O(q, \mathbb{Z}) = (\mathbb{Z}_2)^q \rtimes S_q$ (of order $2^q q!$), combined with column permutations $S_n$ and column sign flips $(\mathbb{Z}_2)^n$. To eliminate redundant isomorphic subtrees, we integrate Read--Farad\v{z}ev orderly generation \cite{faradzev1978,read1978} directly into the tree search.
+The search uses symmetries that preserve detectingness: signed row permutations $O(q, \mathbb{Z}) = (\mathbb{Z}_2)^q \rtimes S_q$ (of order $2^q q!$), combined with column permutations $S_n$ and column sign flips $(\mathbb{Z}_2)^n$. To eliminate redundant isomorphic subtrees, we integrate Read--Farad\v{z}ev orderly generation \cite{faradzev1978,read1978} directly into the tree search.
 
 \subsection{The normalized group action}
 
@@ -339,7 +340,7 @@ Figure~\ref{fig:tree} illustrates the resulting canonical-prefix search tree, in
 \draw (1.3,-5.3)--(0.9,-6.2)--(1.7,-6.2)--cycle;
 \node[font=\scriptsize,anchor=north] at (1.3,-6.2) {\(P_9\)};
 \end{tikzpicture}
-\caption{Schematic of the canonical-prefix search tree for $8\times14$. Each node represents a sorted, collision-free prefix with $c_1=0$. Dashed branches are pruned by collision testing \eqref{eq:collision} or canonical-prefix minimality (Proposition~\ref{prop:prefix}). The depth-6 frontier of $11{,}364$ prefixes is partitioned into 10 disjoint subtrees $P_0,\ldots,P_9$, each verified to contain zero solutions.}
+\caption{Schematic of the canonical-prefix search tree for $8\times14$. Each node represents a sorted, collision-free prefix with $c_1=0$. Dashed branches are pruned by collision testing \eqref{eq:collision} or canonical-prefix minimality (Proposition~\ref{prop:prefix}). The outgoing branches from the $11{,}364$ depth-6 prefixes are assigned to 10 disjoint groups $P_0,\ldots,P_9$, each verified to contain zero solutions.}
 \label{fig:tree}
 \end{figure}
 
@@ -399,7 +400,7 @@ Small-instance agreement & Exact raw solution sets match exhaustive reference en
 Orbit canonicalization & All 13 separately generated canonical $5\times6$ orbit representatives match the reference generator.\\
 Known OEIS ladder & Reproduces exact known sequence values $\beta(Q_{11})=\beta(Q_{12})=\beta(Q_{13})=8$ \cite{oeisA303735}.\\
 Memory \& runtime safety & The small-instance reference suite for \texttt{enum.c} passes under AddressSanitizer and UndefinedBehaviorSanitizer.\\
-Audit verification & A separate fail-closed checker validates log structure, hashes, partition totals, and zero-solution exit status.\\
+Audit verification & The audit scripts check process exit status; a separate checker validates the ten logs, checks the common frontier and zero-solution verdicts, and records SHA-256 digests.\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -414,11 +415,11 @@ If an $8\times 15$ detecting matrix existed, deleting any column would yield an 
 
 The upper bounds in Theorem~\ref{thm:main}(ii) are certified by three explicit sign matrices given in Appendix~\ref{app:certificates}. Table~\ref{tab:bounds} compares them with upper bounds available from the cited literature.
 
-Let $\Psi$ denote the doubly resolving dimension. Taking $G=Q_1$ and $H=Q_{n-1}$ in C\'aceres et al.~\cite[Theorem 4.1]{caceres2007} gives $\beta(Q_n)\le\Psi(Q_{n-1})$, since $\beta(Q_1)=1$. Thus the entries $\Psi(Q_{25})\le14$ and $\Psi(Q_{28})\le15$ in Lu and Ye~\cite[Table 3]{luye2022} already imply $\beta(Q_{26})\le14$ and $\beta(Q_{29})\le15$. The corresponding matrices in this work are explicit witnesses rather than improvements to those bounds.
+Let $\Psi$ denote the doubly resolving dimension. Taking $G=Q_1$ and $H=Q_{n-1}$ in C\'aceres et al.~\cite[Theorem 4.1]{caceres2007} gives $\beta(Q_n)\le\Psi(Q_{n-1})$, since $\beta(Q_1)=1$. Thus the entries $\Psi(Q_{25})\le14$ and $\Psi(Q_{28})\le15$ in Lu and Ye~\cite[Table 3]{luye2022} already imply $\beta(Q_{26})\le14$ and $\beta(Q_{29})\le15$. Lu and Ye also explicitly note $\beta(Q_{28})\le\Psi(Q_{28})\le15$. The corresponding matrices in this work are explicit witnesses rather than improvements to the literature-derived bounds. For $Q_{24}$, the same product construction with $\Psi(Q_{23})\le14$ recovers 14, not 13.
 
 \begin{table}[t]
 \centering
-\caption{Literature-derived upper bounds and explicit matrix sizes.}
+\caption{Upper bounds derived from the cited literature and certified by the matrices here.}
 \label{tab:bounds}
 \begin{tabular}{ccc}
 \toprule
@@ -479,12 +480,12 @@ For each matrix in Appendix~\ref{app:certificates}, two separately written exact
 
 \section{Nonadaptive coin weighing}\label{sec:weighing}
 
-In nonadaptive coin weighing, $M(n)$ denotes the minimum number of spring-scale weighings required to identify all subsets of $n$ coins with known equal genuine weight. The classic coin-weighing problem originated with Erd\H{o}s and R\'enyi \cite{erdosrenyi1963}, Cantor and Mills \cite{cantormills1966}, and Lindstr\"om \cite{lindstrom1964}. Its algebraic connection with hypercube metric dimension and minimal doubly resolving sets was developed by Seb\H{o} and Tannier \cite{sebotannier2004} and Lu and Ye \cite{luye2022}:
+In nonadaptive coin weighing, $M(n)$ denotes the minimum number of spring-scale weighings required to identify the subset of counterfeit coins among $n$ coins when the genuine and counterfeit weights are known and distinct. Early work on this problem includes S\"oderberg and Shapiro, Erd\H{o}s and R\'enyi, Lindstr\"om, and Cantor and Mills \cite{soderbergshapiro1963,erdosrenyi1963,lindstrom1964,cantormills1966}. Its algebraic connection with hypercube metric dimension and minimal doubly resolving sets was developed by Seb\H{o} and Tannier \cite{sebotannier2004} and Lu and Ye \cite{luye2022}:
 \[
   \beta(Q_n) - 1 \le M(n) \le \beta(Q_n).
 \]
 
-The value $M(14)=8$ already follows from the literature. Lu and Ye~\cite[Theorem 3.4 and Table 2]{luye2022} give $\Psi(Q_{14})\le 9$ and $\Psi(Q_n)=M(n)+1$, hence $M(14)\le8$. Conversely, seven weighings would require 14 dissociated binary column vectors in dimension seven, but McKay's catalogue~\cite{mckaydata} gives a maximum of 12. Thus $M(14)\ge8$. The present computation also gives $M(14)\ge\beta(Q_{14})-1=8$, and the artifact~\cite{artifact} supplies an explicit $8\times14$ binary matrix whose $2^{14}$ subset sums are all distinct. These provide a separate derivation and a checkable witness for the known value.
+The value $M(14)=8$ already follows from the literature. Lu and Ye~\cite[Table 2]{luye2022} report $\Psi(Q_{14})\le 9$ in their VNS and IPBS columns. Their Theorem 3.4 gives $\Psi(Q_n)=M(n)+1$, hence $M(14)\le8$. Conversely, seven weighings would require 14 dissociated binary column vectors in dimension seven, but McKay's catalogue~\cite{mckaydata} gives a maximum of 12. Thus $M(14)\ge8$. The present computation also gives $M(14)\ge\beta(Q_{14})-1=8$, and the artifact~\cite{artifact} supplies an explicit $8\times14$ binary matrix whose $2^{14}$ subset sums are all distinct. These provide a separate derivation and a checkable witness for the known value.
 
 \section{Reproducibility and future directions}\label{sec:conclusion}
 
@@ -589,7 +590,7 @@ Each block below displays an exact detecting sign matrix, where \texttt{+} denot
 \noindent\textbf{Competing interests.} The author declares no competing interests.
 
 \smallskip
-\noindent\textbf{Data availability.} All data supporting the findings of this study, including the detecting-matrix certificates and the per-depth node-count vectors, are contained in this article and in the public repository \cite{artifact}.
+\noindent\textbf{Data availability.} The detecting-matrix certificates, per-depth node-count vectors, and scripts to regenerate the audit logs are provided in this article and in the public repository \cite{artifact}.
 
 \smallskip
 \noindent\textbf{Code availability.} The complete source code for the search and verification programs, together with the automated verification suite and reproduction harnesses, is publicly available at \cite{artifact}.
