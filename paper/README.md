@@ -1,6 +1,6 @@
 # Metric Dimension of Hypercubes: Exact Values, Fourier Bounds, and Detecting Matrices
 
-[PDF](main.pdf) · [LaTeX](main.tex) · [Bibliography](references.bib) · [Source with proof files](arxiv.tar.gz) · [arXiv fields](metadata.txt)
+[PDF](main.pdf) · [Review checks](REVIEW.md) · [LaTeX](main.tex) · [Bibliography](references.bib) · [Source with proof files](arxiv.tar.gz) · [arXiv fields](metadata.txt)
 
 A **landmark** is a fixed guess. For example, the guess `0010` tells
 you that the hidden string `0111` differs from it in two positions.

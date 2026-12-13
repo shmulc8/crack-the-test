@@ -48,9 +48,9 @@ unresolved. An explicit set of ten landmarks resolves this cube.
 
 For larger dimensions we express the probability of equal distance
 vectors for two independent uniform vertices as a Fourier integral.
-A change of measure improves the second-order term in the lower
-bound obtained by conditioning on parity in the entropy argument.
-Our finite bounds improve on the corresponding integer bound in
+A change of measure improves the second-order term in the
+parity-conditioned entropy bound. Our finite lower bounds exceed
+the integer bound from the same entropy inequality in
 999 of the 1,006 dimensions from 20 through 1,025. In dimension 29 we
 prove that any twelve landmarks leave at least 2,406,510 pairs
 unresolved, so at least thirteen landmarks are necessary.
@@ -115,14 +115,16 @@ The metric dimensions of the binary hypercubes in dimensions
 \end{theorem}
 In a preliminary version of this work \cite{cohen}, we determined
 the values for $Q_{14}$ and $Q_{15}$. They are recorded in OEIS
-A303735 \cite{oeisA303735}. Here we prove both equalities by a different enumeration.
-The three remaining equalities follow from two results at the
-endpoints of the interval. We give a resolving set of size 10 for
-$Q_{18}$ and exclude every set of size nine for $Q_{16}$.
-Indeed, deleting a coordinate from all landmarks preserves resolution
-in the smaller cube. Two vertices extended by the same bit receive
-the same additional contribution to their distances from each
-landmark. Consequently,
+A303735 \cite{oeisA303735}. Here Lemma~\ref{fourteen} excludes
+eight landmarks in $Q_{14}$ by a different enumeration. The exclusions
+in dimensions 14 and 16 rely on exhaustive computations in Rust.
+Appendix~\ref{app:replay} specifies which steps are formalized in Lean.
+
+For the remaining three equalities it suffices to exclude nine
+landmarks in $Q_{16}$ and construct ten in $Q_{18}$. Deleting a
+coordinate from every landmark preserves resolution, since extending
+two vertices by the same bit adds equal contributions to their
+distances from each landmark. Hence
 \[
  10\le\beta(Q_{16})\le\beta(Q_{17})\le\beta(Q_{18})\le10.
 \]
@@ -965,9 +967,10 @@ detection. We first state the bounds for binary inputs and then
 derive the integral representation for arbitrary alphabet size.
 
 \subsection{Comparison with the entropy bound}
-An entropy argument for sign
-measurements appears in Pad et al.\ \cite{padCdma}. We compare our bound with the following
-refinement. For uniform binary $X$, every entry
+Pad et al.\ \cite[Theorem 6 and Appendix A]{padCdma} use entropy
+to bound the number of sign columns. Miller \cite[slide 15]{miller}
+conditions on the weight of the input. For comparison we condition
+only on its parity. For uniform binary $X$, every entry
 of $WX$ has the entropy $H_n$ of $\operatorname{Bin}(n,1/2)$, in nats.
 All entries reveal the same fair parity bit. Conditioning on it and
 applying subadditivity gives, for a detector,
@@ -995,15 +998,19 @@ finite inequalities that can be optimized uniformly over the unknown matrix.
 \subsection{A variational collision inequality}
 
 Let the input alphabet be $\{0,\ldots,d-1\}$, $d\ge2$, and take
-independent uniform inputs $X,Y$ of length $n$. Write $w_j$ for column
-$j$ of $W$ and use the torus $\T^q=(\R/\pi\Z)^q$. With removable
+independent uniform inputs $X,Y$ of length $n$. A sign matrix
+$W\in\signs^{q\times n}$ detects this alphabet if $x\mapsto Wx$ is
+injective on $\{0,\ldots,d-1\}^n$. Only $d=2$ is needed for the
+hypercube. Write $w_j$ for column $j$ of $W$ and use the torus $\T^q=(\R/\pi\Z)^q$. With removable
 singularities filled in, set
 \[
  K_d(z)=\left(\frac{\sin(dz)}{d\sin z}\right)^2,\qquad
  F(t)=\prod_{j=1}^n K_d(w_j\cdot t).
 \]
-Averaging $\exp(2i\,t\cdot W(X-Y))$ first over the inputs and then
-over $t$ gives
+For each $j$,
+$\E e^{2iz(X_j-Y_j)}=|d^{-1}\sum_{a=0}^{d-1}e^{2iaz}|^2=K_d(z)$.
+By independence the average of $\exp(2i\,t\cdot W(X-Y))$ is $F(t)$.
+Integration annihilates every nonzero frequency, so
 \begin{equation}\label{collision}
  P_W:=\Prob(WX=WY)=\pi^{-q}\int_{\T^q} F(t)\,dt\ge d^{-n},
 \end{equation}
@@ -1022,20 +1029,23 @@ retains exactly the terms indexed by ternary relations $Wz=0$.
 A relation of support size $s>0$ and its negative together contribute
 $2^{1-s}u^s$, and they account for $2^{n-s}$ unordered pairs.
 At $u=1$ the left side is $2^nP_W$ by the double-angle identity,
-giving \eqref{count-probability}. Thus a bound on the sum of the coefficients
-of degrees one through twelve suffices for Corollary~\ref{cover}, whereas the estimates
-below bound the value at one directly.
+giving \eqref{count-probability}. The enumeration and covering
+argument bound $\sum_{s=1}^{12}C_s(W)$ in Corollary~\ref{cover}.
+The Fourier estimates below bound the value at $u=1$ directly.
 
 Fourier methods have several uses in this area. Bshouty
 \cite[Section 2]{bshouty} uses Fourier coefficients to construct and
-decode search matrices. Squared-cosine integrals for scalar subset sums appear
-in Steinerberger \cite[Theorem 1]{steinerbergerSubsetSums}. Gu \cite[Theorem 1.2]{guDistinctSums}
-uses a Gaussian kernel for nonnegative integer vectors in fixed dimension.
-Here the kernel is the exact lattice collision indicator after integration.
-The dimension may grow, and the Gaussian below is a choice of test law.
+decode search matrices. For scalar distinct subset sums, Dubroff,
+Fox and Xu \cite{dubroff} use probabilistic and isoperimetric arguments,
+and Steinerberger \cite[Theorem 1]{steinerbergerSubsetSums} uses a
+squared-cosine integral. For bounded nonnegative integer vectors see
+Costa, Dalai and Della Fiore \cite[Theorem 2.5]{costa} and the Gaussian
+kernel bound of Gu \cite[Theorem 1.2]{guDistinctSums}. Here the number
+of rows may grow with $n$. Integration gives the exact lattice collision
+probability. We use a Gaussian as a test distribution.
 
 \begin{lemma}\label{variational}
-Let $T$ have a density on the torus, differential entropy $h(T)$, and
+Let $W\in\signs^{q\times n}$ and let $T$ have a density on the torus, differential entropy $h(T)$, and
 a law invariant under coordinate sign changes. Suppose the translates
 of its support by $(\pi/2)b$ for even-weight $b\in\{0,1\}^q$ are disjoint
 up to null sets. Then
@@ -1048,14 +1058,16 @@ up to null sets. Then
 Mix the translates uniformly to obtain density $p$. The entropy increases
 by $(q-1)\ln2$. Each translate preserves $F$ because $w_j\cdot b$
 is even. Restrict the integral to $p>0$ and apply Jensen's inequality
-to $\ln\E_p(F/p)$. Sign invariance makes every column's contribution to
+to obtain
+$\ln\int F\ge\ln\E_p(F/p)\ge\E_p\ln F+h(T)+(q-1)\ln2$.
+Sign invariance makes every column's contribution to
 $\E_p\ln F$ the same. The inequality is trivial for log expectation
 $-\infty$.
 \end{proof}
 
 \subsection{A uniform expansion for larger alphabets}
 \begin{theorem}\label{general}
-Suppose $W$ detects the $d$-symbol alphabet. Put
+Suppose the sign matrix $W\in\signs^{q\times n}$ detects the $d$-symbol alphabet. Put
 \[
  a=(d^2-1)/3,\qquad B=\frac{d^4-1}{120a^2},\qquad
  C=\frac{d^6-1}{756a^3}.
@@ -1149,8 +1161,9 @@ tests and obtain the following additional bounds:
  \beta(Q_n)\ \ge&22&63&90&91&92&129&141&160&170
 \end{array}
 \]
-Each certificate excludes one row count, so the
-exclusion of smaller row counts follows by padding with repeated rows.
+The tests apply to all sign matrices, including those with repeated
+rows. Repeating a row preserves detection, so excluding $q$ rows also
+excludes every smaller row count.
 Deleting columns of a detector propagates each lower bound to larger $n$.
 
 In particular, $\beta(Q_{29})\ge13$ implies $M(28)\ge12$ by
@@ -1218,8 +1231,8 @@ $|\phi_k|\le A_j/(2kR\sqrt q)^{2j}$, then use the integral test.
 \end{proof}
 
 Define the \emph{gap} as the right side of \eqref{var} plus $n\ln2$.
-A positive gap contradicts detection. The following rational lower
-bounds use $K=48$ and $j=8$.
+A positive gap implies $P_W>2^{-n}$ and contradicts detection.
+The following rational lower bounds use $K=48$ and $j=8$.
 \begin{center}
 \begin{tabular}{rrrrr}
 \toprule
@@ -1286,7 +1299,7 @@ to certify that further optimization within this class cannot help.
 
 \begin{theorem}\label{minimax}
 Let $G$ be a finite grid invariant under coordinate sign changes, on
-which all the cosine factors are nonzero. For $\eta$ a uniform sign
+which $\cos(\eta\cdot t)\ne0$ for every $t\in G$ and $\eta\in\signs^q$. For $\eta$ a uniform sign
 vector put
 \[
  g(t)=\E_\eta\log_2\cos^2(\eta\cdot t),\qquad
@@ -1534,7 +1547,9 @@ When every pair of rows is orthogonal, estimates using only pair
 correlations give no gain. Instead we bias the sphere toward directions
 with large log collision integrand, using a polynomial of degree four.
 For the last row of the table $A=0$ in the initial test.
-The entries are certified in \texttt{harmonic.py}.
+The program \texttt{harmonic.py} certifies a lower bound on
+$\ln(2^nP_W)$ for each row of the table. Each positive gap excludes
+$q$ landmarks and hence proves $\beta(Q_n)\ge q+1$.
 \begin{center}
 \begin{tabular}{rrrrrrrrr}
 \toprule
@@ -1937,11 +1952,8 @@ These consequences follow from the seeds and the cited rules.
 Using \cite[Theorem 4.1]{caceres2007} and \cite[Tables 2 and 3]{luye2022} gives
 upper bounds 13 and 15 at dimensions 22 and 27, respectively.
 Theorem~\ref{seeds} improves both comparisons by one.
-The two small matrices were obtained by simulated annealing with
-single-entry changes. The search estimated the number of relations up to negation using
-additive fingerprints, weighting supports below five by 11, supports
-of size five by 4 and larger supports by 1. The verification uses only the displayed
-matrices.
+We found the two matrices by simulated annealing. Their verification
+uses only the displayed entries.
 
 \section{Conclusions and open problems}\label{sec:conclusion}
 The proof for nine landmarks in $Q_{16}$ finds a collision at
@@ -1959,8 +1971,14 @@ be distinguished by just one landmark (see the argument following Corollary~\ref
 Moreover, the sign matrix admits no nontrivial symmetry of odd
 order (Theorem~\ref{thm:odd}).
 
-The Fourier estimates leave two questions. Can sign detectors
-attain the constant $\pi/4$ in the logarithm in \eqref{estimate}?
+For comparison with \eqref{estimate}, the construction of
+Section~\ref{upper} with width $B(q)+1$ gives
+$2n/q=\log_2 n-\log_2\log_2 n+O(1)$ for the least $q$ with
+$B(q)+1\ge n$. Each bit position $j$ contributes
+$q/2+O(2^j)$ ones up to $q-1$, so $B(q)=\tfrac q2\log_2 q+O(q)$.
+Since $B(q)-B(q-1)=O(\log q)$, $2n/q=\log_2 q+O(1)$ and
+$q=\Theta(n/\log n)$. The difference between the two denominators
+therefore grows like $\log_2\log_2 n$.
 Can higher-degree harmonics improve the finite bounds, in particular
 the interval $13\le\beta(Q_{29})\le15$? The degree-four calculation
 at width $792$ gives a gain even when all rows are orthogonal.
@@ -2026,8 +2044,10 @@ of any two new columns must avoid it. This gives a graph for the
 remaining extension search. When adding a column, test its sum with
 every ternary combination of the previously added columns against the
 table. A relation can always be oriented to give the newest column
-coefficient one. These comparisons use base thirteen, exact since at
-most twelve columns are involved. We skip a list if too few types remain after its last column to reach
+coefficient one. For these comparisons the code uses
+$\left|\sum_{i=1}^5v_i13^{5-i}\right|$ for a column up to sign.
+The test is exact by Appendix~\ref{app:encoding}, since at most
+twelve columns are involved. We skip a list if too few types remain after its last column to reach
 the target size. This is why the counts in the second column below
 depend on the target.
 \begin{center}
@@ -2147,16 +2167,16 @@ Deleting a row may destroy detection, which is why we checked the
 binary matrix separately.
 
 The supplement also gives the certificates for dimensions 15, 24,
-26 and 29 from the preliminary version \cite{cohen}. The verifier
-matches opposite ternary sums from the two halves of each matrix
-to test for a nonzero relation.
+26 and 29 from the preliminary version \cite{cohen}. The verifier checks for a relation by matching opposite ternary
+sums from the two halves of each matrix.
 
 The product bound of C\'aceres et al.\ \cite[Theorem 4.1]{caceres2007}
 with $Q_1$ and $Q_{n-1}$ gives $\beta(Q_n)\le\Psi(Q_{n-1})$.
 Lu and Ye \cite[Table 3]{luye2022} give upper bounds of 14, 14 and
 15 on $\Psi$ at dimensions 23, 25 and 28, respectively. This explains
-the middle column below. At 26 and 29 the certificates match those
-bounds. At 24 the earlier certificate gives 13.
+the middle column below. In particular, the bounds at 26 and 29
+claimed as improvements in \cite{cohen} already follow from these
+published results.
 \begin{center}
 \begin{tabular}{ccc}
 \toprule
@@ -2246,8 +2266,10 @@ only when it already contains a relation. No list reaches nine
 columns in six rows or six columns in four rows.
 
 \paragraph{Orders five and seven.}
-Two disjoint five-cycles would allow at most two fixed column pairs,
-whereas their number must be congruent to $19$ modulo five.
+For two disjoint five-cycles, fixed columns reduce to two rows.
+There are only two sign columns of length two up to negation, so
+at most two fixed column pairs are possible. Their number would
+have to be congruent to $19$ modulo five.
 For a single five-cycle there can be at most eight fixed columns,
 so at least three orbits of size five are required.
 
@@ -2350,6 +2372,9 @@ rustc --edition=2021 -O q19/odd.rs -o odd19
 \end{verbatim}
 
 \section{Numerical enclosures for the Fourier bounds}\label{app:numeric}
+The certificate checks use integers, exact fractions and directed
+rounding on rational grids. The floating-point comparisons in the
+unit tests are used only as consistency checks.
 \subsection{Projected spheres}
 In \texttt{ball.py} the terms of \eqref{cf} are summed as fractions
 until magnitudes decrease below $2^{-100}$. The alternating remainder
@@ -2423,12 +2448,9 @@ and divide its error by $1-\rho$. Square roots for $N$ are rounded
 down to multiples of $10^{-10}$ by integer square root.
 
 \section{Scope of verification}\label{app:replay}
-The file \texttt{anc/README.md} gives commands for checking the
-certificates, repeating the enumerations and verifying the numerical
-bounds. The minor calculation in Section~\ref{sec:weighing} verifies
-$B_{17}$ independently of the original search.
-The Fourier bounds and ternary constructions can also be checked
-independently of the enumeration.
+See \texttt{anc/README.md} for reproduction commands. The minor
+calculation in Section~\ref{sec:weighing}, the Fourier bounds and the
+two ternary constructions can be checked independently of the search.
 
 For the lower bound in dimension 16, \texttt{reproduce.py} regenerates
 the frames and compares the 64 recorded partitions with the totals
@@ -2473,7 +2495,7 @@ responsibility for the arguments, computations and references.
 \begingroup
 \small
 \let\originalbibliography\thebibliography
-\renewcommand{\thebibliography}[1]{\originalbibliography{#1}\setlength{\itemsep}{3pt}}
+\renewcommand{\thebibliography}[1]{\originalbibliography{#1}\setlength{\itemsep}{2pt}}
 \bibliographystyle{plainurl}
 \bibliography{references}
 \endgroup
