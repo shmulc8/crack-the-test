@@ -2,23 +2,31 @@
 
 [PDF](main.pdf) · [LaTeX](main.tex) · [Bibliography](references.bib) · [Source with proof files](arxiv.tar.gz) · [arXiv fields](metadata.txt)
 
-This revision extends the Q₁₄–Q₁₅ manuscript through Q₁₈. The earlier
-[eight-row enumeration](../enumerate/) remains a cross-check. The empty list
-of fourteen-column bases in the [nine-row computation](../experiments/q16/)
-proves the same exclusion within the revised argument.
+A **landmark** is a fixed guess. For example, the guess `0010` tells
+you that the hidden string `0111` differs from it in two positions.
+The question is how many guesses, all chosen in advance, distinguish
+every possible hidden string.
 
 ## Reading the proof
 
-1. The two binary matrices in Section 3 give all five upper bounds by
-   adding a row and column and then deleting columns.
-2. Sections 4–6 handle the lower bounds. A closest pair splits the columns
-   into two blocks. If even that pair is far apart, five of the nine rows
-   are orthogonal and Walsh inversion leaves three cases.
-3. Section 7 bounds the distance between keys with identical scores.
-   Its covering argument forces at least 768 unresolved unordered pairs
-   for any nine landmarks on Q₁₈. This is a lower bound on the minimum.
-   Section 8 explains [how the Q₁₈ certificate was found](../experiments/q18/).
-   The appendices cover a restricted construction and earlier certificates.
+1. [Sections 1–2](main.pdf#page=1) explain how guesses become matrix
+   rows. One row represents one guess, and one column represents one bit
+   position.
+2. Section 3 gives two explicit weighing schemes. Adding a row and a
+   column turns them into resolving sets for Q₁₅ and Q₁₈. Deleting columns
+   gives the other three upper bounds.
+3. Sections 4–6 prove that nine guesses cannot resolve Q₁₆. A pair of
+   guesses splits the positions into those where they agree and those
+   where they differ. If even the closest pair is far apart, five rows
+   must be orthogonal. Counting their column types leaves three cases.
+   The argument also recovers the [earlier eight-row result](../enumerate/).
+4. Section 7 counts pairs of vertices that give identical answers. Any
+   nine guesses in Q₁₈ leave at least 768 such pairs. The exact minimum
+   remains open.
+5. Section 8 explains [how the ten guesses for Q₁₈ were found](../experiments/q18/).
+   Section 9 separates quick checks from full replays. The appendices
+   cover the paired construction, earlier certificates and the integer
+   arithmetic used in the programs.
 
 The [Lean files](../experiments/q16/lean/) check the upper-bound certificates
 at width 18 and selected reductions. The global exclusion depends on the

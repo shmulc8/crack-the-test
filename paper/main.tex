@@ -30,30 +30,48 @@
 \maketitle
 
 \begin{abstract}
-We prove that the binary hypercubes of dimensions 16, 17 and 18 each
-have metric dimension 10. The proof also recovers the earlier value 9
-in dimensions 14 and 15. The key step is a computer-assisted exclusion
-of nine landmarks in dimension 16. After allowing landmarks to be
-replaced by their antipodes, we choose a closest pair. If the pair
-differs in at most six coordinates, we enumerate the possible matrices
-on the agreement coordinates and test which columns can be added back.
-Otherwise five rows are mutually orthogonal, and Walsh inversion
-reduces the search to three types of frames. In fact, any nine landmarks
-in dimension 16 fail to distinguish two vertices at distance at most 12.
-A covering argument then forces at least 768 unresolved pairs for nine
-landmarks in dimension 18. An explicit binary detecting matrix with
-nine rows and 17 columns gives the matching upper bound of 10 landmarks
-and shows, together with the exclusion, that 15, 16 and 17 coins each
-require nine nonadaptive binary weighings.
+A landmark is a fixed binary string. Its distance from an unknown
+string counts the positions in which the two differ. The metric
+dimension of a hypercube is the minimum number of landmarks needed
+to identify every vertex from its distances to them. We prove that this minimum is 10
+in dimensions 16, 17 and 18. We exhibit ten landmarks in dimension
+18 and prove by exhaustive search that nine cannot suffice even
+in dimension 16. The proof recovers the earlier value 9 in
+dimensions 14 and 15.
+
+The key is to choose two landmarks as close as possible, allowing
+each landmark to be replaced by its bitwise complement. If they differ
+in at most six coordinates, we first enumerate the possibilities on
+the coordinates where they agree. We then test how the remaining
+coordinates can be filled in. Otherwise, representing the nine landmarks
+as rows of signs gives five mutually orthogonal rows. Walsh inversion
+reduces these five rows to three cases.
+
+In dimension 18, any nine landmarks leave at least 768 pairs of
+vertices indistinguishable. We also prove that for 15, 16 or 17 coins of two known
+weights, the minimum number of weighings chosen in advance to
+identify all the heavy coins is nine.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
 
-In the binary hypercube $Q_n$ the distance between two vertices is
-the number of coordinates on which they differ. A set of landmarks
-$v_1,\ldots,v_q$ \emph{resolves} the cube if the list
-$(d(x,v_1),\ldots,d(x,v_q))$ uniquely identifies each $x\in\bits^n$.
-The smallest possible $q$ is the \emph{metric dimension} $\beta(Q_n)$.
+Suppose someone chooses a hidden string of four bits. You can make
+several guesses, all chosen in advance. For each guess you learn
+how many bits are wrong, but not which ones. If your guess is
+$0010$ and the answer is two, the hidden string could be $0111$ or
+$1000$. A second guess, $0000$, separates these two possibilities.
+It gives three for $0111$ and one for $1000$.
+
+How many guesses suffice to distinguish \emph{every} pair of strings?
+In graph theory each fixed guess is called a \emph{landmark}.
+The vertices of the binary hypercube $Q_n$ are the strings in
+$\bits^n$, and the Hamming distance $d(x,v)$ counts the positions
+where $x$ and $v$ differ. Thus the answer to guess $v$ is the distance
+from the hidden vertex $x$ to the landmark $v$.
+
+Landmarks $v_1,\ldots,v_q$ \emph{resolve} $Q_n$ if the list
+$(d(x,v_1),\ldots,d(x,v_q))$ uniquely determines $x$. The smallest
+such $q$ is the \emph{metric dimension} $\beta(Q_n)$.
 
 \begin{theorem}\label{thm:main}
 The metric dimensions satisfy
@@ -63,11 +81,53 @@ The metric dimensions satisfy
 \]
 \end{theorem}
 
-The earlier version of this work established the first two values by
-a separate enumeration \cite{cohen}. They are recorded in OEIS A303735
-\cite{oeisA303735}. This revision derives them again as part of the
-proof for the next three dimensions.
+The first two values were established by a separate enumeration in
+the earlier version of this work \cite{cohen} and appear in OEIS
+A303735 \cite{oeisA303735}. They arise here as part of the proof
+for dimensions 16 through 18.
 
+\paragraph{Why two dimensions settle three.}
+Deleting a coordinate from all the landmarks preserves resolution
+in the smaller cube. To see this, give two vertices of the smaller
+cube the same bit in the deleted position. That bit contributes
+equally to their distances from each landmark. Thus
+\[
+ 10 \ \le\ \beta(Q_{16})\ \le\ \beta(Q_{17})\ \le\ \beta(Q_{18})\ \le\ 10
+\]
+once we prove the two outer inequalities. The left one is the difficult
+part. We must rule out \emph{every} choice of nine landmarks in $Q_{16}$.
+For the right one, a single example in $Q_{18}$ suffices.
+
+\paragraph{Why compare two landmarks first?}
+Consider two landmarks in $Q_{16}$ that differ in three positions.
+Group the thirteen positions where they agree on the left.
+For an unknown vertex $x$, count how many bits differ from the first
+landmark in each group.
+\[
+\begin{array}{lcc}
+\toprule
+ & \text{13 agreements} & \text{3 disagreements}\\
+\midrule
+\text{Mismatches with the first landmark} & a & b\\
+\text{Mismatches with the second landmark} & a & 3-b\\
+\bottomrule
+\end{array}
+\]
+The two distances are $a+b$ and $a+3-b$. For example, distances
+five and six force $a=4$ and $b=1$. Two vertices still tied after
+these measurements must have equal counts \emph{in each group}.
+The seven other landmarks need only distinguish vertices within
+those ties.
+
+Replacing a landmark by its bitwise complement changes a distance
+$r$ to $16-r$, so it preserves every tie. We use this freedom to make
+the smallest possible disagreement group. If even the closest pair
+differs in at least seven positions, a different restriction takes over.
+Five of the nine landmarks must then be at distance eight from one
+another. Section~\ref{sec:far} shows why this leaves only three cases
+for those five landmarks, up to symmetry.
+
+\paragraph{Earlier bounds.}
 Slater \cite{slater1975} and Harary and Melter \cite{harary1976}
 introduced metric dimension independently. For hypercubes, connections
 to coin weighing and detection problems yield the asymptotic estimate
@@ -76,17 +136,10 @@ $\beta(Q_n)=(2+o(1))n/\log_2 n$
 For constructions and searches at small dimensions see
 \cite{cantormills1966,kratica2009,mladenovic2012,nikolic2017,hertz2020}.
 
-\paragraph{What was known.}
-Lu and Ye \cite[Theorem 3.4 and Table 2]{luye2022} give upper bounds
-of eight and nine binary weighings for fourteen and sixteen coins.
-The augmentation in Section~\ref{sec:weighing} therefore gives the
-upper bounds at fifteen and seventeen. Hertz \cite[Tables 1 and 2]{hertz2020}
-reports ten landmarks at sixteen and seventeen, and eleven at
-eighteen and nineteen. Jung \cite{jung} gives an
-explicit construction at sixteen by extending the earlier nine-row
-example at fifteen and leaves the nine-row exclusion open.
-The comparison is summarized below. The upper bounds in the middle
-column are from Hertz \cite[Tables 1 and 2]{hertz2020}.
+Hertz \cite[Tables 1 and 2]{hertz2020} reports the upper bounds
+in the middle column below. Jung \cite{jung} constructs ten landmarks
+in $Q_{16}$ by extending the earlier example in $Q_{15}$ and leaves
+open whether nine suffice.
 \begin{center}
 \begin{tabular}{ccc}
 \toprule
@@ -98,33 +151,33 @@ Dimension & Earlier upper bound & Exact value here\\
 \bottomrule
 \end{tabular}
 \end{center}
-One lower bound and one construction suffice for all three equalities.
-Deleting coordinates preserves detection, so a nine-row detector at
-width seventeen or eighteen would yield one at sixteen. Conversely,
-our ten-row detector at width eighteen restricts to the two smaller
-widths.
 
-\paragraph{Why compare two landmarks first?}
-Suppose two landmarks agree on thirteen coordinates and disagree on
-three. Let $a$ and $b$ count mismatches with the first landmark on the
-two blocks. The distances are $a+b$ and $a+3-b$, so they determine
-both counts. Any two vertices still tied must have the same number
-of mismatches on \emph{each} block. Choosing a closest pair makes
-the second block as small as possible. When no pair is close, the
-rows themselves satisfy strong orthogonality constraints.
+\paragraph{Guide to the proof.}
+Sections~\ref{sec:reduction} and~\ref{sec:weighing} translate the
+problem into matrix form and give the constructions.
+Sections~\ref{sec:split}--\ref{sec:far} rule out smaller resolving sets.
+Section~\ref{sec:collisions} counts how many pairs must remain tied.
+The reader can check the constructions without following the search
+that found them, described in Section~\ref{sec:discovery}.
 
-Sections~\ref{sec:reduction} and~\ref{sec:weighing} give the reduction
-and the two upper-bound certificates. Sections~\ref{sec:split}--\ref{sec:far}
-prove the lower bounds. Section~\ref{sec:collisions} strengthens the
-exclusion by bounding the distance between tied vertices.
-The construction search and the additional results in the appendices
-are independent of the proof of Theorem~\ref{thm:main}.
+\section{From distances to sums of columns}\label{sec:reduction}
 
-\section{Detecting matrices and dissociated sets}\label{sec:reduction}
+Write each landmark as a row of signs, replacing a zero by $+1$
+and a one by $-1$. In the resulting $q\times n$ matrix $W$, each
+\emph{row} represents one landmark and each \emph{column} represents
+one coordinate of the cube. For a binary vector $x$, the product $Wx$
+adds precisely the columns in positions where $x$ has a one.
 
-Call a matrix $W$ \emph{detecting} if all subset sums of its columns
-are distinct over the integers. Equivalently, $Wx$ determines every
-binary input $x$.
+For example, the landmark $0010$ gives the row $(1,1,-1,1)$.
+Its distance from $x$ is $x_1+x_2+(1-x_3)+x_4$, which is one
+plus the product of this row with $x$. When comparing two vertices,
+the constant one cancels.
+
+A matrix is \emph{detecting} if different subsets of its columns have
+different sums over the integers. Equivalently, $Wx$ determines $x$
+for all binary inputs $x$. We use the term \emph{detector} for such a
+matrix. We distinguish \emph{binary} entries in $\bits$, \emph{sign}
+entries in $\signs$ and \emph{ternary} entries in $\ternary$.
 
 We recall the sign criterion of Beardon \cite[Theorem 2.2]{beardon},
 in the form given by Laird et al.\ \cite[Corollary 2.3]{laird}.
@@ -135,38 +188,54 @@ if a detecting $W\in\signs^{q\times n}$ exists. Detection is equivalent
 to the absence of a nonzero $z\in\ternary^n$ with $Wz=0$.
 \end{lemma}
 \begin{proof}
-For each landmark $v_i$, take row $W_i=\mathbf1-2v_i$. Then
+For each landmark $v_i$, take row $W_i=\mathbf1-2v_i$, where
+$\mathbf1$ denotes a vector of ones. As in the example above,
 \[
  d(x,v_i)-d(y,v_i)=W_i(x-y).
 \]
-Every ternary vector is a difference of binary vectors, by taking
-the indicators of its positive and negative supports. Thus two
+Every ternary vector $z$ is a difference $x-y$ of binary vectors.
+Put ones in $x$ where $z$ is positive and in $y$ where $z$ is
+negative, and zeros elsewhere. Thus two
 different vertices have the same distances exactly when their subsets
 have the same sum. Every sign row comes from a landmark, and rows
 may be repeated or duplicates discarded.
 \end{proof}
 
-Permuting or negating rows or columns preserves detection, since these
-operations preserve the ternary kernel up to signed permutations.
-We may thus make the first row positive. The first coordinate of a
-subset sum now gives its cardinality. The other $q-1$ entries of each
-column encode a binary type via $s\mapsto (1-s)/2$. A repeated type
-would give equal singleton sums. Deleting columns preserves detection.
+We call a nonzero vector $z\in\ternary^n$ with $Wz=0$ a
+\emph{relation}. Its \emph{support} is the set of positions where
+$z$ is nonzero. If $z=x-y$, its support size is exactly the distance
+between the two vertices. For example, a relation
+$w_1+w_4=w_2+w_3$ among columns $w_j$ of $W$ would leave $1001$ and $0110$ tied when extended by the same bits
+in all other positions.
+
+Permuting rows or columns, or changing the sign of any row or column,
+preserves the existence and support sizes of relations. In particular
+we can negate columns to make the first row all $+1$. Its entry in
+a subset sum now counts the selected columns. Thus any two subsets
+with the same sum must have the same size. Two identical columns
+would already give equal sums of one column each.
 
 \section{Two certificates for five upper bounds}\label{sec:weighing}
-Write $M(n)$ for the minimum number of rows of a detecting
-$\{0,1\}$-matrix with $n$ columns. In the weighing interpretation,
-each coin has one of two known unequal weights, so subtracting off
-the baseline and rescaling gives a count. Write $D(k)$ for the
-maximum size of a subset of $\{0,1\}^k$ with distinct subset sums,
-also called a dissociated set. Thus $M(n)\le k$ if and only if
-$D(k)\ge n$. McKay's catalogue \cite{mckaydata} covers heights through
-seven. McKay also reported sets of size fourteen at height eight
-and size sixteen at height nine \cite{mckayanswer}. The question at
-height eight is whether a fifteenth column is possible.
+Suppose each of $n$ coins has one of two known weights. We must
+decide in advance which coins to put on the scale in each weighing.
+Let $x_j=1$ for a heavy coin and $x_j=0$ for a light one. After
+subtracting the weight of the same number of light coins and dividing
+by the weight difference, each weighing reports the number of heavy
+coins on the scale. Thus the results are $Bx$, where $B_{ij}=1$ if
+weighing $i$ includes coin $j$ and $B_{ij}=0$ otherwise.
 
-The equality $M(14)=8$ already follows from Lu and Ye
-\cite[Theorem 3.4 and Table 2]{luye2022} and McKay's bound $D(7)=12$.
+Write $M(n)$ for the fewest weighings needed to recover $x$, and
+$D(k)$ for the most coins that can be handled in $k$ weighings.
+Equivalently, $D(k)$ is the largest size of a set of binary columns of
+length $k$ with distinct subset sums. Such a set is called
+\emph{dissociated}. Hence $M(n)\le k$ exactly when $D(k)\ge n$.
+
+McKay's catalogue \cite{mckaydata} gives $D(7)=12$. McKay also
+reported sets of size 14 in eight rows and size 16 in nine
+rows \cite{mckayanswer}. In particular $M(14)=8$ was known.
+Lu and Ye \cite[Theorem 3.4 and Table 2]{luye2022} also give
+$M(14)\le8$ and $M(16)\le9$. The next lemma explains how these
+bounds give nine landmarks in $Q_{15}$ and ten in $Q_{17}$.
 
 \begin{lemma}[Binary-to-sign augmentation {\cite[Theorem 7, equation (8)]{mow}}]\label{augment}
 A detecting binary matrix with $k$ rows and $n$ columns gives a
@@ -177,12 +246,14 @@ Let $B$ be the given binary matrix. For the extra bit $t$ and the original input
 \[
   \begin{pmatrix} 1 & \mathbf1^\top\\ \mathbf1 & 1-2B\end{pmatrix}
 \]
-returns $s=t+|x|$ and $s\mathbf1-2Bx$. These give $Bx$, then $x$,
+returns $s=t+|x|$ and $s\mathbf1-2Bx$, where $|x|$ counts the ones in $x$.
+These give $Bx$, then $x$,
 then $t$.
 \end{proof}
 
-The following two binary matrices attain widths fourteen and seventeen
-at heights eight and nine, respectively. Denote the second by $B_{17}$. Each has distinct subset sums.
+Each row below describes one weighing. A one means that the coin
+is on the scale. We denote the matrix on
+the right by $B_{17}$.
 \begin{center}
 \begin{tabular}{cc}
 $8\times14$ & $9\times17$\\[2pt]
@@ -198,21 +269,26 @@ $8\times14$ & $9\times17$\\[2pt]
 \end{tabular}
 \end{center}
 Direct enumeration gives $16\,384$ and $131\,072$ different sums.
-Lemma~\ref{augment} gives nine landmarks at width fifteen and ten
-at width eighteen. Deleting columns gives the other three upper bounds.
+Lemma~\ref{augment} gives nine landmarks in $Q_{15}$ and ten
+in $Q_{18}$. Deleting columns gives the other three upper bounds.
 
 \paragraph{A smaller check for the second certificate.}
-In $B_{17}$ take columns $1,3,5,7,9,11,12,14,15$ (numbered from one) as a square block $P$,
+Instead of comparing all $2^{17}$ sums, we can show that any
+relation would force a coefficient of magnitude at least two.
+Nine linearly independent columns determine their coefficients once
+we specify the other eight. In $B_{17}$ take columns $1,3,5,7,9,11,12,14,15$ (numbered from one) as a square block $P$,
 and let $F$ consist of the other columns in increasing order. We have
 $\det P=-100$. For a ternary relation $Pu+Fv=0$ write
-$R=\operatorname{adj}(P)F$. Then $100u=Rv$. Its second coordinate
+$R=\operatorname{adj}(P)F$. Multiplying by the adjugate of $P$ gives $100u=Rv$.
+The second coordinate
 requires
 \[
  (41,30,7,-18,14,10,6,-47)v\equiv0\pmod{100}.
 \]
-Among the $3^8=6561$ possible $v$, precisely 61 pass. The histogram
-of $\|Rv\|_\infty$ on these 61 vectors is
-$0:1$, $200:56$, $300:4$. Thus only $v=0$ permits a ternary $u$.
+Only 61 of the $3^8=6561$ choices of $v$ satisfy this congruence.
+For 56 of them $\|Rv\|_\infty=200$, and for four it is 300.
+A ternary $u$ has $\|100u\|_\infty\le100$, so all 60 fail.
+The remaining choice $v=0$ forces $u=0$.
 To obtain $R_{ij}$, replace column $i$
 of $P$ by column $j$ of $F$ and take the determinant.
 The script \texttt{q18/minor.py} computes this histogram, checked by
@@ -222,150 +298,220 @@ and the implication for the ten sign rows.
 These checks do not depend on the lower-bound search.
 
 \section{Splitting at a closest pair}\label{sec:split}
-It remains to exclude an $8\times14$ and a $9\times16$ sign detector.
-We start with the latter. The former will occur as a subproblem.
-For the balanced formulation and row symmetries see Miller
-\cite[slides 11 and 19]{miller}. Deleting one binary row together
-with its support gives a necessary test on the remaining columns.
-We use a closest pair to choose that row, then characterize exactly
-which columns can be put back.
+We now prove that nine landmarks cannot resolve $Q_{16}$. The
+corresponding statement for eight landmarks in $Q_{14}$ will arise
+as a subproblem.
 
-The \emph{projective distance} between two rows is the smaller of the
-numbers of agreements and disagreements. Fix a pair at minimum
-projective distance $d$ and orient it to have $d$ disagreements.
-Negate columns so that the first chosen row is constant positive.
-After permuting columns the matrix has the form
+\paragraph{Choosing the two rows.}
+A row and its negative represent complementary landmarks. For two
+rows at Hamming distance $r$, the smallest distance we can obtain
+by negating either row is $\min(r,16-r)$. We call this the
+\emph{projective distance}. Let $d$ be its minimum over the 36 pairs
+of rows. Thus $0\le d\le8$.
+
+Choose a pair attaining $d$. Negate one row if needed so that the
+two disagree in precisely $d$ positions. By negating and permuting
+columns we can make the first row positive and put all agreements
+first. With $m=16-d$, the sign matrix now has the form
 \[
- \begin{pmatrix}
+ W=\begin{pmatrix}
  \mathbf1_m & \mathbf1_d\\
  \mathbf1_m & -\mathbf1_d\\
  1-2A & 1-2B
- \end{pmatrix},\qquad m=16-d ,
+ \end{pmatrix},
+ \qquad A\in\bits^{7\times m},\quad B\in\bits^{7\times d}.
 \]
-where $A,B$ have seven binary rows. Call a vector \emph{balanced}
-if its entries sum to zero. For a binary matrix $C$, define
+We call $A$ the \emph{agreement block} and $B$ the
+\emph{disagreement block}. They record the other seven landmarks.
+For the underlying symmetries see Miller \cite[slides 11 and 19]{miller}.
+
+\paragraph{Which differences can cancel?}
+A vector is \emph{balanced} if its entries sum to zero. For instance,
+$(1,0,-1)$ is balanced and represents the difference between choosing
+the first column and choosing the third. For any matrix $C$ with $k$
+columns, write
 \[
- \Delta(C)=\{Cz:z\in\ternary^{\operatorname{width}(C)},\
-                    \mathbf1^\top z=0\}.
+ \Delta(C)=\{Cz:z\in\ternary^k,\ \mathbf1^\top z=0\}.
 \]
-Call $C$ balanced-injective if zero is obtained only with $z=0$.
+These are exactly the differences between sums of equally many
+columns. A nonzero balanced $z$ with $Cz=0$ is a \emph{balanced
+relation}. It means that two distinct subsets of the same size have
+the same sum.
 
 \begin{lemma}\label{extend}
-The displayed sign matrix detects if and only if $A$ is
-balanced-injective and $Bz\notin\Delta(A)$ for each nonzero balanced
-ternary $z$ of length $d$.
+The displayed matrix $W$ is detecting if and only if both conditions hold.
+\begin{enumerate}
+\item The agreement block $A$ has no balanced relation.
+\item For every nonzero balanced $z\in\ternary^d$, the difference
+      $Bz$ lies outside $\Delta(A)$.
+\end{enumerate}
 \end{lemma}
 \begin{proof}
-The two leading rows force the ternary coefficients to sum to zero
-separately on each block. The other seven equations become $Ax+Bz=0$.
-The set $\Delta(A)$ is invariant under negation.
+Write a possible relation in the two blocks as $(x,z)$. The first
+two rows require
+\[
+ \mathbf1^\top x+\mathbf1^\top z=0,\qquad
+ \mathbf1^\top x-\mathbf1^\top z=0 .
+\]
+Adding and subtracting shows that $x$ and $z$ are each balanced.
+The remaining seven rows then require $Ax+Bz=0$.
+If $z=0$, a nonzero $x$ satisfies these equations exactly when
+$A$ has a balanced relation.
+If $z\ne0$, a suitable $x$ exists exactly when $-Bz\in\Delta(A)$.
+Since negating $x$ negates $Ax$, this is equivalent to
+$Bz\in\Delta(A)$.
 \end{proof}
 
-Clique extension is also used to generate partial Hadamard matrices
-\cite{alvarez}. Here adjacency tests avoidance of balanced differences.
-For a given $A$ make a graph on the 128 seven-bit columns, joining
-$u\ne v$ when $u-v\notin\Delta(A)$. The columns of $B$ must be distinct
-and form a clique. For $d\le6$ there are only two further tests.
-For every four columns test all three partitions into two pairs, and
-for six columns test all ten partitions into triples. The two sums in
-each partition must differ by a vector outside $\Delta(A)$. These
-conditions exhaust all nonzero balanced ternary vectors on $B$.
+The first condition lets us ignore the disagreement columns while
+we enumerate $A$. The second tells us exactly which columns we can
+put back. For example, if $d=3$, every nonzero balanced $z$ uses one
+$+1$ and one $-1$. We need only check that no difference of two
+columns of $B$ can be cancelled by a difference from $A$.
 
-There is a cheap necessary condition before building the graph. For any
-of the seven rows with $x$ ones in $A$ and $y$ ones in $B$, the distances
-to the pivots are $x+y$ and $x+d-y$. Both are in $[d,m]$ by minimality.
-With $s=\min(x,m-x)$ this is equivalent to $d-s\le y\le s$.
-Discard the base if $2s<d$.
+\paragraph{Testing the disagreement block.}
+For a fixed $A$, make a graph whose vertices are the $2^7=128$
+possible binary columns. Join two distinct columns $u,v$ if
+$u-v\notin\Delta(A)$. Since $0\in\Delta(A)$, no column of $B$ can
+repeat. Its columns must form a \emph{clique}, a set of vertices
+in which every two are joined. Clique extension also occurs in the
+generation of partial Hadamard matrices \cite{alvarez}.
 
-\section{Exhausting the bases}\label{sec:bases}
-A balanced-injective $A$ is equivalent to an eight-row sign detector
-with constant positive first row. That row is distinguished throughout.
-Permuting the other seven rows and complementing them induces coordinate
-permutations and translations by bitwise exclusive-or on the column
-types $0,\ldots,127$. These actions preserve the extension question
-since they also act on $B$, and complements merely negate coordinates
-of balanced sums. We do not change the distinguished row.
+For $d\le6$ we can list every possible balanced comparison. After
+cancelling columns shared by both sides, we must test the following
+partitions of the remaining positions in $B$.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+Positions used & Comparison & Partitions per choice of positions\\
+\midrule
+2 & One column against one & 1\\
+4 & Two columns against two & 3\\
+6 & Three columns against three & 10\\
+\bottomrule
+\end{tabular}
+\end{center}
+The graph tests the first line. In the other two lines we subtract
+the sums on the two sides and check that the result lies outside
+$\Delta(A)$. We can ignore the order of the two sides because
+$\Delta(A)$ is closed under negation.
 
-\subsection{Orderly generation}
-We use the orderly generation scheme of the earlier enumeration
-\cite{cohen}, also used by Jung \cite[Section 5]{jung} for the
-five-row example.
-Sort the distinct column types and take the lexicographically least
-list in each orbit. Its first element is zero by translation. Every
-prefix is least in its own orbit. Indeed, an image reducing the sorted
-prefix would also reduce the full list, since reinserting the remaining
-elements cannot increase any order statistic of the image prefix.
-The property of being balanced-injective is hereditary as well.
+\paragraph{Ruling out rows before building the graph.}
+Suppose a row has $x$ ones in $A$ and $y$ ones in $B$. Its distances
+from the two chosen rows are $x+y$ and $x+d-y$. Both must lie in
+$[d,16-d]=[d,m]$ by the choice of $d$. Combining these four inequalities
+gives
+\[
+ d-s\le y\le s,\qquad s=\min(x,m-x).
+\]
+If $2s<d$, no choice of $y$ is possible. We can discard this $A$
+without looking for $B$. For example, if $d=5$ and $x=2$,
+we would need $3\le y\le2$.
 
-The program \texttt{all.rs} uses a four-subset lookup to test
-minimality. Enumerate in increasing order all four-sets containing
-zero. On reaching an unmarked set $F$, mark all images containing
-zero, recording the maps back to $F$. To generate the images, choose
-the member of $F$ to be mapped to zero and one of the $7!$ permutations.
-This gives 203 orbits before checking balanced injectivity.
+\section{When the closest pair differs in at most six positions}\label{sec:bases}
+For each $d\le6$ we enumerate the possible agreement blocks $A$
+up to symmetry, then test all ways of completing them with $B$.
+We will find more than a failure of detection. Every matrix in this
+case has a relation involving at most twelve columns. This extra
+information will let us count unresolved pairs in Section~\ref{sec:collisions}.
 
-For a candidate list with first four-set $F$, consider each four-subset
-$T$. Translate one of its elements to zero before lookup. If its
-least image precedes $F$, reject the candidate. If it equals $F$,
-test all stored maps taking $T$ to $F$ on the entire list.
-This is sufficient because the first four elements of any smaller
-image have a four-subset as preimage. When appending a type, only the
-four-subsets containing it are new. Maps for the previous subsets
-are retained and tested on the enlarged list. For equal-size sets
-the least element of their symmetric difference belongs to the
-lexicographically smaller one.
+\subsection{Generating each agreement block once}
+A block $A$ has no balanced relation precisely when the sign matrix
+with first row all $+1$ and remaining rows $1-2A$ is detecting.
+We keep that first row fixed. Permuting any of the other seven rows
+or complementing them preserves the problem if we do the same in
+$B$. A row complement simply negates that component of a balanced
+difference.
 
-To test injectivity after appending a type $v$, check if $(1,v)$,
-where $v$ is read as seven bits, is a ternary sum of the earlier
-augmented columns. If so, reject it. A rejection remains valid under
-any further extension of the base. The program tabulates ternary sums
-of the first eight columns and enumerates coefficients on the remaining
-ones, using direct recursion at smaller depths. The eight coordinates
-are packed in base 16 modulo $2^{32}$. A comparison involves at most
-fourteen columns and all digit differences have magnitude at most
-fourteen. Reducing successively modulo 16 proves that a packed zero is
-an actual zero. The table resolves hash collisions by exact comparison.
+Read each seven-bit column as an integer from 0 to 127. Mappings
+obtained by permuting the seven bit positions and flipping the same
+chosen bits in every column form a group. All images of a list under
+this group, sorted into increasing order, form its \emph{orbit}.
+We keep only the lexicographically first list in each orbit, called
+its \emph{canonical representative}. This is the orderly generation
+method used in the earlier manuscript \cite{cohen} and by Jung
+\cite[Section 5]{jung} for the five-row example.
 
-\subsection{Extension and results}
-The routine in \texttt{split.rs} seeks a collision whose support is
-at most twelve. For a balanced vector using $2k$ columns in $B$ it
-allows only $12-2k$ occupied positions in $A$. A match still certifies
-failure of detection. This restriction can only enlarge the set of
-survivors, so an empty survivor set proves the original exclusion.
+Every nonempty canonical list starts with zero. We can choose any one
+column and flip the bit positions where it has a one, applying
+these flips to every column. Moreover, its first $k$ columns must
+themselves be canonical. If a symmetry made these $k$ columns
+lexicographically smaller, applying it to the whole list and sorting
+could only move smaller elements into the first $k$ positions.
+The full list would therefore become smaller too. We may stop
+extending a list as soon as it fails this test or has a balanced
+relation.
 
-Enumerate disjoint equally sized masks on $A$ up to interchange.
-For the pair test, keep differences in $\{-1,0,1\}^7$ represented
-on at most ten positions. Encode them in balanced base three. A
-difference determines both bits of a pair wherever it is nonzero.
-At each zero coordinate both equal-bit choices are possible. This
-generates all allowed edges from the missing differences. To test
-membership in the ternary cube, use seven bytes with bias 64.
-The first byte violating a lower bound under subtraction or an upper
-bound under addition has its high bit set. Earlier valid bytes cannot
-borrow or carry. Each unshifted difference is between $-6$ and $6$.
+\paragraph{Testing canonicity with four columns.}
+The program \texttt{all.rs} first classifies all sets of four
+columns containing zero. For each unmarked set $F$ in increasing
+order, it marks every image containing zero and stores the inverse
+maps to $F$. To generate those images, choose which of the four
+columns becomes zero and permute the seven bits in all $7!$ ways.
+This gives 203 orbits before testing for balanced relations.
 
-Enumerate cliques by intersecting bit sets of lower neighbors. Swapping
-the two pivots and normalizing the first again complements the $B$
-types while fixing $A$. We may retain just those cliques with
-$\min B+\max B\ge127$, using the integer labels. We check the row
-weights and all pairwise row distances before the remaining tests.
-For four or six occupied positions in $B$, the masks in $A$ may use
-at most eight or six positions respectively. We compare sums in base
-eleven, allowing either overall sign. Each coordinate of a comparison
-has absolute value at most $\lfloor m/2\rfloor+\lfloor d/2\rfloor\le8$,
-so repeated reduction modulo eleven precludes a false equality. The
-four-position table stores the exact keys and resolves hash collisions
-by linear probing. The three-versus-three test, if reached, checks
-the smaller support budget explicitly.
+For a longer list whose first four columns form $F$, take any four
+columns $T$ from the list. Map one of them to zero and look up
+the least image of $T$. If that image precedes $F$, reject the list.
+If it equals $F$, apply all the stored maps taking $T$ to $F$ and
+check whether any reduces the full list. This suffices because the
+first four columns of any smaller image come from some such $T$.
+On appending a column, we look up only the four-element sets containing
+it and retest the previously retained maps on the longer list.
 
-The search splits at all $16\,557$ canonical six-column prefixes.
-Partition $i$ processes the prefixes with zero-based indices
-congruent to $i$ modulo 64.
+\paragraph{Testing for a balanced relation.}
+Append a leading one to each column of $A$. The extra entry enforces
+balance. A new column $v$ creates a relation precisely when $(1,v)$
+is a sum of earlier augmented columns with coefficients in
+$\{-1,0,1\}$. Indeed, we can give the new column coefficient $-1$
+by negating the relation if necessary. The program tabulates all
+such sums of the first eight columns and tries the coefficients of
+the remaining columns by recursion. For shorter lists it uses recursion
+alone.
 
+\subsection{Looking for a relation on at most twelve columns}
+The test in Lemma~\ref{extend} considers all balanced differences.
+To obtain the stronger conclusion, \texttt{split.rs} uses only
+\[
+ \Delta_j(A)=\{Ax:x\in\ternary^m,\ \mathbf1^\top x=0,\
+                  |\operatorname{supp}x|\le j\}.
+\]
+If we compare two columns of $B$, we look for a cancelling difference
+in $\Delta_{10}(A)$. For four or six columns we use $\Delta_8(A)$ or
+$\Delta_6(A)$, respectively. In each case the two supports together
+use at most twelve columns.
+
+This restriction can leave \emph{extra} edges in the graph. A pair
+that could be cancelled only by using twelve columns of $A$, for
+example, now passes the pair test. Thus every genuine detector still
+survives these tests. If no candidate survives, we have also proved
+that a short relation suffices in every case.
+
+\paragraph{Building the graph.}
+A difference of two binary columns belongs to $\ternary^7$.
+We enumerate disjoint subsets of equally many columns of $A$, up
+to interchange, to find the vectors in $\Delta_{10}(A)\cap\ternary^7$.
+For each missing vector we generate the pairs $u,v$ having that
+difference. An entry $+1$ forces $(u_i,v_i)=(1,0)$, an entry $-1$
+forces $(0,1)$, and a zero allows $(0,0)$ or $(1,1)$.
+
+We build a clique in decreasing order of column labels. Each new
+column must be adjacent to every column already chosen. Interchanging
+the first two rows of $W$ and making the first row positive again
+leaves $A$ fixed and replaces each label $b$ of $B$ by $127-b$.
+Thus we need only consider cliques whose smallest and largest labels
+sum to at least 127. For each candidate we check all row distances
+and the remaining comparisons on four and six columns.
+
+\subsection{Results for the close pairs}
+The search starts from $16\,557$ canonical lists of six columns.
+We number them from zero and assign list $j$ to part $j\bmod64$.
+The table counts agreement blocks before and after the row test
+in Section~\ref{sec:split}. The last column counts completions that
+pass all the tests, including the support limit.
 \begin{center}
 \begin{tabular}{rrrrr}
 \toprule
-$d$ & $m$ & Canonical bases & After row filter & Completions\\
+$d$ & $m$ & Canonical blocks $A$ & After row test & Completions\\
 \midrule
 $0,1,2$ & $\ge14$ & 0 & 0 & 0\\
 3 & 13 & 15\,286 & 15\,286 & 0\\
@@ -375,67 +521,94 @@ $0,1,2$ & $\ge14$ & 0 & 0 & 0\\
 \bottomrule
 \end{tabular}
 \end{center}
-These counts classify bases under the stated group. Different
-completions could represent equivalent full sign matrices.
+The row for $d=3$ also settles $d\le2$. In that range the agreement
+block has at least fourteen columns. We show that none of the
+$15\,286$ possible thirteen-column blocks can accept a fourteenth
+column without creating a balanced relation.
 
 \begin{lemma}\label{fourteen}
-Every eight-row sign matrix of width fourteen has a nonzero ternary
-kernel vector supported on at most twelve columns.
+Every $8\times14$ sign matrix has a relation on at most twelve columns.
 \end{lemma}
 \begin{proof}
 Normalize the first row to be positive and write the remaining
 seven rows as $1-2A$. We seek a balanced relation among the columns
 of $A$. If the first thirteen admit a nonzero balanced relation, its even
 support has size at most twelve. Otherwise the first thirteen form one
-of the $15\,286$ bases in the table, up to the stated symmetries.
+of the $15\,286$ agreement blocks in the table, up to the stated symmetries.
 For each representative and each of the
-128 possible remaining columns $v$, the search finds disjoint sets
-$P,N$ among the first thirteen with
+128 possible remaining columns $v$, the search finds disjoint
+sets of indices $P,N\subseteq\{1,\ldots,13\}$ such that, writing
+$A_j$ for column $j$ of $A$,
 \[
   \sum_{j\in P} A_j-\sum_{j\in N} A_j=v,\qquad |P|=|N|+1\le6 .
 \]
-The list of eligible mask pairs has $199\,927$ entries per representative.
+There are $199\,927$ eligible pairs $(P,N)$ to check for each
+representative.
 Assigning coefficient $-1$ to the last column gives the desired
 balanced relation. Its support has size $2|P|\le12$.
 \end{proof}
 
-This gives the first line of the table. For $d\le2$ the agreement
-block has $m=16-d\ge14$ columns. The relation from
-Lemma~\ref{fourteen} on fourteen of them extends by zeros and defeats
-all nine rows. For $3\le d\le6$ the remaining four lines
-exclude every completion with minimum projective distance $d$ by
-Lemma~\ref{extend} and the row-distance tests.
+For $d\le2$, apply Lemma~\ref{fourteen} to the first fourteen
+agreement columns and omit the second chosen row. On those columns
+the two chosen rows coincide, so the same relation works for all
+nine rows after we extend it by zeros. For $3\le d\le6$, the last
+four lines of the table rule out all completions. We give the integer
+encoding details in Appendix~\ref{app:encoding}.
 
 \section{When every pair of rows is far apart}\label{sec:far}
-Suppose $d\ge7$. All distances are then in $\{7,8,9\}$. Classify
-rows by the parity of their number of negative entries. Two rows
-of the same parity have even distance, hence distance eight and
-inner product zero. Some five rows are therefore mutually orthogonal.
-We call this submatrix a frame. Normalizing a distinguished row
-and transposing the four others gives an orthogonal array
-$\mathrm{OA}(16,4,2,2)$. Stufken and Tang \cite[Theorem 2 and
-Table 3]{stufken} give five classes under ordinary array isomorphism.
-Our equivalence permits the distinguished row to change. We give
-the short reduction explicitly to specify the larger symmetry group.
-Fourier methods for partial Hadamard matrices have also been used
-for asymptotic counting \cite{delauney}.
+We have one case left. If the minimum projective distance is at
+least seven, all ordinary distances between rows lie in $\{7,8,9\}$.
+Group the nine rows according to whether they contain an even or an
+odd number of negative entries. At least five rows belong to the
+same group. Two such rows differ in an even number of positions,
+so their distance must be eight. Their inner product is therefore
+$8-8=0$.
 
+Call these five mutually orthogonal rows a \emph{frame}. We will
+classify the possible frames, add one row in all possible ways up
+to symmetry, and then test the last three rows together.
+
+If we make one row positive and transpose the other four, we obtain
+a binary orthogonal array $\mathrm{OA}(16,4,2,2)$. In every pair of
+its columns, each of the four possible sign pairs occurs four times.
+Stufken and Tang \cite[Theorem 2 and Table 3]{stufken} give five
+classes when the positive row is distinguished. We may change which
+row plays that role. The next calculation shows that three classes
+remain. For another use of Fourier methods in counting partial
+Hadamard matrices see de Launey and Levin \cite{delauney}.
+
+\subsection{Counting the column types}
 \begin{lemma}\label{walsh}
 Up to signed permutations of rows and columns there are precisely
 three orthogonal five-row sign frames of length sixteen.
 \end{lemma}
 \begin{proof}
-Identify a column $v\in\signs^5$ with $-v$. The five quantities
+Negating a column preserves orthogonality. We therefore treat a
+column $v\in\signs^5$ and its negative as a single \emph{type}.
+There are $2^5/2=16$ possible types. To reconstruct a frame up to
+column signs and order, we need only count how often each type occurs.
+
+We label a type by $u=(\chi_1(v),\ldots,\chi_5(v))$, where
 \[
- \chi_i(v)=\prod_{j\ne i}v_j,\qquad 1\le i\le5,
+ \chi_i(v)=\prod_{j\ne i}v_j.
 \]
-give a bijection between these projective types and
-$G=\{u\in\signs^5:\prod_i u_i=1\}$. Indeed $\chi_i\chi_j=v_i v_j$
-determines all ratios. The sixteen characters of $G$ are the
-constant, the five coordinates, and the ten pair products.
-Let $f(u)$ be the multiplicity of a type and $H_i$ the sum of $\chi_i$
-over the sixteen columns, counted with multiplicity. Orthogonality
-makes every pair coefficient zero. Walsh inversion gives
+Each label is unchanged when $v$ is negated. The labels belong to
+$G=\{u\in\signs^5:\prod_i u_i=1\}$, and $u_i u_j=v_i v_j$ determines
+whether entries $i$ and $j$ of $v$ agree. This recovers $v$ up to
+sign, so the sixteen labels in $G$ correspond exactly to the types.
+
+Let $f(u)$ count columns with label $u$. The sixteen functions
+$1$, $u_i$ and $u_i u_j$ for $i<j$ form an orthogonal basis for real
+functions on $G$. Indeed, the product of any two distinct functions
+on this list changes sign when we flip a suitable pair of coordinates,
+so its sum over $G$ vanishes. Expanding $f$ in this basis is called
+\emph{Walsh inversion}.
+
+The sum of all counts is 16. Each sum
+$\sum_{u\in G} f(u)u_i u_j$ is the inner product of two frame rows
+and hence zero. Only the five sums $H_i=\sum_{u\in G} f(u)u_i$
+remain to be determined. Since each basis function has squared norm
+16, the expansion is
 \[
  f(u)=1+\frac1{16}\sum_i H_i u_i .
 \]
@@ -446,37 +619,51 @@ $f(\mathbf1)+f(u^{(i)})=2+H_i/8$ is an integer.
 Write $h_i=H_i/8$. If all $h_i$ are nonzero, choose $u_i$ opposite
 to the sign of $h_i$ and, if necessary, reverse a coordinate of
 smallest magnitude to ensure $u\in G$. Then
-$\sum_i h_i u_i\le-\sum_i |h_i|+2\min_i|h_i|\le-3$, impossible.
+$\sum_i h_i u_i\le-\sum_i |h_i|+2\min_i|h_i|\le-3$.
+This would give $f(u)\le1-3/2<0$.
 Hence a zero coordinate is available and we can make all nonzero
 terms negative. Nonnegativity now forces $\sum_i|h_i|\le2$.
-Integrality of $f$ makes this sum even. Row sign changes act on
-the $\chi_i$ by every element of $G$, so the unused coordinate
-removes any restriction on the other sign changes. Up to permutations
+At this choice of $u$ we have $f(u)=1-\tfrac12\sum_i|h_i|$,
+so the sum is even. Changing row signs multiplies the labels,
+and hence the $h_i$, by any element of $G$. We can make all
+nonzero $h_i$ positive, using a zero coordinate to adjust the
+product of the signs. Up to permutations
 we obtain precisely
 \[
  (2,0,0,0,0),\quad (1,1,0,0,0),\quad (0,0,0,0,0).
 \]
-All three yield nonnegative integral multiplicities and have distinct
-numbers of occupied types.
+In the first case $f(u)=1+u_1$, so eight types occur twice.
+In the second, $f(u)=1+(u_1+u_2)/2$, so four types occur twice
+and eight occur once. In the third every type occurs once.
+Each case gives a frame, and the distinct numbers of types show
+that the frames are inequivalent.
 \end{proof}
 
 \subsection{Adding the sixth row}
-Orient columns to make the first row positive. Within each type,
-only the number of positive entries of a sixth row matters up to
-column permutations. We enumerate all length-sixteen sign rows up
-to negation by setting the last bit to zero, retaining the ones at
-distance seven to nine from all five rows. Record the distinct count
-vectors. For each of the $5!\,2^5$ signed row permutations preserving
-the projective histogram, reorient the columns after applying it.
-The count at a type either moves unchanged to the new type or becomes
-its multiplicity minus the count, according to the column flip.
-Take the least vector in each orbit. Negating all five rows and
-reorienting the columns also negates the sixth row.
+Make the first row positive by changing column signs. Columns of
+the same type are now identical in the first five rows. We may
+permute them freely, so it suffices to record the number of $+1$
+entries the sixth row places in each type. For instance, if a type
+occurs twice, the two orders $(+1,-1)$ and $(-1,+1)$ give the
+same count.
 
+The program \texttt{sixth\_orbits.py} tries all sign rows of length
+16 with the last sign fixed to $-1$ to account for negation. It
+keeps rows at distance seven through nine from each frame row.
+The resulting lists of counts can still be equivalent under
+symmetries of the frame.
+
+Of the $5!\,2^5$ ways to permute and negate the five rows, we keep
+those preserving the multiplicities of the column types. Each such
+symmetry permutes types. When restoring the positive first row flips
+a column type occurring $a$ times, its count $c$ becomes $a-c$.
+Otherwise the count is unchanged. We retain the lexicographically
+least count vector in each orbit. Negating all five rows and restoring
+the first row also negates the sixth row.
 \begin{center}
 \begin{tabular}{rrrr}
 \toprule
-Types & Stabilizing signed permutations & Count vectors & Orbits\\
+Types present & Frame symmetries & Count vectors & Orbits\\
 \midrule
 8 & 384 & 160 & 7\\
 12 & 96 & 447 & 23\\
@@ -486,28 +673,40 @@ Types & Stabilizing signed permutations & Count vectors & Orbits\\
 \end{center}
 
 \subsection{The last three rows}
-For each of these 41 representatives, form the graph of additional
-sign rows up to negation compatible with the first six, with edges
-for mutual distances seven through nine. Every remaining possibility
-is a triangle. Over all representatives there are $41\,883$ vertices,
-$8\,531\,804$ edges and $467\,587\,134$ triangles, with repetitions
-of equivalent matrices allowed.
+The three cases leave $7+23+11=41$ choices for the first six rows.
+For each choice, make a graph whose vertices are possible additional
+\emph{rows}, up to negation. Each row must be at distance seven
+through nine from all six fixed rows. Join two vertices when their
+rows also meet this distance condition. A choice of three further
+rows must be a triangle in this graph.
 
-Enumerate disjoint, nonempty, equally sized sets $P,N$ of positions
-up to interchange. Keep those meeting each of the six positive row
-masks in equal numbers. The difference of their indicator vectors is
-then annihilated by the six rows. For each extra row keep a bit set
-of the differences it also annihilates. A common bit of three adjacent
-rows certifies failure of detection. The \texttt{complete} mode of \texttt{frames.rs}
-tests up to the first 1024 differences in parallel and scans the
-remainder directly for the $2342$ triangles needing that step. Every
-triangle has a common difference. The separate \texttt{scalar} mode groups the $65\,536$ keys by the first six
-Hamming distances and tests the remaining rows directly on pairs
-within groups. It also finds zero detectors.
+Across the 41 graphs there are $41\,883$ vertices, $8\,531\,804$
+edges and $467\,587\,134$ triangles. Equivalent matrices can occur
+more than once. To rule out a triangle, it suffices to find a single
+relation shared by all nine rows.
+
+\paragraph{Testing a triangle.}
+First list the relations among the columns of the six fixed rows.
+Each is the difference of the indicators of two disjoint nonempty
+sets $P,N$ of equal size. For each fixed row, $P$ and $N$ must
+contain equally many positions with sign $+1$. These conditions
+are also sufficient. Interchanging $P,N$ just negates the relation.
+
+For each additional row, record one bit per relation, set to one
+if that row also gives equal sums on $P$ and $N$. A triangle fails
+whenever the three rows have a one in the same position. The
+\texttt{complete} mode of \texttt{frames.rs} checks up to the first
+$1024$ relations in parallel. Only $2342$ triangles require scanning
+further. Every triangle fails.
+
+As a separate check, the \texttt{scalar} mode groups all $65\,536$
+vertices of $Q_{16}$ by their distances from the six fixed landmarks.
+It tests whether the last three landmarks separate every pair
+within each group. Again, no triangle resolves the cube.
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-Lemma~\ref{fourteen} excludes eight landmarks at width fourteen.
-At width sixteen, Section~\ref{sec:bases} excludes nine landmarks
+Lemma~\ref{fourteen} rules out eight landmarks in $Q_{14}$.
+In $Q_{16}$, Section~\ref{sec:bases} excludes nine landmarks
 for $d\le6$. For $d\ge7$, Lemma~\ref{walsh} and the frame search
 exhaust the remaining cases. Repeating rows and deleting columns
 propagate these exclusions to all smaller row counts and larger
@@ -520,72 +719,107 @@ $10\times18$ detectors. Deleting columns finishes the proof.
 We have $D(8)=14$ and $M(15)=M(16)=M(17)=9$.
 \end{corollary}
 \begin{proof}
-An eight-row binary detector on fifteen coins would give a nine-row
-sign detector at width sixteen by Lemma~\ref{augment}, contradicting
+An $8\times15$ binary detector would give a $9\times16$
+sign detector by Lemma~\ref{augment}, contradicting
 Theorem~\ref{thm:main}. Thus $D(8)\le14$ and $M(n)\ge9$ for $n\ge15$. The first matrix
-in Section~\ref{sec:weighing} attains width fourteen. The second weighs
-seventeen coins in nine rows and restricts to fifteen or sixteen coins.
+in Section~\ref{sec:weighing} handles fourteen coins in eight weighings.
+The second handles seventeen in nine weighings and restricts to
+fifteen or sixteen coins.
 \end{proof}
 
-By Lu and Ye \cite[Theorem 3.4 and Lemma 4.2]{luye2022} we also obtain
-$\Psi(Q_{15})=\Psi(Q_{16})=\Psi(Q_{17})=10$ for the doubly resolving
-numbers and $\beta(F_{17})=10$ for the folded cube.
-For comparison, the best upper bound on $\Psi(Q_{17})$ in their
-Table~2 is eleven.
+Two further consequences follow from Lu and Ye
+\cite[Theorem 3.4 and Lemma 4.2]{luye2022}. The \emph{doubly resolving
+number} $\Psi(Q_n)$ is the minimum number of landmarks needed to
+identify a vertex even when the same unknown constant is added to
+every distance. The \emph{folded cube} $F_n$ identifies each vertex
+with its bitwise complement. Using $\Psi(Q_n)=M(n)+1$ and
+$\beta(F_n)=\beta(Q_n)$ for odd $n$, we obtain
+\[
+ \Psi(Q_{15})=\Psi(Q_{16})=\Psi(Q_{17})=10,\qquad \beta(F_{17})=10 .
+\]
+The best upper bound on $\Psi(Q_{17})$ in their Table~2 is eleven.
 
 \section{How many pairs must collide?}\label{sec:collisions}
-For a sign matrix $W$ of width $n$, let $C(W)$ count unordered
-pairs of distinct vertices with identical distance lists. This count
-is a familiar search objective \cite{hertz2020}. We seek a lower
-bound valid for every choice of landmarks. For a nonzero
-ternary difference $z$ with support size $s$, exactly $2^{n-s}$ pairs
-have difference $z$ up to sign. The vertices are fixed on the support
-and agree arbitrarily elsewhere. Thus
+If we use one landmark too few, at least two vertices have the same
+distance list. We call such an unordered pair a \emph{collision}.
+How many collisions are unavoidable? The count $C(W)$ for a sign
+matrix $W$ is a familiar search objective \cite{hertz2020}. Here we
+seek a lower bound that holds for every choice of landmarks.
+
+\paragraph{Why short relations matter.}
+Suppose $W$ has $n$ columns and a relation $z$ has support size $s$.
+In any solution of $x-y=z$, the two bits at each of the $s$ positions
+are forced. At each remaining position the bits must agree, but can
+both be zero or both be one. Hence this single relation accounts for
+$2^{n-s}$ collisions. For instance, a relation on twelve columns
+of a sixteen-column matrix gives $2^4=16$ pairs.
+
+Negating $z$ interchanges $x$ and $y$, so we count each relation
+up to sign. Different relations up to sign give disjoint sets of pairs.
+Thus
 \[
  C(W)=\sum_{\substack{0\ne z\in\ternary^n,\,Wz=0\\
                        \text{one representative per }\{z,-z\}}}
            2^{n-|\operatorname{supp}z|}.
 \]
-This quantity and the least support of a nonzero relation are
-unchanged by all the symmetries used above.
+The shortest relation gives the smallest distance between two
+indistinguishable vertices. Both this distance and $C(W)$ are
+unchanged by the symmetries used in the proof.
+
+\subsection{When every pair of landmarks is far apart}
 \begin{theorem}\label{pairs}
 Among $9\times16$ sign matrices with minimum projective distance at
-least seven, the minimum of $C(W)$ is $544$. The maximum possible least
-support of a nonzero relation in this class is ten.
+least seven, the minimum of $C(W)$ is $544$. Every matrix in this class has
+a relation on at most ten columns, and for some matrix the shortest
+relation uses exactly ten.
 \end{theorem}
 \begin{proof}
-The \texttt{cost} mode visits the same triangles, grouping
-the relation bits by increasing support. It counts common bits
-weighted as above, stopping a triangle only when the partial sum
-already exceeds the incumbent minimum. This always determines the
-first occupied support. The minimum and the largest first occupied
-support are $544$ and $10$. A minimizer, in decimal masks of positive
-entries with column one the least significant bit, is
+We repeat the triangle search in Section~\ref{sec:far} using the
+\texttt{cost} mode of \texttt{frames.rs}. For each triangle we
+examine the shared relations in order of increasing support size $s$,
+adding $2^{16-s}$ for each one. We can stop once the sum exceeds
+the smallest pair count found so far. By then we have already found
+the shortest relation for that triangle. Across all triangles the
+smallest sum is $544$, and the largest size of a shortest relation
+is ten.
+
+The following nine rows attain $544$. Each integer encodes a row
+in binary, with a one for a positive sign and the least significant
+bit representing column one.
 \[
  (65535,15555,17115,19755,45611,55104,26509,24087,1646).
 \]
-Direct evaluation on all keys verifies its pair count.
+Computing the distance lists of all $65\,536$ vertices verifies
+this count directly.
 \end{proof}
-This minimum is specific to the stated class. For example, the
-ancillary files include a nine-row matrix with $368$ unresolved
-pairs without the distance restriction. Its $356$ doubletons and
-four tripletons account for $356+4\binom32=368$ pairs.
+The restriction on the landmark distances matters. The matrix in
+\texttt{certificates/near368.txt} has only $368$ collisions. Grouping
+vertices with identical distance lists gives $356$ groups of two and
+four groups of three. The other vertices are distinguished, so the
+count is $356+4\binom32=368$.
 
+\subsection{A bound for every choice of landmarks}
 \begin{theorem}\label{short}
 For any nine landmarks in $Q_{16}$, two distinct vertices at distance
 at most twelve share all nine answers. In particular $C(W)\ge16$.
 \end{theorem}
 \begin{proof}
-In the far case Theorem~\ref{pairs} bounds the minimum support by ten.
-For $3\le d\le6$, the block $A$ has at most thirteen positions.
-Every balanced relation there has even support and therefore uses at
-most twelve positions. If none exists, $A$ is among the enumerated
-bases. Every surviving clique was eliminated within the same budget
-of twelve, including its occupied positions in $B$.
-
-For $d\le2$ the same support bound follows from Lemma~\ref{fourteen}.
-In every case one such relation contributes at least $2^{16-12}=16$
-unresolved pairs.
+Let $d$ be the minimum projective distance between landmarks.
+We seek a relation supported on at most twelve columns.
+\begin{itemize}
+\item If $d\le2$, Lemma~\ref{fourteen} supplies such a relation in
+the agreement block.
+\item If $3\le d\le6$, the agreement block $A$ has at most thirteen
+columns. A balanced relation in $A$ uses an even number of columns,
+so it uses at most twelve. If there is no such relation, $A$ is
+equivalent to one of the blocks tested in Section~\ref{sec:bases}.
+The actual disagreement block satisfies the row-distance conditions.
+It must therefore have failed one of the comparisons using at most
+twelve columns in total.
+\item If $d\ge7$, Theorem~\ref{pairs} gives a relation on at most ten
+columns.
+\end{itemize}
+In each case the relation gives at least $2^{16-12}=16$ collisions.
 \end{proof}
 We do not know the unrestricted minimum of $C(W)$ for nine landmarks
 in dimension sixteen.
@@ -602,25 +836,40 @@ unordered pairs must remain unresolved.
 \]
 \end{corollary}
 \begin{proof}
-Take $r=14$ for eight rows and $r=16$ for nine. Every choice of $r$
-columns contains a relation of support $s\le12$ by
-Lemma~\ref{fourteen} or Theorem~\ref{short}. Count relations up to
-sign. Each support is even, since a zero sum of signs has even
-length. Distinct relations up to sign account for disjoint sets of
-$2^{n-s}$ pairs, by the same count as above.
-Measure this contribution in units of $2^{n-12}$ pairs.
+Consider $Q_{18}$ first. Whichever two coordinates we delete,
+the sixteen remaining columns contain a relation on at most twelve
+columns. Thus every pair of deleted coordinates avoids the support of
+at least one short relation. We will count how many relations are
+needed to account for all these deletions.
 
-Put $t=n-r\le2$. Every possible set of $t$ deleted coordinates
-must be disjoint from some support. For this covering argument we may
-replace each support by a family of twelve-sets. Indeed, if $s<12$,
-choose $t+1$ disjoint pairs outside the support, possible since
-$n-s\ge4+t\ge2(t+1)$. Enlarge the support by each pair in turn.
-Any $t$ deletions avoiding the original support also avoid at least one
-enlargement. Assign a set of size $j$ cost $2^{12-j}$. At every step
-the total cost is multiplied locally by $(t+1)/4\le3/4$. After
-$(12-s)/2$ steps along each branch we have only twelve-sets, each
-of cost one. They need not themselves be supports.
+More generally, take $r=14$ for eight rows and $r=16$ for nine.
+Put $t=n-r$, so $0\le t\le2$. By Lemma~\ref{fourteen} or
+Theorem~\ref{short}, every set of $t$ deleted coordinates is disjoint
+from some relation support of size $s\le12$. Count relations up to
+sign. Each contributes $2^{n-s}$ collisions, or $2^{12-s}$ units
+of $2^{n-12}$ collisions each.
 
+\paragraph{Making the sets the same size.}
+Give a set of size $j$ cost $2^{12-j}$. We can replace each support
+by sets of size twelve without increasing total cost or losing any
+deletion set it accounts for. To see this, note first that a relation
+has even support, since a sum of signs can vanish only if its length
+is even.
+
+If a set $S$ has even size $j<12$, choose $t+1$ disjoint pairs
+$P_1,\ldots,P_{t+1}$ outside $S$. There is room since
+$n-j\ge4+t\ge2(t+1)$. Replace $S$ by the $t+1$ separate sets
+\[
+ S\cup P_1,\ \ldots,\ S\cup P_{t+1}.
+\]
+Any $t$ deletions outside $S$ can meet at most $t$ of these pairs,
+so at least one enlarged set still avoids the deletions. Each new
+set costs one quarter as much as $S$, and there are at most three
+of them. Repeat until every set has size twelve and costs one unit.
+The enlarged sets are used only for counting. They need not support
+relations themselves.
+
+\paragraph{Counting the complements.}
 The complements now cover all $t$-sets by blocks of size $n-12$,
 each costing one unit. For $t=0$ one block is necessary. For $t=1$
 we need at least $\lceil n/(n-12)\rceil$ blocks, giving five at
@@ -636,29 +885,44 @@ through $i$ satisfies $5b_i\ge17$, so $b_i\ge4$. With $b$ blocks,
 \]
 \end{proof}
 
-\section{Finding the width-eighteen construction}
+\section{How we found ten landmarks for the 18-cube}\label{sec:discovery}
 
-The file \texttt{q18/seeds/near64.txt} gives ten sign rows with a single
-nonzero relation up to sign, of support twelve. It leaves $2^6=64$
-unordered pairs unresolved in $Q_{18}$. Replacing any two complete
-rows cannot improve this number. To check this claim, keep eight
-rows, normalize one to be all positive by column sign changes, and
-list their ternary relations up to sign. For each possible replacement
-row, up to its sign, store a bit mask of relations orthogonal to it.
-For each pair of masks, compute the sum of $2^{18-s}$ over relations
-of support $s$ in their intersection, stopping at 64. This covers
-$\binom{10}{2}\binom{2^{17}+1}{2}$ choices including repeated rows.
+We began with ten landmarks that left just 64 pairs of vertices
+unresolved. Replacing any two landmarks could not lower that count.
+Changing three coordinates across all the landmarks succeeded.
+This section describes the search. Section~\ref{sec:weighing}
+checks the resulting upper bound independently.
 
-Instead, retain fifteen columns and try all choices of three others.
-Enumerate the signed sums of the retained columns with ternary
-coefficients. Discard a core if there is a nontrivial zero sum.
+\paragraph{Replacing two rows.}
+The starting matrix in \texttt{q18/seeds/near64.txt} has a single
+relation up to sign. Its support has size twelve, giving the
+$2^{18-12}=64$ collisions. To try replacing any two rows, fix the
+other eight. Make one fixed row positive by negating columns, and
+list the relations shared by these eight rows.
+
+For each possible replacement row up to sign, record which of those
+relations it preserves. For two replacement rows the surviving
+relations are the intersection of their two lists. Sum $2^{18-s}$
+over the surviving relations of support size $s$, stopping as soon
+as the count reaches 64. There are $\binom{10}{2}$ choices of rows to
+replace and $2^{17}$ possible rows up to sign. Including repeated
+rows gives $\binom{10}{2}\binom{2^{17}+1}{2}$ trials. None improves
+the count.
+
+\paragraph{Replacing three columns.}
+Choose three column positions to replace and keep the other fifteen
+columns fixed. Tabulate all sums of the fixed columns with coefficients
+in $\{-1,0,1\}$. If the fixed columns already have a relation, no
+replacement of the other three can remove it.
+
 Up to negation there are 512 column types. At each insertion, reject
 a column if it and a ternary combination of earlier insertions sum
-to a value in the core table. This tests all relations using the
+to a value in the table of fixed-column sums. This tests all relations using the
 latest insertion, since its coefficient may be fixed to $+1$.
 Any rejected partial set remains invalid under extension.
 
-Removing columns $1,13,14$ works. The insertion order first gave a
+\paragraph{Four sign changes suffice.}
+Replacing columns $1,13,14$ works. The insertion order first gave a
 solution differing in six entries after undoing the sign normalizations.
 A closer match is possible by reordering the insertions. In the original
 labeling, with both row and column indices starting at one, either
@@ -688,16 +952,19 @@ The resulting certificate, up to the stated symmetries, is
 \end{verbatim}
 \end{minipage}
 \end{center}
-All $262\,144$ distance lists now differ. Normalize the stored sign
-certificate at the first row and third column. Deleting these and
-converting signs to bits gives $B_{17}$ of Section~\ref{sec:weighing}. Its detection was
-checked separately because deletion of a row need not preserve it.
+All $262\,144$ distance lists now differ. To recover the binary
+matrix $B_{17}$ of Section~\ref{sec:weighing}, change row and column
+signs to make the first row and third column positive. Delete that
+row and column, then replace each remaining sign $s$ by $(1-s)/2$.
+Deleting a row may destroy detection, which is why we checked the
+binary matrix separately.
 
-These are the only two repairs within four entry flips, with rows
-and columns labeled as in the starting matrix. The two-row test covers
+\paragraph{Could fewer changes work?}
+With the rows and columns in their original order, these are the
+only two ways to obtain a detector by changing at most four signs. The test of all replacements of two rows covers
 any edits affecting at most two rows. For three affected rows, keep
-the seven others fixed. As in the mask test, intersect the surviving
-relations for each changed row. Test one flip per row ($699\,840$
+the seven others fixed. As in the two-row test, keep only relations
+that survive all three changed rows. Test one flip per row ($699\,840$
 choices), then two on one row and one on each other row
 ($17\,845\,920$ choices). Neither search succeeds. The remaining
 $\binom{10}{4}18^4=22\,044\,960$ choices change four rows once each
@@ -706,86 +973,121 @@ statements about the specified starting matrix.
 
 \section{Reproducibility and open questions}\label{sec:conclusion}
 The next case is $10\le\beta(Q_{19})\le11$. Deleting one column
-gives the lower bound. For the upper bound, append a $+1$ column
+from any detector for $Q_{19}$ gives a detector for $Q_{18}$,
+which proves the lower bound. For the upper bound, append a $+1$ column
 to the ten-row certificate and duplicate its first row, changing the
 new entry to $-1$ in the copy. Subtraction recovers the new bit.
 This also recovers the bound in Hertz \cite[Table 2]{hertz2020}.
 Whether ten rows suffice remains open here.
 
-The ancillary files provide a Python driver and Rust source.
-Run the following from the ancillary directory with Python 3.10 or
-later and \texttt{rustc} supporting the 2021 edition.
+The proof combines explicit matrices, exhaustive searches in Rust,
+and formal checks of selected arguments in Lean. The global exclusions
+depend on the correctness and execution of the Rust programs. The
+following commands run from the \texttt{anc} directory of the source
+archive with Python 3.10 or later and a 64-bit Rust compiler supporting
+the 2021 edition.
+
+\paragraph{Check the certificates and saved records.}
 \begin{verbatim}
+python3 check_matrices.py
 python3 reproduce.py
+\end{verbatim}
+These commands compare the seven printed matrices with the input
+files, check the witnesses, regenerate the frame list and compare the
+64 saved parts with the totals in \texttt{records/bases.txt}. They do
+not rerun the full enumeration. Two 64-bit fingerprints per level
+help detect discrepancies. The scripts \texttt{check\_records.py}
+and \texttt{controls.py} test whether the programs reject damaged
+records and recover known solutions.
+
+To check a single matrix by two independent methods, compile
+\texttt{rustc -O --edition=2021 verify.rs} and run
+\verb|./verify --count certificates/beta_Q18_le_10.txt|.
+
+\paragraph{Repeat the exhaustive searches.}
+The following commands rerun, in order, the triangle tests
+(Section~\ref{sec:far}), the agreement-block search
+(Section~\ref{sec:bases}), and the ternary enumeration, extension
+tests and replacement searches (Section~\ref{sec:discovery} and
+Appendix~\ref{app:paired}).
+\begin{verbatim}
 python3 reproduce.py --frames --scalar
 python3 reproduce.py --run replay --jobs 6 --fresh
 python3 q18/verify.py --full --python --repair
+\end{verbatim}
+To distribute the agreement-block search, append \verb|--part i|
+to its command and run once for each index $0\le i<64$.
+
+\paragraph{Check the formal proofs.}
+These commands use Lean 4.34.1 with its standard library and the
+Z3 solver.
+\begin{verbatim}
 python3 lean/check.py
 python3 q18/blockers.py --lean --z3
 \end{verbatim}
-In the same directory, run \texttt{python3 check\_matrices.py}
-to compare the printed matrices with the input files. Compile \texttt{rustc -O --edition=2021 verify.rs}
-and run \texttt{./verify --count} on a certificate file to check the
-kernel by two methods.
+Lean checks the block equations, the extension and row tests,
+the binary-to-sign construction, the argument about initial columns
+and the integer encodings in bases three, eleven and sixteen.
+It verifies the three Walsh multiplicity lists under the stated
+equations. The symmetry reduction and sixth-row enumeration remain
+external to Lean.
 
-The first command checks the witnesses, regenerates the frame list
-and compares the partition totals with stored unpartitioned counts
-in \texttt{records/bases.txt}. The second repeats the triangle searches.
-The third recomputes the entire split search. For a distributed run,
-append \verb|--part i| with $0\le i<64$ and cover all indices once.
-Two 64-bit fingerprints per level help detect discrepancies. They
-are diagnostics. The lower bound rests on exhaustive generation and
-testing, and requires trusting the implementation and execution.
-The fourth command repeats the ternary enumeration, extension checks
-and replacement searches. The additional scripts
-\texttt{check\_records.py} and \texttt{controls.py} test rejection of
-damaged records and recovery of known solutions.
-
-The last two commands use Lean 4.34.1 with its standard library and
-the Z3 executable. Lean checks the block equations, extension criterion,
-weight filter, augmentation, prefix lemma and packing identities in
-bases three, eleven and sixteen. It verifies the three Walsh histograms
-under the normalized moment equations. The symmetry reduction and the
-sixth-row orbit enumeration are external. Lean also checks the ten-row
-witnesses at widths seventeen and eighteen, one complete thirteen-column
-base obstruction and the support upper bounds for all thirty listed
-ternary matrices. Z3 rules out shorter representations for thirty
-selected targets. The global exclusions rely on the Rust enumeration.
+Lean also verifies the ten-row witnesses with seventeen and eighteen
+columns, the failure of all extensions of one thirteen-column block,
+and the support upper bounds for all thirty listed ternary matrices.
+Z3 excludes shorter representations for thirty selected targets.
 
 \section*{Acknowledgments}
 The author thanks Victor S. Miller for discussions of how small row supports reduce the search and for sharing independent MaxSAT data on smaller hypercubes, and Noga Alon and Shahar Maoz for their advice regarding the submission of this work.
 
 \appendix
-\section{Why a paired construction stops at seventeen}
+\section{Why a paired construction stops at seventeen}\label{app:paired}
 
-The closest pair of a ten-row width-eighteen detector must have
-projective distance at least three. Otherwise its agreement block
-would give a nine-row detector on at least sixteen columns. We give
-a further restriction for a family of width-seventeen detectors.
+Can we obtain a ten-row detector on eighteen columns simply by
+adding a column to a detector on seventeen? We answer this question
+for a family built by pairing rows. Its first six columns repeat the
+same five rows twice. In the other eleven columns the differences
+between paired rows, divided by two, form a five-row matrix with
+entries in $\ternary$. We first classify the ternary matrices needed
+for this construction.
 
+There is also a restriction on any ten-row detector with eighteen
+columns. Its minimum projective distance is at least three. Otherwise
+the two chosen rows agree on at least sixteen columns after a possible
+negation. On these columns one row is redundant, leaving a nine-row
+detector contrary to Theorem~\ref{thm:main}.
+
+\subsection{Five rows with ternary entries}
 The ternary problem is also studied under the name of uniquely
 decodable signature codes. Replacing each binary input $x$ by
 $2x-\mathbf1$ preserves injectivity. Kulhandjian, D'Amours and
 Kulhandjian \cite[Section II]{kulhandjian} report exhaustive results
-at heights three and four, with widths five and eight respectively.
+for three and four rows, giving maxima of five and eight columns
+respectively.
 
 \begin{theorem}\label{tern}
-The maximum width of a five-row detecting matrix with ternary entries
-and binary inputs is eleven. There are thirty equivalence classes
-of maximizers under signed row and column permutations.
+A detecting matrix with five rows, ternary entries and binary
+inputs has at most eleven columns. Up to permuting rows and columns
+and changing their signs, there are thirty such matrices with
+eleven columns.
 \end{theorem}
 \begin{proof}
-Choose the positive balanced-base-three encoding as representative
-of a nonzero ternary column up to sign. This gives 121 types. Order
+Encode a column $v$ by $\sum_{i=1}^5 v_i3^{i-1}$. Between $v$ and
+$-v$ choose the one with positive encoding. The zero column cannot
+occur, leaving $(3^5-1)/2=121$ types. Order
 them by decreasing number of nonzeros and then by increasing encoding.
-The signed row group has $5!\,2^4=1920$ actions after simultaneous
-negation is removed. For orderly generation a least list starts
-with the first type of its weight class. Hence only maps sending
-a selected column to that type can reduce the list. As before the
-prefixes are least.
+Permuting rows and changing their signs gives $5!\,2^4=1920$
+actions on the types. Flipping all five signs has no effect because
+we already identify a column with its negative. As in
+Section~\ref{sec:bases}, we keep the first sorted list in each orbit.
+We first require the list to start with the earliest type having
+the same number of nonzero entries as its first column. A permutation
+and sign changes can always achieve this. Any symmetry producing a
+smaller list must therefore send one of the columns to that first type. Every initial segment of a
+canonical list is itself canonical.
 
 The program \texttt{catalogue.rs} performs the orbit test through
-six columns and at the target size. For each six-column base it
+six columns and at the target size. For each list of six columns it
 tabulates all $3^6$ signed sums, without a balance condition.
 New columns must avoid the table, and both the sum and the difference
 of any two new columns must avoid it. This gives a graph for the
@@ -793,12 +1095,13 @@ remaining extension search. When adding a column, test its sum with
 every ternary combination of the previously added columns against the
 table. A relation can always be oriented to give the newest column
 coefficient one. These comparisons use base thirteen, exact since at
-most twelve columns are involved. A branch needs enough larger types
-to reach its target, so the base counts depend on the target.
+most twelve columns are involved. We skip a list if too few types remain after its last column to reach
+the target size. This is why the counts in the second column below
+depend on the target.
 \begin{center}
 \begin{tabular}{rrrr}
 \toprule
-Target & Six-column bases & Lists before final orbit test & Classes\\
+Target & Six-column lists & Lists before final orbit test & Classes\\
 \midrule
 11 & 1\,320\,609 & 108 & 30\\
 12 & 1\,253\,260 & 0 & 0\\
@@ -808,19 +1111,24 @@ Target & Six-column bases & Lists before final orbit test & Classes\\
 The catalogue also permits direct testing of all $2^{11}$ subset sums
 and all 243 possible additional columns for each listed representative.
 A second enumeration, \texttt{alternate.rs}, uses a different type
-ordering, a five-column cut, and a base-sixteen table modulo $2^{20}$.
-It tests individual signed sums when appending columns and obtains
-the same thirty classes from $85\,502$ five-column prefixes. For
+ordering and stores the signed sums of the first five columns in
+base sixteen modulo $2^{20}$. It tests individual signed sums when
+appending columns and obtains the same thirty classes starting from
+$85\,502$ lists of five columns. For
 each comparison the five digits have magnitude at most eleven.
 \end{proof}
 
-For a maximizer $D$ define
+\subsection{How many columns force a collision?}
+Every proposed twelfth column $v$ must be a signed sum of some
+of the eleven columns of a maximizing matrix $D$. Otherwise we could
+append $v$ without creating a relation. For each $v$, find the
+fewest columns needed to express it. Let $\rho(D)$ be the largest
+of these minima, over all possible $v$. Thus
 \[
  \rho(D)=\max_{v\in\ternary^5}\min\{|\operatorname{supp}y|:
                                   y\in\ternary^{11},\ Dy=v\}.
 \]
-Each inner minimum exists, since otherwise $v$ could be appended.
-The value is invariant under the stated symmetries.
+This number is invariant under the stated symmetries.
 \begin{corollary}
 Among the thirty classes, twelve have $\rho(D)=5$ and eighteen have
 $\rho(D)=6$. In particular, any twelfth column causes a relation
@@ -836,31 +1144,38 @@ must use the added column, as the other eleven detect. Negating the
 relation if needed fixes its last coefficient to $-1$.
 \end{proof}
 
+\subsection{Testing all extensions of the paired construction}
 \begin{theorem}\label{obstruction}
 Let $A$ be any $5\times6$ sign detector and $D$ any $5\times11$
-ternary detector. Let $Z$ be zero on the support of $D$ with arbitrary
-signs elsewhere. No sign matrix of the form
+ternary detector. Let $Z\in\ternary^{5\times11}$ be zero wherever
+$D$ is nonzero and have entries $\pm1$ wherever $D$ is zero.
+Thus $Z+D$ and $Z-D$ both have entries $\pm1$. No sign matrix of the form
 \[
  \begin{pmatrix} A&Z+D\\ A&Z-D\end{pmatrix}
 \]
 can be extended by a single sign column while preserving detection.
 \end{theorem}
 \begin{proof}
-The displayed matrix detects by paired subtraction as in
-Mow \cite[Theorem 8]{mow}. Write the extra column as $(u+v,u-v)^\top$
-in block notation. A relation must use it, and we can give it
-coefficient $-1$. Adding and subtracting row pairs shows that the
+For an input $(a,b)$, subtracting the lower five outputs from the
+upper five gives $2Db$. This determines $b$, after which the upper
+outputs determine $Aa$ and hence $a$ \cite[Theorem 8]{mow}.
+
+Write the proposed column in two halves $p,q\in\signs^5$. Let
+$u=(p+q)/2$ and $v=(p-q)/2$, so the two halves are $u+v$ and $u-v$.
+Any relation must use this column, whose coefficient we may take
+to be $-1$. Adding and subtracting row pairs shows that the
 extension fails exactly when there are ternary coefficient vectors
 $x,y$ with
 \[
  Dy=v,\qquad Ax=u-Zy .
 \]
-Reduce $D$ to the catalogue using row operations on both halves and
+Reduce $D$ to the catalogue using the same signed row permutation on both halves and
 signed permutations of the last eleven old columns. These operations
 preserve the family because $A$ and the free entries of $Z$ range
 over all choices.
 
-Orient each column of $A$ by one sign. Testing the $\binom{16}{6}$
+Negate columns of $A$ to make its first row positive, leaving
+$2^4=16$ possible columns. Testing the $\binom{16}{6}$
 subsets by direct sums leaves $1936$ choices. The thirty choices
 of $D$ give $7296$ fills of $Z$ in total. There are $512$ extra
 columns up to sign. For each $v$ enumerate all $y$ with $Dy=v$.
@@ -869,24 +1184,23 @@ contains $u-Zy$. The programs \texttt{pair18.rs} and
 \texttt{independent\_lift.py} find no survivor among the
 $7\,232\,028\,672$ trials, counted with repetitions.
 \end{proof}
-The obstruction applies only to this family. The width-eighteen
-construction above evades it.
+The obstruction applies only to this family. The construction in
+Section~\ref{sec:discovery} reaches eighteen columns by a different route.
 
 \section{Certificates from the earlier computation}\label{app:certificates}
-The earlier $9\times15$ example and three larger certificates are
-included here for comparison. For each block the ancillary verifier
-checks that $Wz=0$ has no nonzero ternary solution by joining opposite
-signed sums of two halves of the columns. By Lemma~\ref{lem:equivalence}
-this gives the indicated upper bound.
+The following four matrices come from the earlier manuscript
+\cite{cohen}. A plus denotes $+1$ and a minus denotes $-1$.
+The verifier splits each matrix in half by columns and checks
+whether a nonzero ternary combination can sum to zero by matching
+opposite sums from the two halves.
 
-Let $\Psi$ denote the doubly resolving dimension. Taking $G=Q_1$ and $H=Q_{n-1}$ in C\'aceres et al.~\cite[Theorem 4.1]{caceres2007} gives $\beta(Q_n)\le\Psi(Q_{n-1})$, since $\beta(Q_1)=1$. Thus the entries $\Psi(Q_{25})\le14$ and $\Psi(Q_{28})\le15$ in Lu and Ye~\cite[Table 3]{luye2022} already imply $\beta(Q_{26})\le14$ and $\beta(Q_{29})\le15$. Lu and Ye also explicitly note $\beta(Q_{28})\le\Psi(Q_{28})\le15$. The corresponding matrices in this work are witnesses for those literature-derived bounds. For $Q_{24}$, the same product construction with $\Psi(Q_{23})\le14$
-gives 14. The certificate for 13 already appears in the earlier
-manuscript \cite{cohen}. Table~\ref{tab:bounds} compares the bounds.
-
-\begin{table}[!hb]
-\centering
-\caption{Upper bounds compared with the earlier certificates \cite{cohen}.}
-\label{tab:bounds}
+The product bound of C\'aceres et al.\ \cite[Theorem 4.1]{caceres2007}
+with $Q_1$ and $Q_{n-1}$ gives $\beta(Q_n)\le\Psi(Q_{n-1})$.
+Lu and Ye \cite[Table 3]{luye2022} give upper bounds of 14, 14 and
+15 on $\Psi$ at dimensions 23, 25 and 28, respectively. This explains
+the middle column below. At 26 and 29 the certificates match those
+bounds. At 24 the earlier certificate gives 13.
+\begin{center}
 \begin{tabular}{ccc}
 \toprule
 Dimension $n$ & Comparison bound & Certified upper bound\\
@@ -896,9 +1210,7 @@ Dimension $n$ & Comparison bound & Certified upper bound\\
 29 & 15 \cite{caceres2007,luye2022} & 15\\
 \bottomrule
 \end{tabular}
-\end{table}
-
-In each block, \texttt{+} denotes $+1$ and \texttt{-} denotes $-1$.
+\end{center}
 
 \noindent\begin{minipage}[t]{0.48\textwidth}
 \vspace{0pt}
@@ -981,6 +1293,41 @@ In each block, \texttt{+} denotes $+1$ and \texttt{-} denotes $-1$.
 \endgroup
 \end{minipage}
 
+\section{Checking vector equalities with integers}\label{app:encoding}
+
+The searches compare many short integer vectors. To see why the
+implementation can safely compare integers instead, encode a vector
+$(a_0,\ldots,a_{k-1})$ as $\sum_{i=0}^{k-1}a_i b^i$. Suppose two
+encodings agree modulo $b^k$ and every coordinate of the difference
+has magnitude strictly less than $b$. Reducing modulo $b$ shows that
+the first coordinates agree. Subtract them, divide by $b$ and repeat.
+All coordinates must agree, even when some are negative.
+
+\paragraph{Generating the agreement blocks.}
+The eight coordinates of an augmented column $(1,v)$ are encoded
+in base 16 modulo $2^{32}=16^8$. Each comparison in \texttt{all.rs}
+involves at most fourteen columns. Thus each coordinate of the
+difference has magnitude at most fourteen, below the required limit
+of sixteen.
+
+\paragraph{Completing the disagreement block.}
+For the two-column test, \texttt{split.rs} encodes vectors in
+$\ternary^7$ using base three. Two such vectors differ by at most
+two in each coordinate. To decide whether a candidate difference
+belongs to $\ternary^7$, the program stores its seven coordinates in
+separate bytes, adding 64 to each. A coordinate $a$ is valid exactly
+when $63\le64+a\le65$. Subtracting 63 and adding 62 in separate
+tests detects a violation by the high bit of the first offending
+byte. Here $-6\le a\le6$, so earlier valid bytes cannot borrow
+or carry into that byte.
+
+For four or six columns the program compares sums in base eleven,
+allowing either overall sign. Each coordinate of the difference has
+magnitude at most $\lfloor m/2\rfloor+\lfloor d/2\rfloor\le8$.
+For six columns it tests the smaller support limit explicitly.
+Both programs compare the full encoded integers when two entries
+share a hash-table location.
+
 \section*{Statements and Declarations}
 
 \noindent\textbf{Funding.} No funding was received for conducting this study.
@@ -994,6 +1341,9 @@ In each block, \texttt{+} denotes $+1$ and \texttt{-} denotes $-1$.
 \smallskip
 \noindent\textbf{Declaration of generative AI and AI-assisted technologies.} During this project, the author used Anthropic Claude, OpenAI Codex, and Antigravity to assist with software development, computational experimentation and verification, and manuscript drafting and revision. The author takes full responsibility for the work.
 
+\begingroup
+\small
 \bibliographystyle{plainurl}
 \bibliography{references}
+\endgroup
 \end{document}

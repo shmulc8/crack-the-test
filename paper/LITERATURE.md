@@ -1,6 +1,6 @@
 # Priority and attribution for the hypercube manuscript
 
-Review dated 13 December 2026 (Asia/Jerusalem). This covers [the revised paper](main.tex), including both appendices. The [separate analytic preprint](../preprint/NOVELTY.md) and exploratory searches at 19 are outside this assessment. A negative search result is provisional. The manuscript states the theorems directly and avoids claims of first discovery.
+Review dated 13 December 2026 (Asia/Jerusalem). This covers [the revised paper](main.tex), including the results in Appendices A and B. The [separate analytic preprint](../preprint/NOVELTY.md) and exploratory searches at 19 are outside this assessment. A negative search result is provisional. The manuscript states the theorems directly and avoids claims of first discovery.
 
 ## Numerical results
 
