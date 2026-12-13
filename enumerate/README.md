@@ -2,9 +2,8 @@
 
 The metric dimension of the 14-dimensional hypercube is **9**.
 
-[OEIS A303735](https://oeis.org/A303735) lists the metric dimension of Qₙ for
-n = 1…13 (`1,2,3,4,4,5,6,6,7,7,8,8,8`) and is tagged `hard,more`; a(14) was not
-known. Mladenović, Kratica, Kovačević-Vujčić and Čangalović
+[OEIS A303735](https://oeis.org/A303735) now records the exact values through
+n = 15, including the results of this computation. Mladenović, Kratica, Kovačević-Vujčić and Čangalović
 ([EJOR 220:328–337, 2012](https://doi.org/10.1016/j.ejor.2012.02.019))
 *conjectured* 9 for n = 14 from an approximation algorithm. This is a proof.
 
@@ -28,7 +27,7 @@ The first two rows give β(Q₁₁) = β(Q₁₂) = β(Q₁₃) = 8, matching A3
 those terms were computed independently by Victor S. Miller in 2023 with the RC2
 MaxSAT solver. The third row gives **β(Q₁₄) ≥ 9**; the matching 9-row upper
 bound follows by deleting one column from `../matrices/beta_Q15_le_9.txt`. The
-7×14 failure is a smaller positive control, not the decisive lower-bound step.
+7×14 run is a smaller nonexistence check, not the decisive lower-bound step.
 
 A corollary: **β(Q₁₅) = 9** (deleting a column from an 8×15 matrix would leave an
 8×14 one, so none exists; `../matrices/beta_Q15_le_9.txt` supplies the matching
@@ -39,11 +38,11 @@ case. This is not a claim that the 9×16 search has been completed: the public
 artifact currently contains a validated port, a known-positive 9×15 control,
 and resumable frontier-sampling machinery, not a 9×16 verdict.
 
-The Erdős–Rényi constant **M(14) = 8** needs a second ingredient. M(n) counts
-{0,1} weighings, β(Q_n) counts ±1 rows, and they are only pinned to within one of
-each other: β(Q_n) − 1 ≤ M(n) ≤ β(Q_n), and for n ≤ 10 the gap is 1 exactly at
-n = 4, 7, 9. So β(Q₁₄) = 9 supplies only M(14) ≥ 8; the upper bound is the
-weighing certificate `../matrices/M14_le_8.txt`.
+The value **M(14) = 8** follows from [Lu–Ye](https://arxiv.org/html/2012.00396)
+and [McKay’s catalogue](https://users.cecs.anu.edu.au/~bdm/data/dissociated.html),
+as explained in the [root README](../README.md). This computation separately
+shows M(14) ≥ β(Q₁₄) − 1 = 8; the [binary weighing matrix](../matrices/M14_le_8.txt)
+witnesses M(14) ≤ 8.
 
 ## Method
 

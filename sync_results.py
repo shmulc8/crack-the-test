@@ -33,7 +33,7 @@ def render(data):
         "strategy using q fixed landmark queries and one deduced final submission "
         "(q+1 attempts). Their optimality is not established:",
         "",
-        "| n | previous published bound | certified statement | certificate | guaranteed attempts |",
+        "| n | bound from the cited literature | certified statement | certificate | guaranteed attempts |",
         "|---:|---|---|---|---:|",
     ]
     for bound in data["upper_bounds"]:
