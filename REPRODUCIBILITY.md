@@ -31,7 +31,7 @@ the stored Q₁₆ partitions, the Q₁₈ extension tests, and the analytic tab
 It ends with `ALL CHECKS PASSED`. Use `CHECK_RUST=1 ./test.sh` for extra
 ladder and partition tests. Neither mode repeats the expensive split search.
 
-## Rebuild the revised manuscript
+## Rebuild the combined paper
 
 ~~~sh
 python3 paper/check_matrices.py
@@ -39,10 +39,11 @@ python3 paper/check_matrices.py
 ~~~
 
 The [paper directory](paper/) describes the TeX dependencies. The first
-command checks all seven displayed matrices against their source files.
-The build unpacks the new distribution, checks both verification methods
-and exercises the proof records, small controls and Lean checks. It omits
-the long enumeration runs described below.
+command checks the displayed matrices against their source files. The build
+now packages both the exact-enumeration and Fourier-bound code, compiles the
+combined manuscript, then checks the unpacked archive, certificates, saved
+proof records, finite Fourier witnesses, small controls and selected Lean
+proofs. It omits the long enumeration runs described below.
 
 ## Fresh 9×16 proof
 

@@ -120,7 +120,7 @@ inequality even with Hₙ rounded down.
 
 ## Beyond product measures
 
-The [collision preprint](../../preprint/main.pdf) develops several refinements.
+The [combined paper](../../paper/main.pdf) develops several refinements.
 The first uses a probability law on the signs of the frequencies that
 depends on the unknown row inner products. The best matrix-independent
 Jensen law on the same grid is strictly too weak. At 12×29, the
@@ -155,7 +155,7 @@ p. 96, Theorems 9, 8 and 5 in that order. See the
     S(a+b) ≥ S(a) + T(b)
     T(a+b) ≥ T(a) + T(b) + b
 
-See the [paper](../../preprint/main.pdf) for proofs, small exhaustive checks
+See the [combined paper](../../paper/main.pdf) for proofs, small exhaustive checks
 and two infinite families. The ternary seeds have 2,048 and 16,384 distinct
 subset sums respectively. A sign matrix with five or six rows has width at
 most six or eight, so the first rule alone misses at least one column at

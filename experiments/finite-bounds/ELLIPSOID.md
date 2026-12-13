@@ -1,7 +1,7 @@
 # Ellipsoidal Fourier tests from row correlations
 
 The proof uses the projected sphere and its Fourier tail estimate from
-[Section 4 of the preprint](../../preprint/main.tex). It gives the following
+[Section 4 of the combined paper](../../paper/main.tex). It gives the following
 lower bounds. All gap entries are rounded down in millionths of a nat.
 Run `python3 experiments/finite-bounds/ellipsoid.py` from the repository root.
 

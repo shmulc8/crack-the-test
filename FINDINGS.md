@@ -234,7 +234,7 @@ at n = 24, 26, or 29.
 
 The [finite-bounds experiment](experiments/finite-bounds/README.md) gives
 218 Fourier certificates and a table through n = 1025.
-The [preprint](preprint/main.pdf) proves a uniform asymptotic bound and
+The [combined paper](paper/main.pdf) proves a uniform asymptotic bound and
 a strict separation between fixed and matrix-dependent laws on the same
 grid at Q₂₉. The lower bound there is 13, and a deformed sphere guarantees
 at least 2,406,510 unresolved pairs for twelve landmarks. A fourth-degree

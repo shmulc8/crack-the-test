@@ -1,4 +1,4 @@
-# Exact Metric Dimensions of Hypercubes through Dimension 18
+# Metric Dimension of Hypercubes: Exact Values, Fourier Bounds, and Detecting Matrices
 
 [PDF](main.pdf) · [LaTeX](main.tex) · [Bibliography](references.bib) · [Source with proof files](arxiv.tar.gz) · [arXiv fields](metadata.txt)
 
@@ -9,34 +9,31 @@ every possible hidden string.
 
 ## Reading the proof
 
-1. [Sections 1–2](main.pdf#page=1) explain how guesses become matrix
-   rows. One row represents one guess, and one column represents one bit
-   position.
-2. Section 3 gives two explicit weighing schemes. Adding a row and a
-   column turns them into resolving sets for Q₁₅ and Q₁₈. Deleting columns
-   gives the other three upper bounds.
-3. Sections 4–6 prove that nine guesses cannot resolve Q₁₆. A pair of
-   guesses splits the positions into those where they agree and those
-   where they differ. If even the closest pair is far apart, five rows
-   must be orthogonal. Counting their column types leaves three cases.
-   The argument also recovers the [earlier eight-row result](../enumerate/).
-4. Section 7 counts pairs of vertices that give identical answers. Any
-   nine guesses in Q₁₈ leave at least 768 such pairs. The exact minimum
-   remains open.
-5. Section 8 explains [how the ten guesses for Q₁₈ were found](../experiments/q18/).
-   Section 9 separates quick checks from full replays. The appendices
-   cover the paired construction, earlier certificates and the integer
-   arithmetic used in the programs. Appendix D gives the
-   [odd-order symmetry restriction for Q₁₉](../experiments/q19/#odd-order-row-symmetries).
+1. Sections 1–3 introduce the identification problem, connect landmarks
+   to detecting matrices, and give the weighing constructions.
+2. Sections 4–6 prove the lower bound in dimension 16. The closest pair
+   of landmarks splits the coordinates into agreement and disagreement
+   blocks. For distant pairs, Walsh inversion reduces the remaining
+   possibilities to three cases.
+3. Section 7 counts unresolved pairs. It gives lower bounds of 4, 40,
+   16, 128 and 768 for dimensions 14 through 18 when using one fewer
+   landmark than the proved optimum. The same covering argument gives at least
+   320 pairs for eight landmarks in dimension 16 and 4,224 for nine in dimension 19.
+4. Section 8 gives an explicit resolving set of size 10 for Q18.
+5. Sections 9–14 develop the Fourier lower bounds, including the
+   asymptotic estimate, finite bounds in Q29 and larger dimensions, the
+   sphere deformation, and the degree-four harmonic correction.
+6. Section 15 treats ternary detecting matrices and the obstruction to
+   extending Mow's paired construction. Section 16 describes
+   reproducibility and open questions. The appendices give certificates,
+   exact integer encodings and the odd-order symmetry restriction for Q19.
 
-The [Lean files](../experiments/q16/lean/) check the upper-bound certificates
-at width 18 and selected reductions. The global exclusion depends on the
-Rust enumerations. The [prior-art comparison](../preprint/NOVELTY.md)
-distinguishes the new calculations from the known augmentation, M(14)
-and the shifted bounds at Q₂₆ and Q₂₉. The next case remains open here.
-
-See the [claim-by-claim literature audit](LITERATURE.md) for the scope of the search,
-method precedents and remaining priority questions.
+The [Lean files](../experiments/q16/lean/) check upper-bound certificates
+and selected reductions. The global exclusion and finite Fourier
+certificates use computer-assisted enumeration or exact numerical
+enclosures, as described in the paper. The [prior-art audit](../preprint/NOVELTY.md),
+[Fourier explanation](../preprint/FOURIER.md), and
+[claim-by-claim literature audit](LITERATURE.md) record scope and attribution.
 
 ## Where the comparisons come from
 
@@ -69,9 +66,9 @@ and enumeration results. The author chooses the [distribution license](https://i
 and confirms the byline, affiliation, declarations, and arXiv-generated preview.
 The MIT notice in `anc` accompanies the software.
 
-The main computational dependency is the exhaustive Rust search. The
+The main computational dependencies are the exhaustive Rust search and the exact or interval-checked Fourier computations. The
 [replay record](../REPRODUCIBILITY.md) documents the full run.
-The submitted Lean files prove selected reductions and certificates.
+The included Lean files prove selected reductions and certificates.
 
 ## Build and replay
 
@@ -86,6 +83,8 @@ abstract before generating the submission fields. Follow the [reproduction guide
 to regenerate the full computation.
 
 In an unpacked archive run `pdflatex main.tex` three times at the top level
-with the included bibliography. Run `python3 check_matrices.py` and the
-commands in Section 9 from the directory named `anc`. The archive is a local
-build product. No upload or submission is part of the build.
+with the included bibliography. From `anc` run `python3 check_matrices.py`, then follow
+the reproduction commands in Section 16. The Fourier scripts are under
+`anc/finite`, while the enumeration and Lean scripts are at the ancillary
+root or in their named subdirectories. The archive is a local build product.
+No upload or submission is part of the build.

@@ -20,7 +20,7 @@ $\ln(2^n\Pr[WX=WY])$ from below for every sign matrix of the indicated
 size. The calculation and the proof use natural logarithms.
 
 The width-379 certificate also uses the [signed correction in Section 7
-of the paper](../../preprint/main.tex). At this width orienting rows to even
+of the paper](../../paper/main.tex). At this width orienting rows to even
 weight forces each off-diagonal Gram entry to be −1 modulo four. Keeping
 the cubic determinant term and bounding the signed third moment gives
 the stronger tilt penalty specified there. The other four rows use the
@@ -108,7 +108,7 @@ copies, in $\binom4l^2(4-l)!$ ways. The other $2l$ indices pair with
 the exponential, leaving dimension $D+8+2l$. Dividing by 24 gives
 $\binom4l/l!$. These calculations first apply to each frequency by the
 absolutely convergent exponential series. For log cosine, use Abel
-regularization as in Section 4 of the preprint. The polynomial weights
+regularization as in Section 4 of the combined paper. The polynomial weights
 are bounded on the sphere and the Fourier tails below are summable.
 
 ## 3. A direction with a large linear gain

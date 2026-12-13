@@ -189,7 +189,7 @@
   },
   "finite_bounds": {
     "table": "experiments/finite-bounds/bounds.csv",
-    "preprint": "preprint/main.tex",
+    "preprint": "paper/main.tex",
     "shifted_table4_gains": 41
   },
   "extremal": {

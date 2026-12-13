@@ -1,11 +1,19 @@
-# The metric dimension of hypercubes: exact values and explicit certificates
+# Metric Dimension of Hypercubes: Exact Values, Fourier Bounds, and Detecting Matrices
 
-[Revised paper](paper/main.pdf) · [Source and checks](paper/) · [Reproducibility guide](REPRODUCIBILITY.md) · [Results](FINDINGS.md)
+[Combined paper](paper/main.pdf) · [Source and checks](paper/) · [Reproducibility guide](REPRODUCIBILITY.md) · [Results](FINDINGS.md)
 
 | Cube dimensions | Exact metric dimension | Matching certificate |
 |---|---:|---|
 | 14, 15 | 9 | [8 binary weighings on 14 coins](matrices/M14_le_8.txt) |
 | 16, 17, 18 | 10 | [9 binary weighings on 17 coins](matrices/M17_le_9.txt) |
+
+The paper develops three complementary ways to study the same question:
+exact enumeration, analytic bounds on collisions, and explicit detecting
+matrices. Its analytic results include \(\beta(Q_{29})\ge13\), at least
+2,406,510 unresolved pairs for twelve landmarks in \(Q_{29}\), and improved
+lower bounds at several larger dimensions. The [finite-bound table](experiments/finite-bounds/bounds.csv)
+records the computed range and the [Fourier note](preprint/FOURIER.md)
+explains the collision-probability method.
 
 One [search](experiments/q16/) supplies both lower bounds. Its first stage
 rules out an 8×14 detecting matrix. Comparing the closest two rows and
@@ -25,8 +33,7 @@ the columns up to sign must have order a power of two (Appendix D).
 The [Lean checks](experiments/q16/lean/) cover both the Q₁₈ and M(17) certificates,
 algebraic reductions and one complete exclusion branch. The full exclusion relies on enumeration in Rust.
 
-[Collision bounds for detecting sign matrices and the metric dimension of hypercubes](preprint/main.pdf)
-is a separate preprint on lower bounds and ternary constructions. See the [source, checks and prior-art comparison](preprint/).
+The [Fourier explanation](preprint/FOURIER.md), [novelty audit](preprint/NOVELTY.md) and [literature audit](paper/LITERATURE.md) document methods, prior work and limits on priority claims.
 
 ## What did we check exhaustively?
 

@@ -8,6 +8,11 @@ q16=../experiments/q16
 q18=../experiments/q18
 anc="$temp/source/anc"
 mkdir -p "$anc/lean" "$anc/q18" "$anc/verification" "$temp/check"
+mkdir -p "$anc/finite"
+for file in verify.py fourier.py orbit.py ball.py ellipsoid.py harmonic.py lift.py test_fourier.py \
+    witnesses.csv ternary_5x11.txt ternary_6x14.txt; do
+  cp "../experiments/finite-bounds/$file" "$anc/finite/"
+done
 cp main.tex references.bib "$temp/source/"
 cp check_matrices.py ../LICENSE "$anc/"
 cp "$q16"/*.rs "$q16"/*.py "$q16"/six.csv "$anc/"
@@ -50,6 +55,7 @@ find "$anc" -name .DS_Store -delete
   grep 'Output written' build.log
   cd anc
   python3 check_matrices.py
+  (cd finite && python3 test_fourier.py && python3 verify.py)
   rustc --edition=2021 -O verify.rs -o verify
   for matrix in certificates/beta_Q*.txt certificates/M*.txt; do
     ./verify "$matrix"

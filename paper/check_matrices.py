@@ -1,4 +1,4 @@
-"""Compare the seven displayed matrices with the exact inputs to the verifiers."""
+"""Compare the displayed matrices with the exact inputs to the verifiers."""
 from pathlib import Path
 import re
 
@@ -20,4 +20,10 @@ for name in ('M14_le_8', 'M17_le_9', 'beta_Q15_le_9', 'beta_Q18_le_10',
         displayed = re.findall(r'^[+-]{%d}$' % len(rows[0]), text, re.MULTILINE)
     if not rows or displayed != rows:
         raise SystemExit(f'{name}: printed rows differ from {path}')
-print('All seven printed matrices match the verifier inputs.')
+finite = root / 'finite' if root.name == 'anc' else root.parent / 'experiments/finite-bounds'
+for name in ('ternary_5x11', 'ternary_6x14'):
+    rows = (finite / f'{name}.txt').read_text().splitlines()
+    displayed = re.findall(r'^[+0-]{%d}$' % len(rows[0]), text, re.MULTILINE)
+    if rows != displayed:
+        raise SystemExit(f'{name}: printed rows differ from {finite}')
+print('All nine printed matrices match the verifier inputs.')
