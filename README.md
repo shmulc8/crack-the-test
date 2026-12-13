@@ -19,6 +19,8 @@ Explore the [interactive comparison](experiments/q16/cube-collisions.html).
 a strategy with 64 ties to a [10×18 detector](matrices/beta_Q18_le_10.txt).
 The [search and verification](experiments/q18/) also give **T(5) = 11**
 with 30 equivalence classes. The [Q₁₉ experiments](experiments/q19/) leave 10 ≤ β(Q₁₉) ≤ 11.
+If ten landmarks suffice, the group of signed row permutations preserving
+the columns up to sign must have order a power of two (Appendix D).
 
 The [Lean checks](experiments/q16/lean/) cover both the Q₁₈ and M(17) certificates,
 algebraic reductions and one complete exclusion branch. The full exclusion relies on enumeration in Rust.

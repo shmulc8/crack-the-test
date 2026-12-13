@@ -5,6 +5,40 @@ columns. The [eleven-row witness](../paired-rows/seeds/beta_Q19_le_11.txt)
 gives the upper bound. The following computations restrict possible
 ten-row solutions. They leave other families unexamined.
 
+## Odd-order row symmetries
+
+[Appendix D](../../paper/main.pdf) proves a necessary condition on all
+10×19 solutions. A symmetry is a signed permutation of the rows preserving
+the set of columns up to individual signs. **The symmetry group must have
+order a power of two.** This includes groups of order one. It does not
+imply that a detector exists.
+
+By Cauchy's theorem, an odd prime divisor would give an element of order
+3, 5 or 7. Row sign changes reduce this element to an ordinary permutation.
+A column fixed up to sign is then constant on each cycle. The [Rust
+replay](odd.rs) checks the small 4×6 and 6×9 exclusions used to bound the
+number of fixed columns. It also checks all 143,136 seven-cycle cases.
+The five-cycle argument is given in the paper.
+
+For order three, columns that move come in triples. Each triple has six
+ordered differences. A vanishing sum using at most one difference from
+each of several triples gives a relation among distinct columns.
+The difference sets depend only on the moving rows. With one rotated
+group of three rows we can retain at most one triple of columns, and
+with two groups at most three. With three groups we enumerate difference
+sets up to 432 permutations, then restore every possible choice of columns.
+
+| Moving triples | Canonical lists of difference sets | Choices of triples | Detecting choices before adding fixed columns |
+|---:|---:|---:|---:|
+| 5 | 3,691 | 480,992 | 126,984 |
+| 6 | 373 | 62,080 | 0 |
+
+In the five-triple case, testing all 58 possible detecting sets of four
+fixed columns gives 7,365,072 trials with no detector. The large searches
+share [the parity checker](../../verification/parity.rs). Unit tests
+compare it with explicit subset sums on small examples and check the
+two-cycle enumeration without the symmetry shortcut.
+
 ## Keeping columns from the Q₁₈ solution
 
 Normalize columns up to negation. A detector has no duplicate normalized
@@ -73,6 +107,8 @@ The count includes repeated configurations, as in the nine-row test.
 ## Reproduce from the repository root
 
 ~~~sh
+cargo test --locked --release --bin odd19
+cargo run --locked --release --bin odd19
 cargo build --locked --release --bin verify --bin repair18 --bin orthogonal19
 target/release/verify --count experiments/paired-rows/seeds/beta_Q19_le_11.txt
 python3 experiments/q19/cores.py

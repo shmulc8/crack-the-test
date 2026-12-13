@@ -64,3 +64,7 @@ path = "experiments/q18/repair.rs"
 [[bin]]
 name = "orthogonal19"
 path = "experiments/q19/orthogonal.rs"
+
+[[bin]]
+name = "odd19"
+path = "experiments/q19/odd.rs"
