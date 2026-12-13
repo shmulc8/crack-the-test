@@ -59,25 +59,30 @@ maximizers up to signed row and column permutations.
 
 \section{Introduction}\label{sec:intro}
 
-Let $G$ be a connected graph and let $d$ denote its graph distance.
-Fix an ordered set $S=(v_1,\ldots,v_q)$ of vertices. We call
-the vertices in $S$ \emph{landmarks}. The distance vector of a
-vertex $x$ with respect to $S$ is
+Suppose we wish to identify an unknown binary string of length $n$.
+Each measurement tells us how many positions differ between the
+unknown string and a chosen string of length $n$, called a
+\emph{landmark}. How many landmarks must we choose in advance to
+identify every possible string?
+
+For example, the landmark $0010$ does not distinguish $0111$ from
+$1000$. Each differs from it in two positions. The landmark $0000$
+distinguishes this pair, since the two distances are three and one,
+respectively.
+
+The minimum number of landmarks is the \emph{metric dimension} of
+the binary hypercube $Q_n$, whose vertex set is $\bits^n$ and whose
+graph distance is Hamming distance. More generally, for a connected
+graph $G$ with distance $d$ and an ordered set of landmarks
+$S=(v_1,\ldots,v_q)$, write
 \[
  r_S(x)=(d(x,v_1),\ldots,d(x,v_q)).
 \]
-The set $S$ \emph{resolves} $G$ if $r_S$ is injective. The
-\emph{metric dimension} $\beta(G)$ is the minimum cardinality of
-a resolving set. Slater \cite{slater1975} and Harary and Melter
+A pair of distinct vertices $x,y$ is \emph{unresolved} by $S$ if
+$r_S(x)=r_S(y)$. The set $S$ \emph{resolves} $G$ if no pair is
+unresolved. The metric dimension $\beta(G)$ is the minimum cardinality
+of a resolving set. Slater \cite{slater1975} and Harary and Melter
 \cite{harary1976} introduced this parameter independently.
-
-The binary hypercube $Q_n$ has vertex set $\bits^n$, and its graph
-distance is the Hamming distance. Thus a landmark is a fixed binary
-string, and a measurement at that landmark gives the number of
-positions in which it differs from the unknown string. For example,
-in $Q_4$ the strings $0111$ and $1000$ are both at distance two from
-$0010$. The landmark $0000$ distinguishes them, since their distances
-from it are three and one, respectively.
 
 The connection with nonadaptive coin weighing gives the asymptotic
 estimate $\beta(Q_n)=(2+o(1))n/\log_2 n$
@@ -116,12 +121,16 @@ landmark. Consequently,
  10\le\beta(Q_{16})\le\beta(Q_{17})\le\beta(Q_{18})\le10.
 \]
 
-The lower bound admits a quantitative strengthening.
-Theorem~\ref{short} shows that for every set $S$ of nine landmarks in
-$Q_{16}$ there are distinct $x,y$ with $r_S(x)=r_S(y)$ and
-$d(x,y)\le12$. Applying this result to the sixteen-dimensional
-subcubes of $Q_{18}$ and counting the resulting pairs gives at least
-$768$ unresolved unordered pairs (Corollary~\ref{cover}).
+A single unresolved pair suffices to rule out a proposed resolving
+set. We obtain lower bounds on the number of such pairs.
+By Theorem~\ref{short}, any nine landmarks in $Q_{16}$ leave a pair
+$x,y$ unresolved with $d(x,y)\le12$. Changing the common bits of
+$x$ and $y$ in the same way preserves equality of their distance
+vectors. Since the strings agree in at least four positions, this
+gives at least $2^4=16$ unresolved unordered pairs. Counting across
+subcubes raises the bound to $128$ in $Q_{17}$ and $768$ in $Q_{18}$
+for nine landmarks. For eight landmarks the corresponding bounds
+are $4$ in $Q_{14}$ and $40$ in $Q_{15}$ (Corollary~\ref{cover}).
 
 There are two consequences for detecting matrices. A matrix is
 \emph{detecting} if its column subset sums are distinct. We prove
