@@ -81,7 +81,7 @@ different weights. The guesses remain fixed throughout.
 
 The first line limits a particular proof technique. It does not assert
 that the true probability is below 1 times the threshold. The last line
-rules out twelve guesses. See [Sections 2 and 5](main.pdf) for the exact
+rules out twelve guesses. See [Sections 4 and 5.2](../paper/main.pdf) for the exact
 integer comparison.
 
 ## Translating the margin back into pairs
@@ -103,13 +103,13 @@ bound of 13 landmarks. The known upper bound is 15.
 On the continuous frequency space, start by choosing a random point
 on a sphere and keeping its first q coordinates. A linear map stretches
 the resulting ball in some directions and shrinks it in others. Its axes
-depend on correlations between the guesses. Section 6 proves how much
+depend on correlations between the guesses. Section 5.3 proves how much
 this helps even when we know only that the correlations are odd. It gives
 a natural-log gap of at least 0.008925. Multiplying exp(0.008925) − 1
 by 2²⁸ and rounding up proves **at least 2,406,510 unresolved pairs**
 for twelve guesses on 29 bits.
 
-At some even widths every two guesses can be orthogonal. Section 7
+At some even widths every two guesses can be orthogonal. Section 5.4
 uses a degree-four polynomial on directions to favor larger contributions
 to the integral. It proves β(Q₇₉₂) ≥ 170 without assuming any pair
 correlation. [The exact calculation](../experiments/finite-bounds/harmonic.py)

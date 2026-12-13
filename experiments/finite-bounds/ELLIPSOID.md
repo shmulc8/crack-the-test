@@ -1,7 +1,7 @@
 # Ellipsoidal Fourier tests from row correlations
 
 The proof uses the projected sphere and its Fourier tail estimate from
-[Section 4 of the combined paper](../../paper/main.tex). It gives the following
+[Section 5.1 of the combined paper](../../paper/main.tex). It gives the following
 lower bounds. All gap entries are rounded down in millionths of a nat.
 Run `python3 experiments/finite-bounds/ellipsoid.py` from the repository root.
 
@@ -81,7 +81,7 @@ all unordered block sizes, including an empty block.
 
 ## Rational polynomial certificate
 
-Use the cosine series in Section 4 with z = 1−y. Truncating after
+Use the cosine series in Section 5.1 with z = 1−y. Truncating after
 K₀ = 22 Fourier frequencies costs at most
 
     Aⱼ / [j(4qR²(1−ρ)K₀²)^j],    j = 10,

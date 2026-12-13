@@ -71,7 +71,7 @@ Starting from a single entry, and using **only the three rules in Lemma 10**,
 the optimal sign and ternary widths are exactly B(q)+1 and B(q)+q.
 [Graham's inequality, as stated by Allouche and Stipulanti, Theorem 3.1](https://arxiv.org/pdf/2311.16806#page=3)
 gives B(a+b) ≥ B(a)+B(b)+b. Substitution proves closure, while balanced
-splits attain equality. The argument in Section 15 holds for every row count.
+splits attain equality. The argument in Section 6 holds for every row count.
 These are limits on constructions with specified inputs, not bounds on the
 maximum possible detector.
 

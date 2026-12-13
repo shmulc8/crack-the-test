@@ -14,7 +14,7 @@ Review dated 13 December 2026 (Asia/Jerusalem). This audit covers the exact-dime
 | Doubly resolving numbers Ψ and folded cubes | [Lu and Ye, Theorem 3.4, Lemma 4.2 and Table 2](https://arxiv.org/pdf/2012.00396#page=13) give Ψ(Qₙ) = M(n)+1 and the equality for odd folded cubes. Across **all** columns the best listed upper bounds on Ψ for n = 14,…,18 are 9, 10, 10, 11, 11. The present equalities at 15–17 and β(F₁₇) = 10 are consequences. |
 | 19 and Appendix B | Leave 10 ≤ β(Q₁₉) ≤ 11 open. [Cáceres et al., Theorem 4.1](https://arxiv.org/pdf/math/0507527#page=4) gives β(Qₙ₊₁) ≤ Ψ(Qₙ). [Lu and Ye, Table 3](https://arxiv.org/pdf/2012.00396#page=13) therefore already gives 14 at 26 and 15 at 29 as upper bounds. At 24 the same route gives 14, and the witness giving 13 was already in the earlier manuscript. No fresh priority claim for any of these examples. |
 
-The reverse implication from an arbitrary sign detector to a binary detector with one fewer row and column is **not** used. The 9×17 matrix has its own injectivity check. The search for four-entry repairs concerns the single labelled starting matrix in Section 8. It says nothing about the uniqueness of optimal detectors.
+The reverse implication from an arbitrary sign detector to a binary detector with one fewer row and column is **not** used. The 9×17 matrix has its own injectivity check. The search for four-entry repairs concerns the single labelled starting matrix in the [supplement](supplement.md). It says nothing about the uniqueness of optimal detectors.
 
 ## What is distinctive about the proof?
 

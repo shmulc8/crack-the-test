@@ -17,7 +17,7 @@ such that no nonzero z ∈ {−1,0,1}ⁿ has Wz = 0. See the root README for why
 | **β(Q₁₄) = 9** | proved | no 8×14 and no 7×14 detecting matrix exists (exhaustive) |
 | **β(Q₁₅) = 9** | proved | no 8×15 (column deletion from 8×14); 9×15 matrix in `matrices/` |
 | **β(Q₁₆) = β(Q₁₇) = β(Q₁₈) = 10** | computer-assisted proof | [split and Walsh searches](experiments/q16/), 10×18 certificate |
-| At least 4, 40, 16, 128 and 768 unresolved unordered pairs for dimensions 14–18 respectively | one fewer landmark than optimal | [Section 7](paper/main.pdf) uses a covering argument on short relations |
+| At least 4, 40, 16, 128 and 768 unresolved unordered pairs for dimensions 14–18 respectively | one fewer landmark than optimal | [Section 3.5](paper/main.pdf) uses a covering argument on short relations |
 | **D(8) = 14, M(15) = M(16) = M(17) = 9** | consequences | binary-to-sign augmentation and binary witnesses at widths 14 and 17 |
 | **M(14) = 8** | literature-derived; independently certified here | Erdős–Rényi coin weighing; β(Q₁₄)=9 gives ≥ 8, certificate `matrices/M14_le_8.txt` gives ≤ 8 |
 | **D(7) = 12** | reproved | largest dissociated set in {0,1}⁷; `E(8) = 13` gives `D(7) ≤ 12` via `E(q) ≥ D(q−1)+1`, McKay's sets give ≥ 12 |

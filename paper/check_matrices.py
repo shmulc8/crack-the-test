@@ -10,6 +10,8 @@ else:
     path = root.parent / 'matrices'
     text = (root / 'main.tex').read_text()
 
+text += '\n' + (root / 'supplement.md').read_text()
+
 for name in ('M14_le_8', 'M17_le_9', 'beta_Q15_le_9', 'beta_Q18_le_10',
              'beta_Q24_le_13', 'beta_Q26_le_14', 'beta_Q29_le_15'):
     rows = [line.strip() for line in (path / f'{name}.txt').read_text().splitlines()
@@ -26,4 +28,4 @@ for name in ('ternary_5x11', 'ternary_6x14'):
     displayed = re.findall(r'^[+0-]{%d}$' % len(rows[0]), text, re.MULTILINE)
     if rows != displayed:
         raise SystemExit(f'{name}: printed rows differ from {finite}')
-print('All nine printed matrices match the verifier inputs.')
+print('All nine matrices in the paper and supplement match the verifier inputs.')

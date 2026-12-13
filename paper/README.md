@@ -9,24 +9,26 @@ every possible hidden string.
 
 ## Reading the proof
 
-1. Sections 1–3 introduce the identification problem, connect landmarks
-   to detecting matrices, and give the weighing constructions.
-2. Sections 4–6 prove the lower bound in dimension 16. The closest pair
-   of landmarks splits the coordinates into agreement and disagreement
-   blocks. For distant pairs, Walsh inversion reduces the remaining
-   possibilities to three cases.
-3. Section 7 counts unresolved pairs. It gives lower bounds of 4, 40,
-   16, 128 and 768 for dimensions 14 through 18 when using one fewer
-   landmark than the proved optimum. The same covering argument gives at least
-   320 pairs for eight landmarks in dimension 16 and 4,224 for nine in dimension 19.
-4. Section 8 gives an explicit resolving set of size 10 for Q18.
-5. Sections 9–14 develop the Fourier lower bounds, including the
-   asymptotic estimate, finite bounds in Q29 and larger dimensions, the
-   sphere deformation, and the degree-four harmonic correction.
-6. Section 15 treats ternary detecting matrices and the obstruction to
-   extending Mow's paired construction. Section 16 describes
-   reproducibility and open questions. The appendices give certificates,
-   exact integer encodings and the odd-order symmetry restriction for Q19.
+1. Section 1 introduces the identification problem and states the five exact values.
+2. Section 2 converts landmarks to sign matrices, counts unresolved pairs
+   by the support of a relation and gives the weighing certificates.
+3. Section 3 proves the exact values through dimension 18. The closest
+   pair splits the coordinates into agreement and disagreement blocks.
+   For distant pairs, Walsh inversion leaves three cases. Section 3.5
+   gives the covering argument, including the 4,224-pair bound for nine
+   landmarks in dimension 19.
+4. Section 4 derives the Fourier integral and the asymptotic lower bound.
+5. Section 5 gives finite lower bounds using projections of spheres,
+   discrete measures, deformations and a degree-four harmonic correction.
+6. Section 6 uses ternary matrices to construct resolving sets for
+   dimensions 22 and 27.
+7. Section 7 discusses open problems, including dimension 19.
+
+Appendices A–D cover the ternary classification, earlier certificates,
+integer encodings and the symmetry restriction in dimension 19.
+Appendix E gives numerical enclosures and Appendix F explains what
+the checks establish. The [supplement](supplement.md) describes the
+18-cube search and reproduces the four earlier certificates.
 
 The [Lean files](../experiments/q16/lean/) check upper-bound certificates
 and selected reductions. The global exclusion and finite Fourier
@@ -84,7 +86,7 @@ to regenerate the full computation.
 
 In an unpacked archive run `pdflatex main.tex` three times at the top level
 with the included bibliography. From `anc` run `python3 check_matrices.py`, then follow
-the reproduction commands in Section 16. The Fourier scripts are under
+the commands in the packaged `anc/README.md`. The Fourier scripts are under
 `anc/finite`, while the enumeration and Lean scripts are at the ancillary
 root or in their named subdirectories. The archive is a local build product.
 No upload or submission is part of the build.

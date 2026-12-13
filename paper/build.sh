@@ -14,9 +14,10 @@ for file in verify.py fourier.py orbit.py ball.py ellipsoid.py harmonic.py lift.
   cp "../experiments/finite-bounds/$file" "$anc/finite/"
 done
 cp main.tex references.bib "$temp/source/"
-cp check_matrices.py ../LICENSE "$anc/"
+cp check_matrices.py supplement.md ../LICENSE "$anc/"
 cp "$q16"/*.rs "$q16"/*.py "$q16"/six.csv "$anc/"
-sed -n '/^## Reproduction/,$p' "$q16/README.md" >"$anc/README.md"
+cat verification.md >"$anc/README.md"
+sed -n '/^## Reproduction/,$p' "$q16/README.md" >>"$anc/README.md"
 cp -R "$q16/records" "$q16/certificates" "$anc/"
 cp ../matrices/beta_Q*.txt ../matrices/M14_le_8.txt ../matrices/M16_le_9.txt \
    ../matrices/M17_le_9.txt ../experiments/paired-rows/seeds/beta_Q19_le_11.txt \

@@ -173,16 +173,6 @@ In the other direction, a six-row ternary matrix with fourteen columns
 gives $\beta(Q_{22})\le12$ and $\beta(Q_{27})\le14$ by two applications
 of Mow's construction (Theorem~\ref{seeds}).
 
-In dimension 19, the bounds leave two possibilities, 10 and 11.
-If ten landmarks suffice, at least $42\,240$ pairs of vertices
-must be distinguished by just one of the ten landmarks
-(Corollary~\ref{cover} and the observation following it).
-Moreover, the sign matrix of such a set cannot admit any
-nontrivial symmetry of odd order. Here a symmetry permutes and
-possibly negates rows while preserving the set of columns up to
-sign. Theorem~\ref{thm:odd} establishes this restriction by
-considering the induced orbits of columns.
-
 \subsection{Outline of the proof}
 Replacing a landmark $v$ by its complement changes $d(x,v)$ to
 $n-d(x,v)$ and hence preserves resolution. Among the nine landmarks
@@ -213,20 +203,13 @@ three equivalence classes for these five rows. After a sixth row is
 added, 41 cases remain. A graph search covers all choices of the
 last three rows.
 
-Sections~\ref{sec:reduction} and~\ref{sec:weighing} give the matrix
-formulation and upper bounds. Sections~\ref{sec:split}--\ref{sec:far}
-prove Theorem~\ref{thm:main}. Section~\ref{sec:collisions} establishes
-the bounds on unresolved pairs. Section~\ref{sec:discovery} describes
-the construction search, including the two minimum modifications
-of a specified matrix with 64 unresolved pairs.
-Sections~\ref{sec:fourier}--\ref{harmonic} develop the Fourier
-bounds, and Section~\ref{upper} gives the ternary constructions.
-Section~\ref{sec:conclusion} distinguishes the arguments formalized
-in Lean from the exhaustive computations in Rust. The ancillary
-files contain both the certificates and the programs needed to
-reproduce the searches.
+The enumeration in Section~\ref{sec:exact} counts unresolved pairs
+by the positions at which they differ. Sections~\ref{sec:fourier}
+and~\ref{sec:finite} bound the same count by Fourier analysis.
+Section~\ref{upper} returns to constructions.
 
-\section{Resolving sets and detecting matrices}\label{sec:reduction}
+\section{Detecting matrices and collision counts}\label{sec:reduction}
+\subsection{The sign representation}
 
 Represent a landmark $v$ by the row $\mathbf1-2v$, replacing a
 zero by $+1$ and a one by $-1$. The resulting $q\times n$ matrix
@@ -282,7 +265,33 @@ a subset sum now counts the selected columns. Thus any two subsets
 with the same sum must have the same size. Two identical columns
 would already give equal sums of one column each.
 
-\section{Binary weighing schemes and upper bounds}\label{sec:weighing}
+\subsection{Counting unresolved pairs}\label{sec:count}
+We call an unresolved unordered pair a \emph{collision}.
+The number $C(W)$ of collisions for a sign
+matrix $W$ is a familiar search objective \cite{hertz2020}. Here we
+seek a lower bound that holds for every choice of landmarks.
+
+\paragraph{Contribution of a relation.}
+Suppose $W$ has $n$ columns and a relation $z$ has support size $s$.
+In any solution of $x-y=z$, the two bits at each of the $s$ positions
+are forced. At each remaining position the bits must agree, but can
+both be zero or both be one. Hence this single relation accounts for
+$2^{n-s}$ collisions. For instance, a relation on twelve columns
+of a sixteen-column matrix gives $2^4=16$ pairs.
+
+Negating $z$ interchanges $x$ and $y$, so we count each relation
+up to sign. Different relations up to sign give disjoint sets of pairs.
+Thus
+\[
+ C(W)=\sum_{\substack{0\ne z\in\ternary^n,\,Wz=0\\
+                       \text{one representative per }\{z,-z\}}}
+           2^{n-|\operatorname{supp}z|}.
+\]
+The shortest relation gives the smallest distance between two
+indistinguishable vertices. Both this distance and $C(W)$ are
+unchanged by the symmetries used in the proof.
+
+\subsection{Binary weighing schemes and upper bounds}\label{sec:weighing}
 In the nonadaptive coin-weighing problem, each of $n$ coins has one
 of two known weights. The subsets of coins to be weighed are fixed
 before the outcomes are observed.
@@ -364,7 +373,10 @@ linear identities, the exclusion of all nonzero ternary assignments
 and the implication for the ten sign rows.
 These checks do not depend on the lower-bound search.
 
-\section{Decomposition with respect to a closest pair}\label{sec:split}
+Appendix~\ref{app:certificates} displays the corresponding ten landmarks.
+
+\section{Exact metric dimensions through dimension 18}\label{sec:exact}
+\subsection{Decomposition with respect to a closest pair}\label{sec:split}
 We now prove that nine landmarks cannot resolve $Q_{16}$. The
 corresponding statement for eight landmarks in $Q_{14}$ will arise
 as a subproblem.
@@ -474,14 +486,14 @@ gives
 A row with $2s<d$ thus excludes $A$ before the extension graph
 is constructed.
 
-\section{Enumeration for \texorpdfstring{$d\le6$}{d at most six}}\label{sec:bases}
+\subsection{Enumeration for \texorpdfstring{$d\le6$}{d at most six}}\label{sec:bases}
 For each $d\le6$ we enumerate the possible agreement blocks $A$
 up to symmetry, then test all ways of completing them with $B$.
 We impose a support bound of twelve on the relations used to
 exclude candidates. This restriction yields the quantitative
 conclusion of Section~\ref{sec:collisions}.
 
-\subsection{Canonical representatives of the agreement blocks}
+\paragraph{Canonical representatives of the agreement blocks.}
 A block $A$ has no balanced relation precisely when the sign matrix
 with first row all $+1$ and remaining rows $1-2A$ is detecting.
 We keep that first row fixed. Permuting any of the other seven rows
@@ -535,7 +547,7 @@ such sums of the first eight columns and tries the coefficients of
 the remaining columns by recursion. For shorter lists it uses recursion
 alone.
 
-\subsection{Extension tests with bounded support}
+\paragraph{Extension tests with bounded support.}
 The test in Lemma~\ref{extend} considers all balanced differences.
 To obtain the stronger conclusion, \texttt{split.rs} uses only
 \[
@@ -569,7 +581,7 @@ Thus we need only consider cliques whose smallest and largest labels
 sum to at least 127. For each candidate we check all row distances
 and the remaining comparisons on four and six columns.
 
-\subsection{Enumeration results}
+\paragraph{Enumeration results.}
 The search starts from $16\,557$ canonical lists of six columns.
 We number them from zero and assign list $j$ to part $j\bmod64$.
 The table counts agreement blocks before and after the row test
@@ -622,7 +634,7 @@ nine rows after we extend it by zeros. For $3\le d\le6$, the last
 four lines of the table rule out all completions. We give the integer
 encoding details in Appendix~\ref{app:encoding}.
 
-\section{Orthogonal frames for \texorpdfstring{$d\ge7$}{d at least seven}}\label{sec:far}
+\subsection{Orthogonal frames for \texorpdfstring{$d\ge7$}{d at least seven}}\label{sec:far}
 Suppose $d\ge7$. All Hamming distances between rows then lie in
 $\{7,8,9\}$.
 Group the nine rows according to whether they contain an even or an
@@ -644,7 +656,7 @@ row plays that role. The next calculation shows that three classes
 remain. For another use of Fourier methods in counting partial
 Hadamard matrices see de Launey and Levin \cite{delauney}.
 
-\subsection{Classification of frames by Walsh inversion}
+\subsubsection*{Classification of frames by Walsh inversion}
 \begin{lemma}\label{walsh}
 Up to signed permutations of rows and columns there are precisely
 three orthogonal five-row sign frames of length sixteen.
@@ -706,7 +718,7 @@ Each case gives a frame, and the distinct numbers of types show
 that the frames are inequivalent.
 \end{proof}
 
-\subsection{Orbits of the sixth row}
+\paragraph{Orbits of the sixth row.}
 Make the first row positive by changing column signs. Columns of
 the same type are now identical in the first five rows. We may
 permute them freely, so it suffices to record the number of $+1$
@@ -739,7 +751,7 @@ Types present & Frame symmetries & Count vectors & Orbits\\
 \end{tabular}
 \end{center}
 
-\subsection{Completion by three rows}
+\paragraph{Completion by three rows.}
 The three cases leave $7+23+11=41$ choices for the first six rows.
 For each choice, make a graph whose vertices are possible additional
 \emph{rows}, up to negation. Each row must be at distance seven
@@ -771,6 +783,7 @@ vertices of $Q_{16}$ by their distances from the six fixed landmarks.
 It tests whether the last three landmarks separate every pair
 within each group. Again, no triangle resolves the cube.
 
+\subsection{Exact values and consequences for weighing}
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
 Lemma~\ref{fourteen} rules out eight landmarks in $Q_{14}$.
 In $Q_{16}$, Section~\ref{sec:bases} excludes nine landmarks
@@ -806,34 +819,12 @@ $\beta(F_n)=\beta(Q_n)$ for odd $n$, we obtain
 \]
 The best upper bound on $\Psi(Q_{17})$ in their Table~2 is eleven.
 
-\section{Lower bounds on the number of unresolved pairs}\label{sec:collisions}
-If we use one landmark too few, at least two vertices have the same
-distance list. We call such an unordered pair a \emph{collision}.
-The number $C(W)$ of collisions for a sign
-matrix $W$ is a familiar search objective \cite{hertz2020}. Here we
-seek a lower bound that holds for every choice of landmarks.
+\subsection{Lower bounds on the number of unresolved pairs}\label{sec:collisions}
+We now retain the support sizes of the relations found in the
+exclusion proof. The formula in Section~\ref{sec:count} turns each
+support bound into a lower bound on the number of collisions.
 
-\paragraph{Contribution of a relation.}
-Suppose $W$ has $n$ columns and a relation $z$ has support size $s$.
-In any solution of $x-y=z$, the two bits at each of the $s$ positions
-are forced. At each remaining position the bits must agree, but can
-both be zero or both be one. Hence this single relation accounts for
-$2^{n-s}$ collisions. For instance, a relation on twelve columns
-of a sixteen-column matrix gives $2^4=16$ pairs.
-
-Negating $z$ interchanges $x$ and $y$, so we count each relation
-up to sign. Different relations up to sign give disjoint sets of pairs.
-Thus
-\[
- C(W)=\sum_{\substack{0\ne z\in\ternary^n,\,Wz=0\\
-                       \text{one representative per }\{z,-z\}}}
-           2^{n-|\operatorname{supp}z|}.
-\]
-The shortest relation gives the smallest distance between two
-indistinguishable vertices. Both this distance and $C(W)$ are
-unchanged by the symmetries used in the proof.
-
-\subsection{The minimum under a distance constraint}
+\subsubsection{The minimum under a distance constraint}
 \begin{theorem}\label{pairs}
 Among $9\times16$ sign matrices with minimum projective distance at
 least seven, the minimum of $C(W)$ is $544$. Every matrix in this class has
@@ -865,7 +856,7 @@ vertices with identical distance lists gives $356$ groups of two and
 four groups of three. The other vertices are distinguished, so the
 count is $356+4\binom32=368$.
 
-\subsection{Unrestricted lower bounds}
+\subsubsection{Unrestricted lower bounds}
 \begin{theorem}\label{short}
 For any set $S$ of nine landmarks in $Q_{16}$ there exist
 distinct vertices $x,y$ with $d(x,y)\le12$ and $r_S(x)=r_S(y)$. In particular $C(W)\ge16$.
@@ -960,95 +951,8 @@ No pair can be counted for two different deletions. Thus at least $42\,240$ unor
 distance at most twelve must have distance vectors differing in
 exactly one entry.
 
-\section{Construction of a resolving set for the 18-cube}\label{sec:discovery}
-
-The construction in Section~\ref{sec:weighing} was obtained from
-a $10\times18$ sign matrix with 64 unresolved pairs. Exhaustive
-replacement of two rows gave no improvement. Replacing three columns
-yielded a detecting matrix differing from the original in only four
-entries. We describe the search and verify the minimality of this
-modification for the specified initial matrix.
-
-\paragraph{Row replacements.}
-The starting matrix in \texttt{q18/seeds/near64.txt} has a single
-relation up to sign. Its support has size twelve, giving the
-$2^{18-12}=64$ collisions. To try replacing any two rows, fix the
-other eight. Make one fixed row positive by negating columns, and
-list the relations shared by these eight rows.
-
-For each possible replacement row up to sign, record which of those
-relations it preserves. For two replacement rows the surviving
-relations are the intersection of their two lists. Sum $2^{18-s}$
-over the surviving relations of support size $s$, stopping as soon
-as the count reaches 64. There are $\binom{10}{2}$ choices of rows to
-replace and $2^{17}$ possible rows up to sign. Including repeated
-rows gives $\binom{10}{2}\binom{2^{17}+1}{2}$ trials. None improves
-the count.
-
-\paragraph{Column replacements.}
-Choose three column positions to replace and keep the other fifteen
-columns fixed. Tabulate all sums of the fixed columns with coefficients
-in $\{-1,0,1\}$. If the fixed columns already have a relation, no
-replacement of the other three can remove it.
-
-Up to negation there are 512 column types. At each insertion, reject
-a column if it and a ternary combination of earlier insertions sum
-to a value in the table of fixed-column sums. This tests all relations using the
-latest insertion, since its coefficient may be fixed to $+1$.
-Any rejected partial set remains invalid under extension.
-
-\paragraph{The resulting construction.}
-Replacing columns $1,13,14$ works. The insertion order first gave a
-solution differing in six entries after undoing the sign normalizations.
-A closer match is possible by reordering the insertions. In the original
-labeling, with both row and column indices starting at one, either
-of the following sets of four entry flips suffices.
-\[
-\begin{array}{cccc}
- (3,13)&(4,14)&(6,14)&(7,1)\\
- (3,14)&(4,1)&(6,1)&(7,13).
-\end{array}
-\]
-Both yield the same detector up to column permutations and row and
-column sign changes.
-The resulting certificate, up to the stated symmetries, is
-\begin{center}
-\begin{minipage}{12em}
-\begin{verbatim}
-------------------
-+--+---+--+--+++++
-++-+--+-+--++--+-+
-----+-++-+-+++--++
-+-+-+-+--+++---+++
---++-+-+---+----++
---++----+++++++--+
-+++----+--+++++---
-+-+++-++-+--+-----
--++----++---+--+++
-\end{verbatim}
-\end{minipage}
-\end{center}
-All $262\,144$ distance lists now differ. To recover the binary
-matrix $B_{17}$ of Section~\ref{sec:weighing}, change row and column
-signs to make the first row and third column positive. Delete that
-row and column, then replace each remaining sign $s$ by $(1-s)/2$.
-Deleting a row may destroy detection, which is why we checked the
-binary matrix separately.
-
-\paragraph{Minimality for the initial matrix.}
-With the rows and columns in their original order, these are the
-only two ways to obtain a detector by changing at most four signs. The test of all replacements of two rows covers
-any edits affecting at most two rows. For three affected rows, keep
-the seven others fixed. As in the two-row test, keep only relations
-that survive all three changed rows. Test one flip per row ($699\,840$
-choices), then two on one row and one on each other row
-($17\,845\,920$ choices). Neither search succeeds. The remaining
-$\binom{10}{4}18^4=22\,044\,960$ choices change four rows once each
-and give exactly the two solutions displayed. These are local
-statements about the specified starting matrix.
-
-\section{Fourier bounds for unresolved pairs}\label{sec:fourier}
-Section~\ref{sec:collisions} counted pairs by the support of their
+\section{Fourier bounds and asymptotic estimates}\label{sec:fourier}
+Section~\ref{sec:count} counted pairs by the support of their
 difference. We now count the same pairs by averaging over the input.
 For independent uniform $X,Y\in\bits^n$, each of the $2^n$ equal
 pairs contributes once, and each unresolved unordered pair contributes
@@ -1060,7 +964,7 @@ A lower bound strictly greater than $2^{-n}$ therefore excludes
 detection. We first state the bounds for binary inputs and then
 derive the integral representation for arbitrary alphabet size.
 
-\subsection{Comparison with entropy and finite bounds}
+\subsection{Comparison with the entropy bound}
 An entropy argument for sign
 measurements appears in Pad et al.\ \cite{padCdma}. We compare our bound with the following
 refinement. For uniform binary $X$, every entry
@@ -1087,36 +991,6 @@ The saving over the right side of \eqref{entropy} is
 $\tfrac q2\ln(e/2)+o(q)$. Both bounds give the same leading scale.
 Our proof uses a test distribution in frequency space. It also yields
 finite inequalities that can be optimized uniformly over the unknown matrix.
-
-\begin{theorem}\label{finite}
-The following are lower bounds on the number of landmarks.
-\[
-\begin{array}{c|rrrrrrrrrr}
- n&20&24&26&29&93&224&481&688&748&881\\\hline
- \beta(Q_n)\ \ge&10&11&12&13&30&60&112&151&162&186
-\end{array}
-\]
-\end{theorem}
-At width $29$ the inner product of any two sign rows is odd.
-A product distribution does not exploit this constraint. We choose a distribution
-depending on these inner products, then bound its gain uniformly over
-their signs. The last five entries use rotational symmetry. In
-Sections~\ref{ellipsoid} and~\ref{harmonic} we develop two further
-tests and obtain the following additional bounds:
-\[
-\begin{array}{c|rrrrrrrrr}
- n&61&238&369&374&379&570&634&737&792\\\hline
- \beta(Q_n)\ \ge&22&63&90&91&92&129&141&160&170
-\end{array}
-\]
-Each certificate excludes one row count, so the
-exclusion of smaller row counts follows by padding with repeated rows.
-Deleting columns of a detector propagates each lower bound to larger $n$.
-
-In particular, $\beta(Q_{29})\ge13$ implies $M(28)\ge12$ by
-Lemma~\ref{augment}. The upper bounds at dimensions 26 and 29
-already follow from the product bound and the tables of Lu and Ye
-as detailed in Appendix~\ref{app:certificates}.
 
 \subsection{A variational collision inequality}
 
@@ -1179,7 +1053,7 @@ $\E_p\ln F$ the same. The inequality is trivial for log expectation
 $-\infty$.
 \end{proof}
 
-\section{A uniform expansion for larger alphabets}
+\subsection{A uniform expansion for larger alphabets}
 \begin{theorem}\label{general}
 Suppose $W$ detects the $d$-symbol alphabet. Put
 \[
@@ -1247,7 +1121,44 @@ $q\le 3n/\log_2 n$, where $r=o(1)$ and $q\to\infty$ by
 $2^n\le(n+1)^q$. Divide \eqref{estimate} by $q/2$ and convert to bits.
 \end{proof}
 
-\section{A finite bound from projections of spheres}\label{sphere}
+\section{Finite lower bounds}\label{sec:finite}
+For finite $n$ we choose test distributions in Lemma~\ref{variational}
+for which the error terms can be bounded explicitly. We use a projected
+sphere when only the column lengths matter, and a discrete distribution
+when the parity of row inner products gives additional information.
+Appendix~\ref{app:numeric} gives the rounding and truncation bounds.
+
+\begin{theorem}\label{finite}
+The following are lower bounds on the number of landmarks.
+\[
+\begin{array}{c|rrrrrrrrrr}
+ n&20&24&26&29&93&224&481&688&748&881\\\hline
+ \beta(Q_n)\ \ge&10&11&12&13&30&60&112&151&162&186
+\end{array}
+\]
+\end{theorem}
+At width $29$ the inner product of any two sign rows is odd.
+A product distribution does not exploit this constraint. We choose a distribution
+depending on these inner products, then bound its gain uniformly over
+their signs. The last five entries use rotational symmetry. In
+Sections~\ref{ellipsoid} and~\ref{harmonic} we develop two further
+tests and obtain the following additional bounds:
+\[
+\begin{array}{c|rrrrrrrrr}
+ n&61&238&369&374&379&570&634&737&792\\\hline
+ \beta(Q_n)\ \ge&22&63&90&91&92&129&141&160&170
+\end{array}
+\]
+Each certificate excludes one row count, so the
+exclusion of smaller row counts follows by padding with repeated rows.
+Deleting columns of a detector propagates each lower bound to larger $n$.
+
+In particular, $\beta(Q_{29})\ge13$ implies $M(28)\ge12$ by
+Lemma~\ref{augment}. The upper bounds at dimensions 26 and 29
+already follow from the product bound and the tables of Lu and Ye
+as detailed in Appendix~\ref{app:certificates}.
+
+\subsection{A finite bound from projections of spheres}\label{sphere}
 Here and below $d=2$. Let $T$ be the first $q$ coordinates of a point
 uniform on the radius-$R$ sphere in $\R^D$, where $0<R\le1$ and
 $D>q+2$. The shortest nonzero even shift on the torus has length
@@ -1323,31 +1234,15 @@ $q$ & $n$ & $D$ & $10^6R$ & $10^6$ times gap, at least\\
 \end{tabular}
 \end{center}
 
-\paragraph{Exact arithmetic.}
-In \texttt{ball.py} the terms of \eqref{cf} are summed as fractions
-until magnitudes decrease below $2^{-100}$. The alternating remainder
-and rounding to that mesh together cost at most $2^{-99}$.
-Gamma recurrence reduces the entropy expression to rational numbers
-and logarithms, using $\Gamma(1/2)=\sqrt\pi$ and
-$\psi_0(1/2)-\psi_0(1)=-2\ln2$ by duplication.
-The net coefficient of $\ln\pi$ is negative, so $\pi<355/113$ suffices
-(this follows, for example, from eight terms for each arctangent in
-$\pi=16\arctan(1/5)-4\arctan(1/239)$ with alternating remainders).
-For $1\le x\le2$ use the first 40 odd powers in
-$2\operatorname{arctanh}((x-1)/(x+1))$. The omitted sum is below
-$2^{-100}$. Binary range reduction and rounding down the mantissa
-at this same precision cost at most another $2^{-100}$ in its logarithm.
-The signs of the multipliers determine which endpoints to use.
-
-\section{Discrete measures and the role of odd inner products}
-We work in bits in this section. For any integer $p>n$, replace torus
+\subsection{Discrete measures and the role of odd inner products}\label{sec:grid}
+In this subsection logarithms are taken to base two. For any integer $p>n$, replace torus
 integration in \eqref{collision} by a uniform average at
 $t_i=\pi(k_i+\theta_i)/p$, $0\le k_i<p$, with arbitrary fixed offsets.
 The result is unchanged. Each coordinate frequency of $W(X-Y)$ has
 absolute value at most $n$, and the geometric series kills every nonzero
 one. This freedom lets us avoid the zeros of the cosine.
 
-\subsection{A product test}
+\paragraph{A product test.}
 Let $0\le m_i<p/2$ be integers with odd sum $m_*$. Take independent
 $U_i\sim\operatorname{Bin}(m_i,1/2)$, and use the law of
 $\pi(U_i-m_i/2)/p$ with a uniform even shift as in Lemma~\ref{variational}.
@@ -1383,7 +1278,7 @@ It uses upper weights for the negative log terms, lower weights for the
 positive denominator, and charges every omitted term the first omitted
 weight bound and the worst possible log at an odd residue.
 
-\subsection{The best matrix-independent Jensen test}
+\paragraph{The best matrix-independent Jensen test.}
 A natural optimization problem is to maximize the guaranteed bound over
 \emph{all} probability laws on a fixed grid, including dependent laws.
 The next result identifies this optimum. In particular it gives a way
@@ -1420,7 +1315,7 @@ even if the final guarantee must hold for every matrix. We now give
 a concrete instance of strict inequality between the two orders of
 optimization.
 
-\subsection{A change of measure on signs}
+\paragraph{A change of measure on signs.}
 For a fixed magnitude vector $x=(x_i)$, let $\sigma_i$ be independent
 uniform signs. Given a real even function $f$ on the relevant signed sums,
 write
@@ -1472,7 +1367,7 @@ $\log_2\E 2^L\ge\E[D_0 L]-\E[D_0\log_2D_0]$.
 Restricting to $D_0>0$ only decreases the original sum.
 \end{proof}
 
-\subsection{Exclusion of twelve rows in dimension 29}
+\paragraph{Exclusion of twelve rows in dimension 29.}
 Use $p=32$ and write grid points as $t_i=\pi u_i/(2p)$.
 Take the first eleven $u_i$ independently uniform on odd residues
 modulo $2p$, the last on even residues. Generate these as
@@ -1489,7 +1384,7 @@ For each $\delta\in\{0,p\}$ use the even function
 \[
  f(s)\le\log_2\cos^2\!\left(\frac{\pi(\delta+s)}{2p}\right)
 \]
-obtained by the downward rounding below. The argument $s$ is odd.
+obtained by downward rounding (Appendix~\ref{app:grid}). The argument $s$ is odd.
 We apply Lemma~\ref{star} to the \emph{same rounded function} in both
 the mean and the signed coefficient. This avoids any assumption that
 pointwise rounding preserves a signed sum. Choose $x_h=\max_i x_i$.
@@ -1544,33 +1439,13 @@ entropy cannot increase by the log-sum inequality, and the expected
 log integrand is unchanged. This handles duplicate representations,
 even when an endpoint permits two different offset labels.
 
-\paragraph{Rounding details.}
-For $p$ a power of two, recursively enclose $\cos(\pi k/p)$ using
-reflection and the half-angle identity, rounding square roots outwards
-on a $2^{-96}$ mesh by integer square root. Use the lower endpoint in
-$\cos^2(\pi k/(2p))=(1+\cos(\pi k/p))/2$. To bound $\log_2$ from below,
-normalize the rational argument to $[1,2)$, then square 24 times,
-dividing by two and recording a bit each time the value reaches two.
-Rounding down at each operation only decreases the represented logarithm.
-Discard the remaining nonnegative fraction. This also supplies the
-logarithms in \eqref{product}. Floor the mean contribution and optimized
-gain separately to multiples of $2^{-24}$. To exponentiate the fractional
-bits use successive square roots of two and downward-rounded products
-on the $2^{-80}$ mesh. A value below the mesh may be replaced by zero.
-For the common-law upper bound take the negative of a lower logarithm
-of the reciprocal using the upper cosine endpoint. On the 16 reflected
-odd residues the largest difference from the lower logarithm is
-$2^{-24}$. Add this error per column, round the mean contribution upward,
-and take an upper exponential by reciprocating the positive lower
-exponential of the negated argument. All comparisons use integers.
-
 \begin{proof}[Conclusion of the proof of Theorem~\ref{finite}]
 The four product witnesses, Lemma~\ref{star} with the displayed sum,
 and the five spherical witnesses each give $P_W>2^{-n}$ at the
 specified excluded row count. Equation~\eqref{collision} concludes the proof.
 \end{proof}
 
-\section{Deforming the sphere}\label{ellipsoid}
+\subsection{Deforming the sphere}\label{ellipsoid}
 A matrix-dependent test also works in some even dimensions. Its
 advantages are that all pair correlations enter simultaneously and
 that one can bound the cost without knowing their signs. We revert to
@@ -1594,7 +1469,7 @@ on the shifted density therefore gives
 \end{equation}
 We do not require sign invariance after deformation.
 
-\subsection{A guaranteed gain from pair correlations}
+\paragraph{A guaranteed gain from pair correlations.}
 Suppose $f(y)\ge a+By-cy^2$ on $[-\rho,\rho]$ with $B,c>0$.
 Write $J_0=(q-1+n)\ln2-q\ln\pi+h(T)+na$. If $n$ is odd take one
 block of all rows and $h=1$. If $n\equiv2\pmod4$, group rows by
@@ -1654,21 +1529,7 @@ Put $x=8925/10^6$. As in Corollary~\ref{gridpairs}, the count is at least
 $2^{28}(e^x-1)\ge2^{28}\sum_{k=1}^6 x^k/k!>2\,406\,509$.
 \end{proof}
 
-\paragraph{Polynomial enclosure.}
-In \eqref{logcos} replace $q$ in the argument by $qz$, $z=1-y$.
-Take $K=22$, $j=10$ in Lemma~\ref{tail} and charge the tail at
-$z=1-\rho$. Sum \eqref{cf} through order 600. At $z=1+\rho$, the sum
-of first omitted magnitudes including the Fourier weights bounds all
-the alternating remainders. The code checks the decreasing-term
-condition at the largest frequency. After combining frequencies round
-each coefficient in $z$ down on a $2^{-1024}$ mesh, valid since $z>0$.
-Substitute $1-y$ by exact integer Horner steps. In the resulting
-polynomial $\sum p_i y^i$ take $B=p_1$ and
-$c=-p_2+\sum_{i\ge3}|p_i|\rho^{i-2}$. The constant $a$ is $p_0$
-less $2\ln2$ and both tail costs. The implementation is
-\texttt{ellipsoid.py}.
-
-\section{A degree-four harmonic correction}\label{harmonic}
+\subsection{A degree-four harmonic correction}\label{harmonic}
 When every pair of rows is orthogonal, estimates using only pair
 correlations give no gain. Instead we bias the sphere toward directions
 with large log collision integrand, using a polynomial of degree four.
@@ -1687,7 +1548,7 @@ $q$ & $n$ & $D$ & $10^6R$ & $10^3\rho$ & $L$ & $\alpha$ & $t$ & $10^6$ gap, at l
 \bottomrule
 \end{tabular}
 \end{center}
-\subsection{An eigenvalue alternative}
+\paragraph{An eigenvalue alternative.}
 
 Use the notation of the ellipsoid test. Put $S=(I-A)^{1/2}$ and write
 $Sw_j=\sqrt{qz_j}\,v_j$ with $v_j$ a unit vector in the first
@@ -1724,7 +1585,7 @@ on $-\tfrac12\ln\det(I-A)$ from Section~\ref{ellipsoid}, maximized over
 the possible block sizes. Otherwise the first ellipsoid alone yields a
 gap of at least $1/50$. Set $Y=0$ when $\rho=0$.
 
-\subsection{Moments of a spherical harmonic}
+\paragraph{Moments of a spherical harmonic.}
 
 Let $X$ here denote a uniform point on the unit sphere in $\mathbb R^D$.
 Use its first $q$ coordinates $X'$ for the query angles $RSX'$.
@@ -1773,7 +1634,7 @@ absolutely convergent exponential series. For log cosine, use Abel
 regularization as in Section~\ref{sphere}. The polynomial weights
 are bounded on the sphere and the Fourier tails below are summable.
 
-\subsection{A direction with a large linear gain}
+\paragraph{A direction with a large linear gain.}
 
 Write $P(v)$ for the trace-free projection of $v^{\otimes4}$ in $q$
 dimensions. For unit $v,w$,
@@ -1815,7 +1676,7 @@ The weighted operator bound thus gives
  \sum_j \mathbb E[(H^2-1)F_j]\ge n\Delta-B_*Ln/q .
 \]
 
-\subsection{Entropy of the changed law}
+\paragraph{Entropy of the changed law.}
 
 Reweight the sphere by $g=(1+tH)^2/(1+t^2)$ and keep the uniform shifts.
 The weight depends only on $X'$, so the same density ratio applies after
@@ -1851,7 +1712,7 @@ The final lower bound in this branch is
  J+\frac{2tN-t^2(B_*Ln/q-n\Delta-D_*+2+52t/3)}{1+t^2}.
 \]
 
-\subsection{A signed correction at width 379}
+\paragraph{A signed correction at width 379.}
 
 When $n\equiv3\pmod4$, negate rows to give each an even number of
 minus signs. Every off-diagonal Gram entry is then $-1$ modulo four.
@@ -1899,7 +1760,7 @@ edges. The $(4!)^3/(2!)^3=1728$ pairings give
 The norm here is Frobenius. The last inequality uses
 $\|T_0\|\ge N\sqrt{24d_4(D)}$ and an upper bound for $\max_j a_j$
 from the absolute Taylor coefficients about $y=0$ and the same
-remainder estimates as below.
+remainder estimates as in Appendix~\ref{app:harmonic}.
 
 For real $u$ one has
 \[
@@ -1912,29 +1773,7 @@ is at least $11/24+5x/2+11x^2/180+x^2(x-8/3)^2/8$. At $-1$ use continuity.
 Consequently in the final tilted bound we can replace $52t/3$ by
 $t/3+639t^2/8$.
 
-\subsection{Exact numerical enclosures}
-
-For the baseline use the polynomial of Section~\ref{ellipsoid}.
-For each $U_{d,l}$ use $K_0=28$ frequencies and the derivative bound
-$A_j(d)$ of the ellipsoid test with $j=14$. Summing absolute tails by
-the integral test gives at most
-\[
- \frac{A_j(d)}{(j-l)(4qR^2(1-\rho)K_0^2)^{j-l}}.
-\]
-In each characteristic series retain orders 0 through 850. As in the
-ellipsoid test, the first omitted magnitudes at $z=1+\rho$ bound the
-remainders. Round combined coefficients in $z$ down on a $2^{-1024}$
-mesh and charge the full absolute rounding errors. The factor
-$(4qR^2)^l$ is applied after rounding, with $z^l$ included in the
-polynomial. Translate to $y=1-z$ exactly. Bound all unused powers by
-their absolute coefficients times powers of $\rho$. For the affine
-upper bound on $U_{D+8,2}$ check that the quadratic coefficient plus
-all higher-order absolute contributions after factoring out $y^2$
-is nonpositive. For $b_l(z)/z$ divide the polynomial exactly by $1-y$
-and divide its error by $1-\rho$. Square roots for $N$ are rounded
-down to multiples of $10^{-10}$ by integer square root.
-
-\paragraph{Comparison with parity entropy.}
+\subsection{Comparison with parity entropy}
 For each $20\le n\le1025$ let $L_n$ be one plus the greatest excluded
 row count among the 218 tests of width at most $n$. Put $H_n^{(2)}=H_n/\ln 2$. In 999 of these
 1006 dimensions we certify a strict improvement over the integer
@@ -1946,7 +1785,7 @@ still holds with the entropy rounded down. Thus parity entropy permits
 $L_n-1$ rows. This comparison uses only the specified entropy bound
 and does not count priority claims.
 
-\section{Constructions from ternary matrices}\label{upper}
+\section{Constructions and upper bounds}\label{upper}
 We turn from excluding resolving sets to constructing them.
 The five-row ternary matrix below attains the maximum in
 Theorem~\ref{tern}. The six-row matrix supplies the upper bounds
@@ -2104,105 +1943,36 @@ additive fingerprints, weighting supports below five by 11, supports
 of size five by 4 and larger supports by 1. The verification uses only the displayed
 matrices.
 
-\section{Reproducibility and open questions}\label{sec:conclusion}
+\section{Conclusions and open problems}\label{sec:conclusion}
+The proof for nine landmarks in $Q_{16}$ finds a collision at
+distance at most twelve. Can the Fourier method alone prove that
+a collision must occur, even without this distance constraint?
+
 We obtain $10\le\beta(Q_{19})\le11$. Deleting one column
 from any detector for $Q_{19}$ gives a detector for $Q_{18}$,
 which proves the lower bound. For the upper bound, append a $+1$ column
 to the ten-row certificate and duplicate its first row, changing the
 new entry to $-1$ in the copy. Subtraction recovers the new bit.
 This also recovers the bound in Hertz \cite[Table 2]{hertz2020}.
-The existence of a ten-row detector remains open.
-Theorem~\ref{thm:odd} restricts its possible symmetries.
+If ten landmarks suffice, at least $42\,240$ vertex pairs must
+be distinguished by just one landmark (see the argument following Corollary~\ref{cover}).
+Moreover, the sign matrix admits no nontrivial symmetry of odd
+order (Theorem~\ref{thm:odd}).
 
-The improvement in \eqref{estimate} concerns a lower-order term.
-Whether sign detectors can attain the constant $\pi/4$ in the logarithm
-remains open here. In the finite problem the sign calculation narrows the
-interval to $13\le\beta(Q_{29})\le15$. The harmonic test beyond pair correlations
-raises the lower bound at width $792$, a multiple of four.
-It remains to determine how far higher degrees can improve these
-bounds and whether they can give a sharper asymptotic estimate.
+The Fourier estimates leave two questions. Can sign detectors
+attain the constant $\pi/4$ in the logarithm in \eqref{estimate}?
+Can higher-degree harmonics improve the finite bounds, in particular
+the interval $13\le\beta(Q_{29})\le15$? The degree-four calculation
+at width $792$ gives a gain even when all rows are orthogonal.
 
-\subsection{Scope of the computer-assisted proof}
-The finite Fourier estimates and the two ternary constructions in
-Section~\ref{upper} can be checked independently of the enumeration.
-In the \texttt{anc/finite} directory run
-\begin{verbatim}
-python3 test_fourier.py
-python3 verify.py
-\end{verbatim}
-These checks use Python 3.10 or later with its standard library.
-The asymptotic estimates require no computer verification.
-
-The discovery of the upper bound and its verification are separate.
-For example, the search in Section~\ref{sec:discovery} need not be
-reproduced to verify $B_{17}$. The minor calculation in
-Section~\ref{sec:weighing} suffices. For the lower bound, checking
-a particular matrix cannot establish that the enumeration is complete.
-The two branches of the proof therefore include explicit descriptions
-of the symmetries, the rejection criteria and the sizes of the
-families examined.
-
-The proof combines explicit matrices, exhaustive searches in Rust,
-and formal checks of selected arguments in Lean. The global exclusions
-depend on the correctness and execution of the Rust programs. The
-following commands run from the \texttt{anc} directory of the source
-archive with Python 3.10 or later and a 64-bit Rust compiler supporting
-the 2021 edition.
-
-\paragraph{Certificates and recorded counts.}
-\begin{verbatim}
-python3 check_matrices.py
-python3 reproduce.py
-\end{verbatim}
-These commands compare the nine printed matrices with the input
-files, check the witnesses, regenerate the frame list and compare the
-64 saved parts with the totals in \texttt{records/bases.txt}. They do
-not rerun the full enumeration. Two 64-bit fingerprints per level
-help detect discrepancies. The scripts \texttt{check\_records.py}
-and \texttt{controls.py} test whether the programs reject damaged
-records and recover known solutions.
-
-To check a single matrix by two independent methods, compile
-\texttt{rustc -O --edition=2021 verify.rs} and run
-\verb|./verify --count certificates/beta_Q18_le_10.txt|.
-
-\paragraph{Exhaustive computations.}
-The following commands rerun, in order, the triangle tests
-(Section~\ref{sec:far}), the agreement-block search
-(Section~\ref{sec:bases}), and the ternary enumeration, extension
-tests and replacement searches (Section~\ref{sec:discovery} and
-Appendix~\ref{app:paired}).
-\begin{verbatim}
-python3 reproduce.py --frames --scalar
-python3 reproduce.py --run replay --jobs 6 --fresh
-python3 q18/verify.py --full --python --repair
-\end{verbatim}
-To distribute the agreement-block search, append \verb|--part i|
-to its command and run once for each index $0\le i<64$.
-
-\paragraph{Formal verification.}
-These commands use Lean 4.34.1 with its standard library and the
-Z3 solver.
-\begin{verbatim}
-python3 lean/check.py
-python3 q18/blockers.py --lean --z3
-\end{verbatim}
-Lean checks the block equations, the extension and row tests,
-the binary-to-sign construction, the argument about initial columns
-and the integer encodings in bases three, eleven and sixteen.
-It verifies the three Walsh multiplicity lists under the stated
-equations. The symmetry reduction and sixth-row enumeration remain
-external to Lean.
-
-Lean also verifies the ten-row witnesses with seventeen and eighteen
-columns, the failure of all extensions of one thirteen-column block,
-and the support upper bounds for all thirty listed ternary matrices.
-Z3 excludes shorter representations for thirty selected targets.
+Appendix~\ref{app:replay} distinguishes the exhaustive computations
+in Rust from the reductions and certificates checked in Lean.
 
 \section*{Acknowledgments}
 The author thanks Victor S. Miller for discussions of how small row supports reduce the search and for sharing independent MaxSAT data on smaller hypercubes, and Noga Alon and Shahar Maoz for their advice regarding the submission of this work.
 
 \appendix
+\small
 \section{Ternary detecting matrices and a nonextension theorem}\label{app:paired}
 
 We consider a family of $10\times17$ sign detectors obtained by
@@ -2347,14 +2117,39 @@ contains $u-Zy$. The programs \texttt{pair18.rs} and
 $7\,232\,028\,672$ trials, counted with repetitions.
 \end{proof}
 The obstruction applies only to this family. The construction in
-Section~\ref{sec:discovery} reaches eighteen columns by a different route.
+Section~\ref{sec:weighing} reaches eighteen columns by a different route.
 
-\section{Certificates from the earlier computation}\label{app:certificates}
-The following four matrices come from the preliminary version
-\cite{cohen}. A plus denotes $+1$ and a minus denotes $-1$.
-The verifier splits each matrix in half by columns and checks
-whether a nonzero ternary combination can sum to zero by matching
-opposite sums from the two halves.
+\section{Sign certificates and comparison bounds}\label{app:certificates}
+The ten rows below resolve $Q_{18}$. The symbols $+$ and $-$ denote
+$+1$ and $-1$, respectively. The search is described in
+\path{anc/supplement.md}.
+\begin{center}
+\begin{minipage}{12em}
+\begin{verbatim}
+------------------
++--+---+--+--+++++
+++-+--+-+--++--+-+
+----+-++-+-+++--++
++-+-+-+--+++---+++
+--++-+-+---+----++
+--++----+++++++--+
++++----+--+++++---
++-+++-++-+--+-----
+-++----++---+--+++
+\end{verbatim}
+\end{minipage}
+\end{center}
+All $262\,144$ distance lists differ. To recover the binary
+matrix $B_{17}$ of Section~\ref{sec:weighing}, change row and column
+signs to make the first row and third column positive. Delete that
+row and column, then replace each remaining sign $s$ by $(1-s)/2$.
+Deleting a row may destroy detection, which is why we checked the
+binary matrix separately.
+
+The supplement also gives the certificates for dimensions 15, 24,
+26 and 29 from the preliminary version \cite{cohen}. The verifier
+matches opposite ternary sums from the two halves of each matrix
+to test for a nonzero relation.
 
 The product bound of C\'aceres et al.\ \cite[Theorem 4.1]{caceres2007}
 with $Q_1$ and $Q_{n-1}$ gives $\beta(Q_n)\le\Psi(Q_{n-1})$.
@@ -2373,87 +2168,6 @@ Dimension $n$ & Comparison bound & Certified upper bound\\
 \bottomrule
 \end{tabular}
 \end{center}
-
-\noindent\begin{minipage}[t]{0.48\textwidth}
-\vspace{0pt}
-\subsection{A \texorpdfstring{\(9\times15\)}{9x15} certificate}
-\begingroup\footnotesize
-\begin{verbatim}
-----++++++-++++
--++-+-++++-----
-+-+++-+-----+++
-++----++--+-+-+
--+-+---++--++--
-+--------+---+-
-++++-+-+-+-++-+
-++++--+-++++++-
-+-+-++--+--++--
-\end{verbatim}
-\endgroup
-
-\subsection{A \texorpdfstring{\(13\times24\)}{13x24} certificate}
-\begingroup\footnotesize
-\begin{verbatim}
--+--+-++-+-++-+-+-+-++--
-+-+--++++---+++++++--++-
---+-+---++-+-+-++-++-++-
-+++--+-+++----++++++++++
--+-+-+--++-++-+--+-+-++-
-+-++++-+++--++++--+++-+-
---++-+++++-+-+-+-+--+++-
-++++++++++----++--+--++-
--+--+-++-++--+-+-+-+-++-
-+-+--++++-++--+---+++-+-
---+-+---+++-+-++-+--+++-
-+++--+-+++++++++--+--+++
-+-++++-+++++--+++++--++-
-\end{verbatim}
-\endgroup
-
-\end{minipage}\hfill
-\begin{minipage}[t]{0.48\textwidth}
-\vspace{0pt}
-\subsection{A \texorpdfstring{\(14\times26\)}{14x26} certificate}
-\begingroup\footnotesize
-\begin{verbatim}
-++++++++-+++++++++++++++++
---+--+-+-+-+-+-++-++-++-++
--+-+--+-++-+-++-+-+-++++++
-++++---+++--+--++++++++++-
---+-+-+-++-+-+-+-+--+-++++
-+--++--+++--++++--++++-+++
--+-+++-+++-+--+--+-+-+++++
-++++++++++--+--+--+-++++++
---+--+-+-++-+-+--+--+-++++
-+--+-++++-+++--+--++++-+++
--+-+--+-+++-++-+-+-+-+++++
-++++---+++++++++--+-++++++
---+-+-+-+++-+-+-+-++-+++++
-+--++--++++++--++++-++++++
-\end{verbatim}
-\endgroup
-
-\subsection{A \texorpdfstring{\(15\times29\)}{15x29} certificate}
-\begingroup\footnotesize
-\begin{verbatim}
-+++++++++-+++++++++++++++++++
---+--+-+-+-+-+-+-+-++-+-+-++-
-+--+--+++++---+++++-+++--++++
--+-+-+--+-++-+--+-+++-++-++++
-++++--+--+++--+--++++++++++++
---+-+-+-+-++-+-+-+-+-+-+-+-++
-+--++++--+++--+++++---+++++-+
--+-++-++-+++-+--+-++-+--+-+++
-++++++++++++--+--+++--+--++++
---+--+-+-+-++-+-+-++-+-+-+-++
-+--+--+++++-+++--+-+--+++++-+
--+-+-+--+-+++-++-+++-+--+-+++
-++++--+--+++++++++++--+--++++
---+-+-+-+-+++-+-+-+++-+-+-+++
-+--++++--++++++--++++++--++++
-\end{verbatim}
-\endgroup
-\end{minipage}
 
 \section{Exact integer encodings for the enumeration}\label{app:encoding}
 
@@ -2635,6 +2349,105 @@ rustc --edition=2021 -O q19/odd.rs -o odd19
 ./odd19
 \end{verbatim}
 
+\section{Numerical enclosures for the Fourier bounds}\label{app:numeric}
+\subsection{Projected spheres}
+In \texttt{ball.py} the terms of \eqref{cf} are summed as fractions
+until magnitudes decrease below $2^{-100}$. The alternating remainder
+and rounding to that mesh together cost at most $2^{-99}$.
+Gamma recurrence reduces the entropy expression to rational numbers
+and logarithms, using $\Gamma(1/2)=\sqrt\pi$ and
+$\psi_0(1/2)-\psi_0(1)=-2\ln2$ by duplication.
+The net coefficient of $\ln\pi$ is negative, so $\pi<355/113$ suffices
+(this follows, for example, from eight terms for each arctangent in
+$\pi=16\arctan(1/5)-4\arctan(1/239)$ with alternating remainders).
+For $1\le x\le2$ use the first 40 odd powers in
+$2\operatorname{arctanh}((x-1)/(x+1))$. The omitted sum is below
+$2^{-100}$. Binary range reduction and rounding down the mantissa
+at this same precision cost at most another $2^{-100}$ in its logarithm.
+The signs of the multipliers determine which endpoints to use.
+
+\subsection{Discrete measures}\label{app:grid}
+For $p$ a power of two, recursively enclose $\cos(\pi k/p)$ using
+reflection and the half-angle identity, rounding square roots outwards
+on a $2^{-96}$ mesh by integer square root. Use the lower endpoint in
+$\cos^2(\pi k/(2p))=(1+\cos(\pi k/p))/2$. To bound $\log_2$ from below,
+normalize the rational argument to $[1,2)$, then square 24 times,
+dividing by two and recording a bit each time the value reaches two.
+Rounding down at each operation only decreases the represented logarithm.
+Discard the remaining nonnegative fraction. This also supplies the
+logarithms in \eqref{product}. Floor the mean contribution and optimized
+gain separately to multiples of $2^{-24}$. To exponentiate the fractional
+bits use successive square roots of two and downward-rounded products
+on the $2^{-80}$ mesh. A value below the mesh may be replaced by zero.
+For the common-law upper bound take the negative of a lower logarithm
+of the reciprocal using the upper cosine endpoint. On the 16 reflected
+odd residues the largest difference from the lower logarithm is
+$2^{-24}$. Add this error per column, round the mean contribution upward,
+and take an upper exponential by reciprocating the positive lower
+exponential of the negated argument. All comparisons use integers.
+
+\subsection{Deformed spheres}
+In \eqref{logcos} replace $q$ in the argument by $qz$, $z=1-y$.
+Take $K=22$, $j=10$ in Lemma~\ref{tail} and charge the tail at
+$z=1-\rho$. Sum \eqref{cf} through order 600. At $z=1+\rho$, the sum
+of first omitted magnitudes including the Fourier weights bounds all
+the alternating remainders. The code checks the decreasing-term
+condition at the largest frequency. After combining frequencies round
+each coefficient in $z$ down on a $2^{-1024}$ mesh, valid since $z>0$.
+Substitute $1-y$ by exact integer Horner steps. In the resulting
+polynomial $\sum p_i y^i$ take $B=p_1$ and
+$c=-p_2+\sum_{i\ge3}|p_i|\rho^{i-2}$. The constant $a$ is $p_0$
+less $2\ln2$ and both tail costs. The implementation is
+\texttt{ellipsoid.py}.
+
+\subsection{Harmonic correction}\label{app:harmonic}
+
+For the baseline use the polynomial of Section~\ref{ellipsoid}.
+For each $U_{d,l}$ use $K_0=28$ frequencies and the derivative bound
+$A_j(d)$ of the ellipsoid test with $j=14$. Summing absolute tails by
+the integral test gives at most
+\[
+ \frac{A_j(d)}{(j-l)(4qR^2(1-\rho)K_0^2)^{j-l}}.
+\]
+In each characteristic series retain orders 0 through 850. As in the
+ellipsoid test, the first omitted magnitudes at $z=1+\rho$ bound the
+remainders. Round combined coefficients in $z$ down on a $2^{-1024}$
+mesh and charge the full absolute rounding errors. The factor
+$(4qR^2)^l$ is applied after rounding, with $z^l$ included in the
+polynomial. Translate to $y=1-z$ exactly. Bound all unused powers by
+their absolute coefficients times powers of $\rho$. For the affine
+upper bound on $U_{D+8,2}$ check that the quadratic coefficient plus
+all higher-order absolute contributions after factoring out $y^2$
+is nonpositive. For $b_l(z)/z$ divide the polynomial exactly by $1-y$
+and divide its error by $1-\rho$. Square roots for $N$ are rounded
+down to multiples of $10^{-10}$ by integer square root.
+
+\section{Scope of verification}\label{app:replay}
+The file \texttt{anc/README.md} gives commands for checking the
+certificates, repeating the enumerations and verifying the numerical
+bounds. The minor calculation in Section~\ref{sec:weighing} verifies
+$B_{17}$ independently of the original search.
+The Fourier bounds and ternary constructions can also be checked
+independently of the enumeration.
+
+For the lower bound in dimension 16, \texttt{reproduce.py} regenerates
+the frames and compares the 64 recorded partitions with the totals
+in \texttt{records/bases.txt}. Two 64-bit fingerprints per level help
+detect discrepancies. Checking the records alone does not repeat
+the exhaustive search.
+
+Lean checks the block equations, the extension and row tests,
+the binary-to-sign construction, the argument about initial columns
+and the integer encodings in bases three, eleven and sixteen.
+It verifies the three Walsh multiplicity lists under the stated
+equations. The symmetry reduction and sixth-row enumeration remain
+external to Lean.
+
+Lean also verifies the ten-row witnesses with seventeen and eighteen
+columns, the failure of all extensions of one thirteen-column block,
+and the support upper bounds for all thirty listed ternary matrices.
+Z3 excludes shorter representations for thirty selected targets.
+
 \section*{Statements and Declarations}
 
 \noindent\textbf{Funding.} No funding was received for conducting this study.
@@ -2659,6 +2472,8 @@ responsibility for the arguments, computations and references.
 
 \begingroup
 \small
+\let\originalbibliography\thebibliography
+\renewcommand{\thebibliography}[1]{\originalbibliography{#1}\setlength{\itemsep}{3pt}}
 \bibliographystyle{plainurl}
 \bibliography{references}
 \endgroup
