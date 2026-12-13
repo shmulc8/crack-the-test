@@ -1,79 +1,102 @@
-# Reproducibility guide
+# Reproducing the results
 
-This repository has two evidence levels: fast checks suitable for every clone,
-and the complete lower-bound computation.
+The maintained executables are Rust. Cargo builds the main programs without
+third-party crates. Python 3.10+ coordinates replays, checks small examples
+and handles the exact analytic bounds. The Lean files use the pinned 4.34.1
+toolchain and its standard library. The extra integer feasibility check
+uses the Z3 command-line tool.
 
-## Fast verification
+## Start here
 
-From the repository root, run `./test.sh`. It verifies every certificate with
-independent checkers, requires broken controls to fail, compares the enumerator
-with direct Python combinations on complete small instances, tests canonical
-representatives and split unions, and runs safe-Rust controls when available.
-The expected terminal line is `ALL CHECKS PASSED`.
+Run these commands at the repository root.
 
-## Complete decisive computation
+~~~sh
+cargo build --release --locked
+target/release/verify matrices/beta_Q17_le_10.txt
+target/release/verify matrices/beta_Q18_le_10.txt
+target/release/verify matrices/M17_le_9.txt
+target/release/verify --count matrices/beta_Q15_le_9.txt
+./test.sh
+~~~
 
-The C and Rust runs each create a new directory that they refuse to overwrite:
+The first verification method enumerates candidate supports and signs by
+solving parity equations. The optional count independently checks a matrix
+of up to 16 rows and 30 columns by meet-in-the-middle. Both methods work
+on signs and binary weighings. Exit 0 means valid, 1 means a collision,
+and 2 means an input or verification error.
 
-```sh
-cd enumerate
-./run_8x14_audit.sh /absolute/path/to/audit-c-8x14-YYYYMMDD
-./run_8x14_rust_audit.sh /absolute/path/to/audit-rust-8x14-YYYYMMDD
-```
+The suite checks the saved certificates, parity and integer controls,
+small-instance enumeration, the earlier positive and negative examples,
+the stored Q₁₆ partitions, the Q₁₈ extension tests, and the analytic tables.
+It ends with `ALL CHECKS PASSED`. Use `CHECK_RUST=1 ./test.sh` for extra
+ladder and partition tests. Neither mode repeats the expensive split search.
 
-Each bundle contains the exact source and binary, environment and commit data,
-ten complete partition logs, `CHECK.txt`, and `SHA256SUMS`. Validation requires
-partitions 0 through 9, zero solutions in every partition, and the common
-depth-0-through-6 vector `[0,1,6,18,143,1082,11364]`. For the published
-comparison, every full Rust node vector must equal its C counterpart.
+## Fresh 9×16 proof
 
-On the recorded arm64 Mac, ten concurrent workers completed each language's
-run in roughly six minutes. Hardware affects timing, not node vectors.
+~~~sh
+python3 experiments/q16/reproduce.py --frames --scalar
+python3 experiments/q16/reproduce.py --run target/replay --jobs 6 --fresh
+python3 experiments/q16/reproduce.py --verify-run target/replay
+~~~
 
-## Bounded experiment for the next case
+The [proof directory](experiments/q16/) describes what each program
+establishes and how to distribute the 64 independent tasks. Checkpoint
+verification compares files. A fresh run is required to repeat the computation.
+The scalar test directly compares Hamming distances for 467,587,134 triples.
 
-The C enumerator also has a portable q = 9 path and a dynamic frontier driver.
-This supports reproducible feasibility measurements for 9×16, but no complete
-9×16 nonexistence computation is claimed.
+### Replay on 13 December 2026
 
-```sh
-cd enumerate
-cc -O2 -Wall -Wextra -Wpedantic -o enum enum.c
-./enum 9 15 --maxsol 1 --report 99999 \
-  --prefix 0,3,12,23,45,84,99,120,127,153,174,180,197,214,218
-python3 frontier_run.py ./enum 9 16 \
-  --frontier-depth 6 --sample 24 --seed 20260811 --workers 10 \
-  --source enum.c --output /absolute/path/to/q9-sample-YYYYMMDD
-```
+All 64 parts were generated afresh on Apple silicon with rustc 1.100.0
+(aarch64-apple-darwin), optimization and target-cpu=native. The split run
+took about 54 minutes using 9 to 13 concurrent processes while other
+computations were running. This is a wall time for one run, not a controlled
+benchmark. The [combined record](experiments/q16/records/shards.txt)
+contains the source digest and all per-part counters. The digest is
+SHA-256 over all.rs, one zero byte and split.rs in that order.
 
-The first command is a known-positive control derived from the published 9×15
-certificate. The second uniformly samples canonical depth-six prefixes and
-retains the frontier, selected units, complete logs, progress, environment,
-and summary. The driver refuses to estimate total work unless every selected
-unit completes; this prevents timeouts in unusually expensive branches from
-silently biasing the estimate downward. Omit `--sample` only when intentionally
-running the complete frontier.
+All base counts and two fingerprints per level agreed with the older
+implementation. The [support-limited totals](experiments/q16/records/totals.txt)
+matched a separate calculation. Both the bit-mask and direct distance
+checks of the far case found zero detectors. The McKay comparison also
+matched all 118,485 reference orbits and verified that all 76,601 extra
+orbits fail ordinary dissociativity. This last comparison tests the earlier
+eight-row enumerator independently of the nine-row exclusion.
 
-## Archive before submission
+## Five-row ternary catalogue and Lean proofs
 
-The full audit directories are not committed because they include platform
-binaries and large logs. The repository records results and hashes, but that
-does not provide durable access to the raw evidence.
+~~~sh
+python3 experiments/q18/verify.py --full --python --repair
+python3 experiments/q16/lean/check.py
+python3 experiments/q18/blockers.py --lean --z3
+~~~
 
-Before submission:
+The first command regenerates both independent ternary catalogues and
+the paired and fixed-submatrix obstructions. It also repeats the row
+and column searches and checks the new Q18 and M17 certificates. The last two check the
+formal statements described in the [Lean guide](experiments/q16/lean/).
+Complete search coverage still depends on the Rust implementations.
 
-1. Create a clean release commit and tag.
-2. Run both audit scripts from that tag into new directories.
-3. Verify each manifest with `shasum -a 256 -c SHA256SUMS`.
-4. Compare all ten complete node vectors between C and Rust.
-5. Deposit both unmodified bundles in Zenodo or another durable archive.
-6. Add the resulting DOI to the manuscript and release notes.
+## Earlier 8×14 proof
 
-Do not describe the bundles as publicly archived until the DOI resolves.
+~~~sh
+./enumerate/run_8x14_audit.sh "$PWD/target/audit-8x14"
+./enumerate/crossvalidate/run.sh /path/to/diff7_12.g6
+~~~
 
-## Remaining independence limitation
+The audit refuses an existing output directory. A bundle contains the
+source, binary, environment, all ten logs, CHECK.txt and SHA256SUMS.
+Validation requires zero solutions in each part and the common prefix
+counts [0, 1, 6, 18, 143, 1082, 11364]. Historical C and Rust runs had
+the same ten full node vectors. Current code uses Rust.
 
-The C and Rust programs are separate implementations, but they deliberately
-share the same enumeration strategy and proof. A third-party implementation
-using a different formulation, preferably emitting a mechanically checkable
-UNSAT proof, would be the strongest next validation.
+The [cross-validation instructions](enumerate/crossvalidate/) link to
+McKay's dataset. The dataset is external and its SHA-256 is recorded in
+[the comparison report](enumerate/crossvalidate/RESULT.md).
+
+## Evidence to retain
+
+For a release, retain the source revision, raw logs, hashes, toolchain
+versions, proof inputs, partition records, and independently checked
+witnesses. The comparison of two implementations checks code-level
+mistakes. Both can share errors in the mathematical reduction. No
+third-party replication is claimed.

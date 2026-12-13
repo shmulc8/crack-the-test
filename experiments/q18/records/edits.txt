@@ -1,0 +1,5 @@
+rows=3 edits=3 tested=699840 detectors=0
+rows=3 edits=4 tested=17845920 detectors=0
+edits=[(3, 13), (4, 14), (6, 14), (7, 1)]
+edits=[(3, 14), (4, 1), (6, 1), (7, 13)]
+rows=4 edits=4 tested=22044960 detectors=2

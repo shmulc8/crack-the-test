@@ -1,13 +1,13 @@
-# Why `enum.c` is exhaustive
+# Why `enum.rs` is exhaustive
 
 This note states the correctness argument for the computation
 `beta(Q_14) = 9`. It is deliberately tied to the implementation in
-[`enum.c`](enum.c): each optimization is either proved not to remove the last
+[`enum.rs`](enum.rs): each optimization is either proved not to remove the last
 representative of a solution orbit or is identified as an engineering check.
 
 The decisive claim is finite and narrow:
 
-> Ten completed runs of `enum 8 14 --maxsol 1 --split 10 --part p
+> Ten completed runs of `enum-rust 8 14 --maxsol 1 --split 10 --part p
 > --splitdepth 6 --canondepth 8`, for `p = 0,...,9`, enumerate every normalized
 > 8 by 14 detecting matrix up to the implemented symmetries. Since every run
 > reports zero solutions, no such matrix exists.
@@ -33,20 +33,20 @@ ternary kernel vector after cancelling their intersection. Therefore:
 Multiplying any column by `-1` is a bijection on ternary vectors, so it
 preserves the kernel condition. Flip columns as necessary to make row 0 all
 `+1`. Each column is now determined by its remaining `q-1` signs and is
-encoded by a type in `0,...,2^(q-1)-1`; this is `NT` and `delta` in
-[`main`](enum.c#L223-L255).
+encoded by a type in `0,...,2^(q-1)-1`; this is the `type_id` and `deltas`
+construction in `Search::new` in [`enum.rs`](enum.rs).
 
 A detecting matrix cannot repeat a column: two equal columns give the kernel
 vector `e_i-e_j`. Columns can therefore be treated as a set and sorted.
 Finally, XORing every type by any selected type is the normalized form of
 flipping lower rows and then choosing that selected column as type 0. Thus
 every solution has an equivalent sorted representation containing type 0.
-[`main`](enum.c#L265-L269) fixes that first type and starts with every larger
+`Search::run` fixes that first type and starts with every larger
 type as a candidate. No solution orbit is lost.
 
 ## 2. Complete depth-first traversal without pruning
 
-At entry to [`dfs`](enum.c#L177-L220), `sol[0..depth-1]` is an increasing
+At entry to `Search::dfs`, `prefix[..depth]` is an increasing
 prefix and `cand[depth]` contains larger types that have not already become
 impossible.
 
@@ -56,8 +56,8 @@ child is legal exactly when
 
     S intersect (S+c) is empty.
 
-Lines [198-205](enum.c#L198-L205) test this condition. Lines
-[208-218](enum.c#L208-L218) visit legal candidates in increasing order and pass
+The live-candidate loop tests this condition. The following loop visits legal
+candidates in increasing order and passes
 only the remaining suffix to the child. Consequently, with canonical and
 partition pruning disabled, every legal sorted type set containing 0 is
 visited exactly once.
@@ -73,23 +73,22 @@ instances.
 
 If `c` is illegal for prefix `P`, there are `s1,s2` among the subset sums of
 `P` with `s1=s2+c`. Both sums remain present for every superset of `P`, so `c`
-can never become legal later. Removing it permanently at lines
-[198-205](enum.c#L198-L205) is sound.
+can never become legal later. Removing it permanently in the live-candidate
+filter is sound.
 
 ### Candidate-count lookahead
 
 If fewer than `n-depth` legal larger candidates remain, the prefix cannot be
-extended to `n` columns. The checks at lines [187](enum.c#L187) and
-[206](enum.c#L206), and the loop cutoff at line [209](enum.c#L209), remove only
+extended to `n` columns. The lookahead checks and loop cutoff remove only
 such prefixes.
 
 ### Hash table
 
 The hash table is only an implementation of membership in `S`; collisions use
-linear probing and keys are compared for equality at lines
-[85-100](enum.c#L85-L100). Generation stamps logically clear a table between
-nodes. A full table could make probing nonterminating, so line
-[189](enum.c#L189) aborts before capacity is reached. In the decisive `n=14`
+linear probing and keys are compared for equality in `HashLayer::contains`.
+Generation stamps logically clear a table between nodes. A full table could
+make probing nonterminating, so `HashLayer::rebuild` aborts before capacity is
+reached. In the decisive `n=14`
 run the largest table built has only `2^13 = 8192` entries, versus capacity
 `2^17 = 131072`.
 
@@ -103,7 +102,7 @@ After row 0 is normalized, the implemented group consists of:
 
 For a set already containing 0, every translated representation containing 0
 is obtained by XORing with one of its members. This explains the outer loop
-over `m = cur[a]` in [`canon_ok`](enum.c#L132-L168). `build_perms` enumerates
+over each translated member in `canonical_prefix`. `permutation_maps` enumerates
 all `(q-1)!` lower-row permutations. Sorting each image accounts for arbitrary
 column order. These operations preserve detectingness.
 
@@ -116,7 +115,7 @@ of sorted `g(X)` are componentwise no larger than sorted `g(A)`, because
 member of a full orbit therefore has lexicographically least prefixes.
 
 It follows that pruning noncanonical prefixes cannot remove every member of a
-solution orbit. The popcount precheck at lines [135-151](enum.c#L135-L151)
+solution orbit. The popcount precheck in `canonical_prefix`
 does not reject anything: it only skips permutations when a lower bound on
 their sorted image is already not smaller than the current prefix.
 
@@ -132,7 +131,7 @@ representatives for the complete small `5x6` instance.
 `--pivots` enlarges the canonicalization group from the row-0 stabilizer above
 to the full signed row group `O(q,Z) = (Z_2)^q x| S_q`, by additionally
 allowing any row `R` to be pivoted into the row-0 position
-([`pivottab`](enum.c#L168-L185), applied in `canon_ok`). Every added map is a
+(`pivot_maps`, applied in `canonical_prefix`). Every added map is a
 signed row permutation, which preserves detectingness, so the enlargement only
 strengthens pruning and cannot lose a solution orbit. Its soundness and
 completeness are checked directly: `reference_check.py` computes the `O(q,Z)`
@@ -153,7 +152,7 @@ trust its verdict.
 ## 5. Packed subset sums are exact for this run
 
 Each of the `q` coordinates occupies a fixed-width field of a `uint64_t`: eight
-bits for `q<=8` and seven bits for `q=9`, chosen at [enum.c#L350](enum.c#L350)
+bits for `q<=8` and seven bits for `q=9`, chosen by `field_bits` in `enum.rs`
 so all nine fields fit (`9*7 = 63 <= 64`). The empty sum starts at bias 64 in
 every field; each column contributes `+1` or `-1` to each coordinate, so every
 subset sum keeps each coordinate in `[64-n, 64+n]`.
@@ -169,14 +168,14 @@ frontier extension, not the decisive lower bound. The bound holds there too: for
 `n<=20` a coordinate stays in `[44, 84] ⊂ [0, 127]`.
 
 The array has space for all `2^n` sums. A child writes its translated half at
-`sums[count..2*count-1]` on lines [214-215](enum.c#L214-L215); recursive calls
+`sums[count..2*count-1]` in `Search::dfs`; recursive calls
 write only beyond their own prefix, so returning to a sibling leaves the
 parent's first `count` sums unchanged.
 
 ## 6. The ten partitions are disjoint and complete
 
-Splitting happens only when `depth == split_depth`, at line
-[211](enum.c#L211). Every process performs the identical deterministic search
+Splitting happens only when `depth == split_depth` in `Search::dfs`. Every
+process performs the identical deterministic search
 above that depth. For every outgoing candidate encountered there, each
 process increments the same zero-based `split_counter`. Part `p` retains the
 candidate exactly when
@@ -224,13 +223,13 @@ output directory that it refuses to overwrite.
 | Canonical pruning | Exact comparison with independently computed whole-orbit representatives on `5x6` |
 | Partition coverage | Proof in section 6; disjoint-union comparison on `5x6`; checked ten-part logs for `8x14` |
 | Adjacent large case | Complete comparison of `8x13` output with Brendan McKay's 118,485 independent dissociated-set classes |
-| Decisive result | Ten completed C partitions and ten completed safe-Rust partitions, all with zero solutions and exact per-part node-vector agreement |
+| Decisive result | Ten completed Rust partitions, all with zero solutions; archived C counts are retained as historical evidence |
 
 Run the fast independent controls with:
 
 ```sh
-cc -O2 -Wall -Wextra -Wpedantic -o enum enum.c
-python3 reference_check.py ./enum
+rustc --edition=2021 -C opt-level=3 -o enum-rust enum.rs
+python3 reference_check.py ./enum-rust
 ```
 
 Create a persistent decisive-run bundle with:
@@ -239,11 +238,9 @@ Create a persistent decisive-run bundle with:
 ./run_8x14_audit.sh audit-8x14-YYYYMMDD
 ```
 
-The remaining limitation is explicit: the final `8x14` nonexistence result now
-has full C and safe-Rust implementations, but both implement the same orderly
-generation method and were developed within the same project. This is much
-stronger evidence against language-specific or memory-safety defects, especially
-because all ten complete node vectors agree, but it is not an unrelated author's
-enumeration or a compact formal proof object. An external implementation or a
-checkable UNSAT proof would strengthen the result further; neither is assumed by
-this correctness argument.
+The remaining limitation is explicit: the final `8x14` nonexistence result has
+a complete safe-Rust implementation. The archived C run is historical evidence,
+but the current production path is Rust. The Rust search is not an unrelated
+author's enumeration or a compact formal proof object. An external
+implementation or a checkable UNSAT proof would strengthen the result further;
+neither is assumed by this correctness argument.

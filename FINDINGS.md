@@ -16,6 +16,8 @@ such that no nonzero z ∈ {−1,0,1}ⁿ has Wz = 0. See the root README for why
 |---|---|---|
 | **β(Q₁₄) = 9** | proved | no 8×14 and no 7×14 detecting matrix exists (exhaustive) |
 | **β(Q₁₅) = 9** | proved | no 8×15 (column deletion from 8×14); 9×15 matrix in `matrices/` |
+| **β(Q₁₆) = β(Q₁₇) = β(Q₁₈) = 10** | computer-assisted proof | [split and Walsh searches](experiments/q16/), 10×18 certificate |
+| **D(8) = 14, M(15) = M(16) = M(17) = 9** | consequences | binary-to-sign augmentation and binary witnesses at widths 14 and 17 |
 | **M(14) = 8** | literature-derived; independently certified here | Erdős–Rényi coin weighing; β(Q₁₄)=9 gives ≥ 8, certificate `matrices/M14_le_8.txt` gives ≤ 8 |
 | **D(7) = 12** | reproved | largest dissociated set in {0,1}⁷; `E(8) = 13` gives `D(7) ≤ 12` via `E(q) ≥ D(q−1)+1`, McKay's sets give ≥ 12 |
 | β(Q₂₄) ≤ 13, β(Q₂₆) ≤ 14, β(Q₂₉) ≤ 15 | certified | explicit matrices in `matrices/` |
@@ -181,36 +183,63 @@ implementation, or a SAT proof emitting a DRAT certificate, would therefore add
 more confidence than another internal cross-check.
 
 For β(Q₁₅) = 9 the upper bound is a plain certificate: `matrices/beta_Q15_le_9.txt`
-is verified by `verify.c` and `verify.js`, written independently of each other and
-of the search. The lower bound inherits whatever confidence 8×14 carries.
+is verified by `target/release/verify` and by direct enumeration of all 32,768 inputs
+in `experiments/q16/reproduce.py`. The lower bound inherits whatever confidence 8×14 carries.
 
 ---
 
 ## 5. Open
 
-- **a(16) of A303735.** The conjecture is 10, i.e. no 9×16 detecting matrix.
-  The current C code supports q = 9 using 7 bits × 9 coordinates in a
-  64-bit word, with known-positive controls and a frontier driver. The search is
-  also substantially larger (256 column types instead of 128). Earlier
-  exploratory extrapolations varied by more than an order of magnitude, so no
-  compute estimate is claimed here without a reproducible q = 9 benchmark.
-
-  It would also settle a question in a different field. `E(9) ≤ 15` gives
-  `D(8) ≤ 14` by the proposition in `enumerate/crossvalidate/`, and
-  `matrices/M14_le_8.txt` is already a dissociated 14-set in {0,1}⁸ — so the
-  same run yields **D(8) = 14**, which McKay lists as open and which his
-  conjecture `D(k) = ⌊½(k+1)log₂(k+1)⌋` predicts.
+- **Can ten sign rows detect nineteen columns?** We have 10 ≤ β(Q₁₉) ≤ 11.
+  [Replacing three columns](experiments/q18/) solved Q₁₈. The same search
+  cannot reach Q₁₉ while retaining any fifteen columns of that solution.
 
 - **Is `E(q) = D(q−1) + 1`?** Only `≥` is proved. The tabulated values agree for
-  q = 3…8.
+  q = 3…9.
 - **Optimisations left on the table**, if a bigger case is attempted: replacing
   the brute-force permutation loop in the canonicity test with partition
   refinement (nauty-style) would allow canonicalising at the depths where the
   nodes actually are (11–12). Optional row-pivot symmetry is now implemented
-  in C and Rust
+  in Rust
   (`--pivots`). The historical decisive run left pivoting disabled. Benchmark
   pivoting and canonicalization depth on the same complete frontier before
   choosing a configuration for a larger case.
-- **Upper bounds beyond n = 29.** Recomputing the Nikolić dynamic-programming
-  cascade with the three certificate bounds yields nothing new: the Lu–Ye bound
-  dominates every path for n > 29.
+
+## 6. Beyond n = 29
+
+The earlier Nikolić dynamic-programming experiment did not improve the Lu–Ye
+comparison. [Pairing rows instead](experiments/paired-rows/README.md) gives
+E(a+b) ≥ E(a) + E(b) + b − 1 for a ≥ b ≥ 1. The 9×15 seed alone gives 18×38
+and then 36×93. This sign-only construction improves the shifted Table 4
+comparison in 30 dimensions. Optimizing the sign and ternary blocks together
+raises this count to 41 through Q₉₃. The full shifted table through
+Q₉₄ gives 31 and 42 respectively. The [priority audit](preprint/NOVELTY.md)
+maps the three recursions to Mow’s Theorems 9, 8 and 5. The 5×11 and 6×14 ternary seeds give strict gains
+over augmenting a sign matrix of the same height with unit columns.
+The lifts give β(Q₂₂) ≤ 12 and β(Q₂₇) ≤ 14, with binary projections
+M(21) ≤ 11 and M(26) ≤ 13. The 13×24 seed also yields M(23) ≤ 12 by
+a separately checked binary projection. These statements are upper bounds
+on query or weighing counts. The searches have not reduced the row counts
+at n = 24, 26, or 29.
+
+## 7. Two-sided table and Q₁₆
+
+The [finite-bounds experiment](experiments/finite-bounds/README.md) gives
+218 Fourier certificates and a table through n = 1025.
+The [preprint](preprint/main.pdf) proves a uniform asymptotic bound and
+a strict separation between fixed and matrix-dependent laws on the same
+grid at Q₂₉. The lower bound there is 13, and a deformed sphere guarantees
+at least 2,406,510 unresolved pairs for twelve landmarks. A fourth-degree
+test works even when the rows can be mutually orthogonal.
+
+The [Q₁₆ computation](experiments/q16/) extends the earlier
+[close-pair search](experiments/row-pairs/) through projective distance
+six. At distance seven or eight Walsh inversion gives three possible
+five-row frames, and every extension leaves at least 544 unresolved
+pairs. Together these cases prove E(9) = 15. Every nine-row strategy
+on 16 questions leaves a tie at distance at most 12, hence at least
+16 unresolved pairs.
+
+The two 9×16 search objectives lead to different near misses. One has only
+one signed relation up to negation, while the [best pair example](experiments/q16/certificates/near368.txt) has 368 unordered pairs
+of indistinguishable keys. Both fail detection.

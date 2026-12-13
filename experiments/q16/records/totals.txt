@@ -1,0 +1,4 @@
+m=10 checked=51553639 cliques=32989908544 rows=1898626547 tables=17256211 passes=0 found=0 extensions=0
+m=11 checked=136104395 cliques=523160 rows=399489 tables=20662 passes=0 found=0 extensions=0
+m=12 checked=21696736 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=15286 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=1956608

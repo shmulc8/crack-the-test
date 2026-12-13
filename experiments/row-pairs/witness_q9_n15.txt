@@ -1,0 +1,12 @@
+# 9 x 15 sign matrix.  The first 13 columns are the 8 x 13 base
+# 0 1 2 13 29 46 52 55 56 86 93 100 107, with two leading + rows.
+# The final two columns use types 81 and 14 and have leading signs +,-.
++ + + + + + + + + + + + + + +
++ + + + + + + + + + + + + - -
+- + - + + - - + - - + - + + -
+- - + - - + - + - + - - + - +
+- - - + + + + + - + + + - - +
+- - - + + + - - + - + - + - +
+- - - - + - + + + + + - - + -
+- - - - - + + + + - - + + - -
+- - - - - - - - - + + + + + -

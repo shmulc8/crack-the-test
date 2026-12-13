@@ -25,7 +25,7 @@ python3 "$script_dir/decode2.py" "$dataset" 12 7 >"$mckay"
 
 enum_bin="$work/enum"; generated+=("$enum_bin")
 echo "== enumerate all 8x13 solutions in 10 partitions =="
-cc -O3 -o "$enum_bin" "$script_dir/../enum.c"
+rustc --edition=2021 -C opt-level=3 -o "$enum_bin" "$script_dir/../enum.rs"
 pids=()
 for part in {0..9}; do
   log="$work/s813_$part.txt"; generated+=("$log")
@@ -38,11 +38,7 @@ all="$work/all813.txt"; generated+=("$all")
 for part in {0..9}; do cat "$work/s813_$part.txt"; done >"$all"
 (( $(grep -c '^SOLUTION #' "$all") == 108865 )) || { echo "enumerated solution count is not 108865" >&2; exit 1; }
 
-for program in thm_check reconcile checkdiff; do
-  binary="$work/$program"; generated+=("$binary")
-  cc -O2 -Wall -Wextra -Wpedantic -o "$binary" "$script_dir/$program.c"
-done
+cross="$work/crossvalidate"; generated+=("$cross")
+rustc --edition=2021 -C opt-level=3 -o "$cross" "$script_dir/crossvalidate.rs"
 echo "== validate implication, coverage, and extra orbits =="
-"$work/thm_check" "$mckay"
-"$work/reconcile" "$mckay" "$all"
-"$work/checkdiff" "$mckay" "$all"
+"$cross" all "$mckay" "$all"

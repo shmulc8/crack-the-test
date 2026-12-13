@@ -2,7 +2,7 @@
 date: 2026-08-07
 
 ## Primary computation
-The archived run used the `enum.c` implementation at commit `43d14d1` (then
+The archived run used the historical `enum.c` implementation at commit `43d14d1` (then
 built as `enum3`). The current source adds fail-closed argument, allocation and
 capacity checks without changing the valid-run search. Command: `enum 8 14
 --split 10 --splitdepth 6 --canondepth 8`, all 10 parts:
@@ -23,7 +23,7 @@ capacity checks without changing the valid-run search. Command: `enum 8 14
      those 12,614 nodes (0+1+6+18+143+1082+11364) are counted ten times over.
      Subtracting the nine duplicate copies leaves 339,979,093.
 
-## Fresh fail-closed rerun
+## Historical C fail-closed rerun
 
 The complete ten-part computation was rerun on 2026-08-09 with the hardened
 source at commit `6167a0f` and `enum.c` SHA-256
@@ -39,7 +39,7 @@ exactly partitions 0--9, the common depth-6 frontier
 `[0,1,6,18,143,1082,11364]`, one complete verdict per file, and no emitted
 solution.
 
-## Independent safe-Rust rerun
+## Historical safe-Rust rerun
 
 A standalone safe-Rust implementation, `enum.rs`, reproduced the complete
 ten-part 8×14 computation on 2026-08-09. Its source SHA-256 was
@@ -53,10 +53,11 @@ unit and abort-on-panic, Rust averaged 358.93 seconds per partition against
 365.10 seconds for the fresh C run on the same machine. Its slowest partition
 took 365.57 seconds versus C's 372.36 seconds. Thus the second implementation
 meets the same-runtime requirement while using no `unsafe` Rust and no external
-crate dependencies. `run_8x14_rust_audit.sh` preserves the source, binary,
-environment, ten logs, structural check, and hashes.
+crate dependencies. The historical Rust audit preserved the source, binary,
+environment, ten logs, structural check, and hashes. The current production
+script is `run_8x14_audit.sh`.
 
-## December 2026 C replay
+## Historical December 2026 C replay
 
 On December 13, 2026, a fresh run of the C audit script (source SHA-256
 5d933a5216b6681b3df71b46adde8d9e3655babfca8d313a37bf92b0f3559a0e) found zero solutions in every partition.

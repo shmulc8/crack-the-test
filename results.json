@@ -18,11 +18,24 @@
       8,
       8,
       9,
-      9
+      9,
+      10,
+      10,
+      10
     ],
-    "exact_method": "published values through n=13; exhaustive nonexistence at 8x14 plus checked certificates at n=14,15"
+    "exact_method": "Published values through n=13. Exhaustive 8x14 and 9x16 exclusions and verified upper certificates through n=18.",
+    "exclusion_9x16": "experiments/q16/README.md",
+    "certificate_10x17": "matrices/beta_Q17_le_10.txt",
+    "certificate_10x18": "matrices/beta_Q18_le_10.txt"
   },
   "upper_bounds": [
+    {
+      "n": 22,
+      "q": 12,
+      "certificate": "experiments/paired-rows/seeds/beta_Q22_le_12.txt",
+      "previous_published_q": 13,
+      "previous_sources": "Cáceres et al. and Lu–Ye"
+    },
     {
       "n": 24,
       "q": 13,
@@ -38,6 +51,13 @@
       "previous_sources": "Cáceres et al. and Lu–Ye"
     },
     {
+      "n": 27,
+      "q": 14,
+      "certificate": "experiments/paired-rows/seeds/beta_Q27_le_14.txt",
+      "previous_published_q": 15,
+      "previous_sources": "Cáceres et al. and Lu–Ye"
+    },
+    {
       "n": 29,
       "q": 15,
       "certificate": "matrices/beta_Q29_le_15.txt",
@@ -50,13 +70,130 @@
       "value": 8,
       "status": "exact",
       "certificate": "matrices/M14_le_8.txt"
+    },
+    "M(23)": {
+      "upper_bound": 12,
+      "certificate": "matrices/M23_le_12.txt",
+      "comparison": "Lu–Ye Table 3 and Theorem 3.4 imply M(23) <= 13"
+    },
+    "M(21)": {
+      "upper_bound": 11,
+      "certificate": "experiments/paired-rows/seeds/M21_le_11.txt"
+    },
+    "M(26)": {
+      "upper_bound": 13,
+      "certificate": "experiments/paired-rows/seeds/M26_le_13.txt"
+    },
+    "M(15)": {
+      "value": 9,
+      "status": "exact",
+      "certificate": "matrices/M15_le_9.txt"
+    },
+    "M(16)": {
+      "value": 9,
+      "status": "exact",
+      "certificate": "matrices/M16_le_9.txt"
+    },
+    "M(17)": {
+      "value": 9,
+      "status": "exact",
+      "certificate": "matrices/M17_le_9.txt"
     }
   },
   "open": {
-    "E(9)": {
-      "status": "unresolved",
-      "question": "whether E(9) <= 15",
-      "consequence": "would settle D(8)=14 together with the existing 14-set certificate"
+    "E(10)": {
+      "status": "at least 18",
+      "question": "whether a 10x19 detecting sign matrix exists"
     }
+  },
+  "paired_rows": {
+    "comparison": "Lu–Ye Table 4 with beta(Q_n) <= Psi(Q_(n-1))",
+    "directory": "experiments/paired-rows",
+    "endpoints": [
+      {
+        "q": 17,
+        "n": 35,
+        "baseline_max_n": 34
+      },
+      {
+        "q": 18,
+        "n": 38,
+        "baseline_max_n": 36
+      },
+      {
+        "q": 19,
+        "n": 41,
+        "baseline_max_n": 38
+      },
+      {
+        "q": 20,
+        "n": 45,
+        "baseline_max_n": 41
+      },
+      {
+        "q": 21,
+        "n": 46,
+        "baseline_max_n": 43
+      },
+      {
+        "q": 22,
+        "n": 48,
+        "baseline_max_n": 46
+      },
+      {
+        "q": 23,
+        "n": 51,
+        "baseline_max_n": 49
+      },
+      {
+        "q": 25,
+        "n": 56,
+        "baseline_max_n": 55
+      },
+      {
+        "q": 26,
+        "n": 60,
+        "baseline_max_n": 58
+      },
+      {
+        "q": 27,
+        "n": 62,
+        "baseline_max_n": 61
+      },
+      {
+        "q": 29,
+        "n": 69,
+        "baseline_max_n": 68
+      },
+      {
+        "q": 33,
+        "n": 83,
+        "baseline_max_n": 82
+      },
+      {
+        "q": 34,
+        "n": 86,
+        "baseline_max_n": 84
+      },
+      {
+        "q": 35,
+        "n": 89,
+        "baseline_max_n": 86
+      },
+      {
+        "q": 36,
+        "n": 93,
+        "baseline_max_n": 89
+      }
+    ]
+  },
+  "finite_bounds": {
+    "table": "experiments/finite-bounds/bounds.csv",
+    "preprint": "preprint/main.tex",
+    "shifted_table4_gains": 41
+  },
+  "extremal": {
+    "E(9)": 15,
+    "D(8)": 14
   }
 }

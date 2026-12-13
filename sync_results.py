@@ -14,7 +14,14 @@ def load_results(path: Path):
         data = json.load(stream)
     root = path.parent
     certificates = [b["certificate"] for b in data["upper_bounds"]]
-    certificates.append(data["coin_weighing"]["M(14)"]["certificate"])
+    certificates.extend(data["beta"][key] for key in ("certificate_10x17", "certificate_10x18", "exclusion_9x16"))
+    certificates.extend(item["certificate"] for item in data["coin_weighing"].values())
+    paired = data["paired_rows"]
+    for bound in paired["endpoints"]:
+        n, q = bound["n"], bound["q"]
+        folder = paired["directory"] + "/certificates"
+        certificates.extend([f"{folder}/beta_Q{n}_le_{q}.txt", f"{folder}/M{n-1}_le_{q-1}.txt"])
+    certificates.extend(data["finite_bounds"][k] for k in ("table", "preprint"))
     missing = [p for p in certificates if not (root / p).is_file()]
     if missing:
         raise ValueError("missing certificate file(s): " + ", ".join(missing))
@@ -26,7 +33,7 @@ def render(data):
     values = ", ".join(map(str, exact))
     lines = [
         BEGIN,
-        f"As of **{data['as_of']}**. Exact β(Q_n) for n=1..15: "
+        f"As of **{data['as_of']}**. Exact β(Q_n) for n=1..{len(exact)}: "
         f"`[{values}]` (index n starts at 1).",
         "",
         "The following are certificate-backed upper bounds; each gives a "
@@ -44,13 +51,35 @@ def render(data):
             f"{bound['q'] + 1} |"
         )
     m14 = data["coin_weighing"]["M(14)"]
-    open_e9 = data["open"]["E(9)"]
+    m23 = data["coin_weighing"]["M(23)"]
+    finite = data["finite_bounds"]
+    binary = data["coin_weighing"]
+    paired = data["paired_rows"]
+    improved = {n for row in paired["endpoints"]
+                for n in range(row["baseline_max_n"] + 1, row["n"] + 1)}
+    extremal = data["extremal"]
     lines += [
         "",
         f"`M(14) = {m14['value']}` is exact; its certificate is "
         f"[`{m14['certificate']}`]({m14['certificate']}).",
         "",
-        f"`E(9)` remains **{open_e9['status']}**: {open_e9['question']}.",
+        f"[`M(23) <= {m23['upper_bound']}`]({m23['certificate']}) follows from a binary "
+        "projection of the Q₂₄ matrix. The direct check covers all 8,388,608 subset sums.",
+        "",
+        "The ternary lifts also certify " + " and ".join(
+            f"[`{name} <= {binary[name]['upper_bound']}`]({binary[name]['certificate']})"
+            for name in ("M(21)", "M(26)")) + ".",
+        "",
+        f"The [sign-only paired-row construction]({paired['directory']}/) improves the shifted "
+        f"Lu–Ye Table 4 comparison in **{len(improved)} dimensions** from Q{min(improved)} "
+        f"through Q{max(improved)}. The [coupled sign and ternary table]({finite['table']}) "
+        f"raises that count to **{finite['shifted_table4_gains']}** over the same range. See the [prior-art audit](preprint/NOVELTY.md).",
+        "",
+        f"The [9×16 exclusion]({data['beta']['exclusion_9x16']}) and "
+        f"[10×18 certificate]({data['beta']['certificate_10x18']}) give "
+        f"**E(9) = {extremal['E(9)']}** and **D(8) = {extremal['D(8)']}**. "
+        f"The weighing numbers [M(15)]({binary['M(15)']['certificate']}), "
+        f"[M(16)]({binary['M(16)']['certificate']}) and [M(17)]({binary['M(17)']['certificate']}) are all {binary['M(17)']['value']}.",
         END,
     ]
     return "\n".join(lines) + "\n"

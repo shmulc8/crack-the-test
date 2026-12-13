@@ -1,51 +1,32 @@
 # Search methods
 
-Research-grade code, published for reproducibility — expect rough edges. The
-certificates in `../matrices/` do not depend on any of this: they are verified
-by the standalone checkers in the repo root.
+Build the maintained Rust programs with `cargo build --release --locked`
+from the repository root. The search infers the height from the seed matrix.
+Use `--rows Q` for a random start. The exact parity test is shared with
+the verifier. The verifier also has a separate meet-in-the-middle count.
 
-## The engine: `sa.c`
+```sh
+target/release/search count matrices/beta_Q29_le_15.txt 29
+target/release/search extend 15 matrices/beta_Q15_le_9.txt 0 512
+target/release/search pair 15 matrices/beta_Q15_le_9.txt
+target/release/search circ 30 0 1 --g2-start 0 --g2-end 10
+```
 
-One C file, compiled per row count: `cc -O3 -DQ=<rows> -o sa_q<rows> sa.c`.
-Core primitive: exact ternary-kernel counting by meet-in-the-middle — enumerate
-all 3^(n/2) half-assignments, pack each half's q row-sums into 5-bit fields
-(offset so every field stays in [0,31]), radix-sort one side and merge. Modes:
+The `anneal` and `polish` modes take a width, time budget in seconds,
+seed matrix path, random seed and output path. Only `anneal` accepts
+`RAND` instead of a seed file. Earlier campaign scripts required private
+directories, a per-height executable and a weight cap. The current interface
+uses exact counts and rejects the obsolete weight-cap argument.
 
-- `anneal <n> <sec> <seed|RAND> <rng> <out> [wcap]` — simulated annealing on the
-  ±1 entries, objective = exact kernel count (optionally weight-capped for speed,
-  with exact re-certification of any claimed zero).
-- `count <file> <n>` — exact kernel count of a given matrix.
-- `extend <n> <file> ...` — one-pass scan of all 2^q candidate columns; columns
-  whose targets have no ternary preimage extend the matrix to n+1 with the
-  zero-kernel property intact.
-- `pair <n> <file>` — two-column extension scan (c1, c2, c1±c2 all preimage-free).
-- `polish`, `circ` — local repair and an exhaustive circulant-family search.
+## How the earlier witnesses were found
 
-## The pipeline that actually found the records
+Annealing produced a 15×29 sign matrix. Taking a 14×26 submatrix and
+checking its ternary kernel produced the width-26 witness. The campaign
+also tried deleting columns and scanning all replacements. The numerical
+upper bounds at 26 and 29 already follow from the literature. See the
+[comparison](../preprint/NOVELTY.md).
 
-1. **Anneal** at the target size. β(Q₂₉) ≤ 15 fell this way (`best29_a`).
-2. **Slice audit** (`sliceaudit.js`): take random row/column submatrices of a
-   solved matrix and exact-count them. β(Q₂₆) ≤ 14 was a raw 14×26 slice of a
-   solved 15×29 — cost: one evaluation.
-3. **Slice + extend** (`hunt.sh`, `process_base.py`): industrialize step 2 —
-   slice many children (e.g. 13×23), then `extend`-scan each for one more
-   column. β(Q₂₄) ≤ 13 came from two independent 13×23 slices that extend by
-   the same column.
-4. **Sibling pipeline** (`pairhunt2.sh`): delete one column of a solved matrix,
-   `extend`-scan the base to materialize *sibling* solutions, and scan those for
-   a further extension. This surfaced the observation that one column-deleted
-   15×28 of `best29_a` is universally extendable — all 2^15 columns work.
-5. **Verification discipline**: every claimed record is re-counted by two
-   independently written implementations (`survivors.js` here; `../verify.c` /
-   `../verify.js` are clean-room versions of the same check).
-
-The shell/JavaScript pipeline files are retained as historical orchestration.
-They require campaign matrices and compiled per-row counters that are not
-distributed here; they are not standalone reproduction recipes. `gen_all.sh`
-can rebuild the n ≤ 29 demo set when those inputs are supplied, but the q = 16,
-n = 30 engine is not part of this repository.
-
-## Lower-bound side: `cegar2.py`
+## Historical SAT experiment
 
 Counterexample-guided search over the same matrix space with an incremental SAT
 solver (CaDiCaL via PySAT): propose a matrix, find a kernel vector, ban it for
@@ -54,8 +35,7 @@ bound tight at that size). Symmetry breaking: first row/column fixed, double-lex
 ordering. State (the ban list) persists across restarts.
 
 **This approach did not settle β(Q₁₄); exhaustive enumeration did** (see
-[`../enumerate/`](../enumerate/)). The CEGAR route is kept here because the way
-it failed is informative. The figures below are contemporaneous campaign notes;
+[`../enumerate/`](../enumerate/)). The CEGAR experiment is documented here because its failure was informative. The figures below are contemporaneous campaign notes;
 the large raw logs are not included and these timings are not proof evidence:
 
 - **It never closed even 7×11**, the smallest negative ladder instance tested, after

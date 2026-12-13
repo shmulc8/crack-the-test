@@ -284,7 +284,7 @@ def summarize(
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("binary", type=Path, help="compiled enumerate/enum binary")
+    parser.add_argument("binary", type=Path, help="compiled Rust enumerate/enum-rust binary")
     parser.add_argument("q", type=int)
     parser.add_argument("n", type=int)
     parser.add_argument("--frontier-depth", type=int, default=6)

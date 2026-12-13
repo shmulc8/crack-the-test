@@ -2,8 +2,8 @@
 """Derive the q=9 O(q,Z) pivot-canonical control prefix from the 9x15 certificate.
 
 Unlike q9_positive_control.py (which canonicalizes under the row-0 stabilizer),
-this reduces under the full signed row group enum.c --pivots quotients by:
-first move reference row PIVOT_ROW into row 0 via enum.c's pivottab, then XOR
+this reduces under the full signed row group enum.rs --pivots quotients by:
+first move reference row PIVOT_ROW into row 0 via enum.rs's pivot table, then XOR
 translate to contain 0, then permute the lower rows. The resulting prefix is the
 orbit minimum, so enum --pivots accepts it at every depth; the baseline-canonical
 prefix is (correctly) rejected under this larger group.
@@ -45,7 +45,7 @@ def read_types(path: Path) -> list[int]:
 
 
 def pivot(value: int, reference: int) -> int:
-    """enum.c pivottab[reference]: move row `reference` into the row-0 slot."""
+    """Rust pivot map: move row `reference` into the row-0 slot."""
     if reference == 0:
         return value
     reference_bit = reference - 1

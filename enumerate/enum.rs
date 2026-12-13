@@ -1,15 +1,15 @@
 //! Independent safe-Rust exhaustive enumerator for detecting matrices.
 //!
 //! This implementation follows ENUMERATION_PROOF.md rather than wrapping or
-//! calling enum.c. It intentionally uses Rust-owned storage and checked CLI
-//! parsing, while preserving the same mathematical search and split convention
-//! so complete node vectors can be compared between implementations.
+//! independent of the historical C implementation. It intentionally uses
+//! Rust-owned storage and checked CLI parsing, while preserving the same
+//! mathematical search and split convention.
 
 use std::env;
 use std::process::ExitCode;
 use std::time::Instant;
 
-const MAX_Q: usize = 8;
+const MAX_Q: usize = 9;
 const MAX_N: usize = 20;
 const MAX_TYPES: usize = 1 << (MAX_Q - 1);
 const TABLE_BITS: u32 = 17;
@@ -18,7 +18,16 @@ const TABLE_MASK: usize = TABLE_SIZE - 1;
 const HASH_MULTIPLIER: u64 = 0x9E37_79B9_7F4A_7C15;
 const BIAS: u64 = 64;
 
-#[derive(Clone, Copy)]
+#[inline]
+fn field_bits(q: usize) -> usize {
+    if q == 9 {
+        7
+    } else {
+        8
+    }
+}
+
+#[derive(Clone)]
 struct Config {
     q: usize,
     n: usize,
@@ -28,6 +37,8 @@ struct Config {
     canon_depth: usize,
     max_solutions: u64,
     use_pivots: bool,
+    forced_prefix: Vec<u8>,
+    dump_depth: Option<usize>,
 }
 
 impl Config {
@@ -51,6 +62,8 @@ impl Config {
             canon_depth: n.min(8),
             max_solutions: 3,
             use_pivots: false,
+            forced_prefix: Vec::new(),
+            dump_depth: None,
         };
 
         let mut index = 3;
@@ -65,6 +78,26 @@ impl Config {
                 "--no-pivots" => {
                     config.use_pivots = false;
                     index += 1;
+                    continue;
+                }
+                "--prefix" => {
+                    let value = arguments
+                        .get(index + 1)
+                        .ok_or_else(|| format!("missing value for {flag}"))?;
+                    let parsed = value
+                        .split(',')
+                        .map(|item| parse_u64(flag, item).map(|x| x as u8))
+                        .collect::<Result<Vec<_>, _>>()?;
+                    config.forced_prefix = parsed;
+                    index += 2;
+                    continue;
+                }
+                "--dumpdepth" => {
+                    let value = arguments
+                        .get(index + 1)
+                        .ok_or_else(|| format!("missing value for {flag}"))?;
+                    config.dump_depth = Some(parse_usize(flag, value)?);
+                    index += 2;
                     continue;
                 }
                 _ => {}
@@ -94,8 +127,26 @@ impl Config {
         if !(2..=MAX_Q).contains(&config.q) || !(2..=MAX_N).contains(&config.n) {
             return Err(format!("require 2<=q<={MAX_Q} and 2<=n<={MAX_N}"));
         }
+        if config.forced_prefix.len() > config.n
+            || (config.forced_prefix.first().is_some()
+                && config.forced_prefix.first().copied() != Some(0))
+            || config.forced_prefix.windows(2).any(|w| w[0] >= w[1])
+            || config
+                .forced_prefix
+                .iter()
+                .any(|&x| x as usize >= (1 << (config.q - 1)))
+        {
+            return Err("prefix must be increasing, start at 0, and contain valid types".into());
+        }
         if config.split == 0 || config.part >= config.split {
             return Err("partition must satisfy --split >= 1 and 0 <= --part < --split".into());
+        }
+        if let Some(depth) = config.dump_depth {
+            if depth == 0 || depth >= config.n || config.split != 1 {
+                return Err(
+                    "require 1<=dumpdepth<n and no split partition while dumping a frontier".into(),
+                );
+            }
         }
         if config.max_solutions == 0
             || config.split_depth == 0
@@ -103,8 +154,7 @@ impl Config {
             || config.canon_depth > config.n
         {
             return Err(
-                "require maxsol>=1, splitdepth>=1 (and <n when split), and 0<=canondepth<=n"
-                    .into(),
+                "require maxsol>=1, splitdepth>=1 (and <n when split), and 0<=canondepth<=n".into(),
             );
         }
         Ok(config)
@@ -210,7 +260,7 @@ impl Search {
         for (type_id, delta) in deltas.iter_mut().enumerate().take(type_count) {
             let mut packed = 1i64;
             for row in 1..config.q {
-                let component = 1i64 << (8 * row);
+                let component = 1i64 << (field_bits(config.q) * row);
                 packed += if type_id & (1 << (row - 1)) == 0 {
                     component
                 } else {
@@ -250,7 +300,7 @@ impl Search {
     fn run(&mut self) -> Result<(), String> {
         let mut zero = 0u64;
         for row in 0..self.config.q {
-            zero += BIAS << (8 * row);
+            zero += BIAS << (field_bits(self.config.q) * row);
         }
         self.sums[0] = zero;
         self.sums[1] = zero.wrapping_add_signed(self.deltas[0]);
@@ -269,6 +319,18 @@ impl Search {
         self.nodes[depth] = self.nodes[depth]
             .checked_add(1)
             .ok_or_else(|| format!("node counter overflow at depth {depth}"))?;
+
+        if self.config.dump_depth == Some(depth) {
+            print!("FRONTIER ");
+            for (index, &type_id) in self.prefix[..depth].iter().enumerate() {
+                if index != 0 {
+                    print!(",");
+                }
+                print!("{type_id}");
+            }
+            println!();
+            return Ok(false);
+        }
 
         if depth == self.config.n {
             self.solutions = self
@@ -318,6 +380,11 @@ impl Search {
                 break;
             }
             let type_id = live[index];
+            if depth < self.config.forced_prefix.len()
+                && type_id != self.config.forced_prefix[depth]
+            {
+                continue;
+            }
             if depth == self.config.split_depth && self.config.split > 1 {
                 let owner = self.split_counter % self.config.split;
                 self.split_counter = self
@@ -361,12 +428,7 @@ impl Search {
 }
 
 fn permutation_maps(bit_count: usize, type_count: usize) -> Vec<u8> {
-    fn visit(
-        position: usize,
-        permutation: &mut [usize],
-        type_count: usize,
-        output: &mut Vec<u8>,
-    ) {
+    fn visit(position: usize, permutation: &mut [usize], type_count: usize, output: &mut Vec<u8>) {
         if position == permutation.len() {
             let mut map = vec![0u8; type_count];
             for (type_id, image) in map.iter_mut().enumerate() {
@@ -399,7 +461,8 @@ fn permutation_maps(bit_count: usize, type_count: usize) -> Vec<u8> {
 /// Pivot `R` re-selects row `R` as the normalized reference row: the returned
 /// table maps each type (a normalized column with row 0 pinned to +1) to its
 /// image after moving row `R` into the row-0 slot. Pivot 0 is the identity, so
-/// the `q` maps together are exactly what enum.c's `pivottab` applies. Each map
+/// the `q` maps together implement the same row-pivot action as the historical
+/// C implementation. Each map
 /// is an invertible affine map over GF(2), hence a permutation of the type set,
 /// and preserves detectingness, so widening `canonical_prefix` to loop over
 /// them only strengthens pruning. See ENUMERATION_PROOF.md section 4.
@@ -459,7 +522,11 @@ fn canonical_prefix(
     let mut pivoted = [0u8; MAX_N];
     let mut skipped = 0u64;
 
-    let pivot_count = if use_pivots { pivot_table.len() / type_count } else { 1 };
+    let pivot_count = if use_pivots {
+        pivot_table.len() / type_count
+    } else {
+        1
+    };
     for pivot in pivot_table.chunks_exact(type_count).take(pivot_count) {
         for (index, &type_id) in prefix.iter().enumerate() {
             pivoted[index] = pivot[type_id as usize];
@@ -509,7 +576,7 @@ fn canonical_prefix(
 
 fn execute() -> Result<(), String> {
     let config = Config::parse()?;
-    let mut search = Search::new(config)?;
+    let mut search = Search::new(config.clone())?;
     println!(
         "rust q={} n={}: {} types, {} perms, split {}/{} (depth {}), canon<={}{}",
         config.q,
@@ -542,7 +609,10 @@ fn execute() -> Result<(), String> {
     );
     println!("solutions found: {}", search.solutions);
     if search.solutions == 0 && config.split == 1 {
-        println!("*** NO {}x{} DETECTING MATRIX EXISTS ***", config.q, config.n);
+        println!(
+            "*** NO {}x{} DETECTING MATRIX EXISTS ***",
+            config.q, config.n
+        );
     } else if search.solutions == 0 {
         println!(
             "*** no solutions in {}x{} partition {}/{} ***",
@@ -576,8 +646,14 @@ mod tests {
     fn canonicalization_accepts_the_orbit_minimum() {
         let maps = permutation_maps(3, 8);
         let pivots = pivot_maps(4, 8);
-        assert_eq!(canonical_prefix(&[0, 1, 2, 4], &maps, &pivots, 8, false).0, true);
-        assert_eq!(canonical_prefix(&[0, 1, 2, 6], &maps, &pivots, 8, false).0, false);
+        assert_eq!(
+            canonical_prefix(&[0, 1, 2, 4], &maps, &pivots, 8, false).0,
+            true
+        );
+        assert_eq!(
+            canonical_prefix(&[0, 1, 2, 6], &maps, &pivots, 8, false).0,
+            false
+        );
     }
 
     #[test]
@@ -594,7 +670,10 @@ mod tests {
                     seen[image as usize] = true;
                 }
                 if pivot == 0 {
-                    assert!(map.iter().enumerate().all(|(i, &image)| image as usize == i));
+                    assert!(map
+                        .iter()
+                        .enumerate()
+                        .all(|(i, &image)| image as usize == i));
                 }
             }
         }
@@ -611,7 +690,10 @@ mod tests {
                 let baseline = canonical_prefix(&prefix, &maps, &pivots, 16, false).0;
                 let pivoted = canonical_prefix(&prefix, &maps, &pivots, 16, true).0;
                 if pivoted {
-                    assert!(baseline, "pivots accepted {prefix:?} but baseline rejected it");
+                    assert!(
+                        baseline,
+                        "pivots accepted {prefix:?} but baseline rejected it"
+                    );
                 }
             }
         }

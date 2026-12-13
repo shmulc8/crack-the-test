@@ -15,7 +15,7 @@ exists exactly when n coordinates can be resolved by q queries, so
 
 > β(Qₙ) = min { q : a q×n detecting matrix exists }.
 
-`enum.c` decides existence exhaustively. Results:
+`enum.rs` decides existence exhaustively. Results:
 
 | instance | verdict | time |
 |---|---|---|
@@ -86,12 +86,12 @@ The technique is classical; the new value of a(14) is the result.
 
 ```sh
 ./ladder.sh                       # n=4..13 ladder controls, plus 8x14
-cc -O3 -o enum enum.c
-./enum 7 11 --maxsol 1            # ~2 s   -> no matrix exists
-./enum 8 13 --maxsol 1            # instant -> matrix exists
+rustc --edition=2021 -C opt-level=3 -C target-cpu=native -o enum-rust enum.rs
+./enum-rust 7 11 --maxsol 1        # ~2 s   -> no matrix exists
+./enum-rust 8 13 --maxsol 1        # instant -> matrix exists
 # 8x14, split across 10 cores (~10 min):
 for p in $(seq 0 9); do
-  ./enum 8 14 --maxsol 1 --split 10 --part $p --splitdepth 6 --canondepth 8 &
+  ./enum-rust 8 14 --maxsol 1 --split 10 --part $p --splitdepth 6 --canondepth 8 &
 done; wait
 ```
 
@@ -112,16 +112,15 @@ and SHA-256 hashes. Fast differential controls against a deliberately simple
 Python enumerator are available separately:
 
 ```sh
-cc -O2 -Wall -Wextra -Wpedantic -o enum enum.c
-python3 reference_check.py ./enum
-# Or run the same comparisons under AddressSanitizer and UBSan too:
+rustc --edition=2021 -C opt-level=3 -o enum-rust enum.rs
+python3 reference_check.py ./enum-rust
+# Or include the Rust unit tests as well:
 ./audit_controls.sh
 ```
 
 ### Independent safe-Rust implementation
 
-[`enum.rs`](enum.rs) implements the same proved search in safe Rust without
-calling or wrapping `enum.c`. It uses Rust-owned fixed hash tables, checked
+[`enum.rs`](enum.rs) implements the proved search in safe Rust. It uses Rust-owned fixed hash tables, checked
 argument and counter handling, and separately implemented permutation and
 canonicalization code. Compile and run all fast controls with:
 
@@ -131,25 +130,25 @@ canonicalization code. Compile and run all fast controls with:
 
 That command matches complete raw solution sets against the direct Python
 enumerator, matches independently computed canonical representatives and split
-unions, reproduces the full known-value ladder, and compares a complete C/Rust
-node vector. Reproduce the decisive ten-part run and preserve its evidence with:
+unions, and reproduces the full known-value ladder. Reproduce the decisive
+ten-part run and preserve its evidence with:
 
 ```sh
-./run_8x14_rust_audit.sh rust-audit-8x14-YYYYMMDD
+./run_8x14_audit.sh rust-audit-8x14-YYYYMMDD
 ```
 
 On the same arm64 Mac and workload, the recorded Rust rerun averaged 358.93
 seconds per partition versus 365.10 seconds for C. Every one of the ten full
 node vectors matched exactly; both implementations found zero solutions.
 
-## Reproducible outlook for 9×16
+## Earlier frontier experiment for 9×16
 
-Compile the portable C enumerator and run the known-positive q = 9 control:
+Compile the Rust enumerator and run the known-positive q = 9 control:
 
 ```sh
-cc -O2 -Wall -Wextra -Wpedantic -o enum enum.c
+rustc --edition=2021 -C opt-level=3 -o enum-rust enum.rs
 python3 q9_positive_control.py ../matrices/beta_Q15_le_9.txt
-./enum 9 15 --maxsol 1 --report 99999 \
+./enum-rust 9 15 --maxsol 1 --report 99999 \
   --prefix 0,3,12,23,45,84,99,120,127,153,174,180,197,214,218
 ```
 
@@ -162,10 +161,15 @@ prefix checks without pretending to enumerate the complete 9×15 space.
 For a deterministic uniform sample of the 9×16 depth-six frontier:
 
 ```sh
-python3 frontier_run.py ./enum 9 16 \
+python3 frontier_run.py ./enum-rust 9 16 \
   --frontier-depth 6 --sample 24 --seed 20260811 --workers 10 \
-  --source enum.c --output /absolute/path/to/q9-sample-YYYYMMDD
+  --source enum.rs --output /absolute/path/to/q9-sample-YYYYMMDD
 ```
+
+The Rust CLI supports the driver's `--dumpdepth D` option and emits one
+`FRONTIER t0,t1,...` line per canonical prefix followed by its ordinary node
+vector. Forced prefixes are supplied with `--prefix 0,t1,...`; both options
+are validated and cannot be combined with a split partition when dumping.
 
 The output directory must not already exist. It contains the frontier log,
 selected prefixes, one complete log per unit, a source/binary manifest,

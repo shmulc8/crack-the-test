@@ -1,0 +1,62 @@
+[package]
+name = "hypercube-detectors"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "MIT"
+default-run = "verify"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[[bin]]
+name = "verify"
+path = "verify.rs"
+
+[[bin]]
+name = "search"
+path = "search/sa.rs"
+
+[[bin]]
+name = "enumerate"
+path = "enumerate/enum.rs"
+
+[[bin]]
+name = "crossvalidate"
+path = "enumerate/crossvalidate/crossvalidate.rs"
+
+[[bin]]
+name = "q16"
+path = "experiments/q16/all.rs"
+
+[[bin]]
+name = "frames"
+path = "experiments/q16/frames.rs"
+
+[[bin]]
+name = "holes"
+path = "experiments/row-pairs/holes.rs"
+
+[[bin]]
+name = "ternary-search"
+path = "experiments/finite-bounds/search_ternary.rs"
+
+[[bin]]
+name = "catalogue"
+path = "experiments/q18/catalogue.rs"
+
+[[bin]]
+name = "alternate"
+path = "experiments/q18/alternate.rs"
+
+[[bin]]
+name = "pair18"
+path = "experiments/q18/pair18.rs"
+
+[[bin]]
+name = "lift18"
+path = "experiments/q18/lift18.rs"
+
+[[bin]]
+name = "repair18"
+path = "experiments/q18/repair.rs"

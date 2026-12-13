@@ -1,11 +1,63 @@
 # The metric dimension of hypercubes: exact values and explicit certificates
 
-Two kinds of result on the metric dimension β(Q_n) of the hypercube: explicit,
-machine-checkable matrices for the upper bounds, and reproducible exhaustive
-search code plus the recorded partition totals for the lower bound.
+**β(Q₁₆) = β(Q₁₇) = β(Q₁₈) = 10.** The [computer-assisted proof](experiments/q16/paper/main.pdf)
+excludes every nine-row sign detector at width sixteen. The
+[replay package](experiments/q16/) includes the Walsh reduction, partition
+records, a Rust replay engine and direct checks of the
+upper bounds. This also gives **D(8) = 14** and **M(15) = M(16) = M(17) = 9**.
 
-Journal-style manuscript: [`paper/main.pdf`](paper/main.pdf) (source in [`paper/main.tex`](paper/main.tex)). Reproduction and
-archival checklist: [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
+Explore the [interactive comparison](experiments/q16/cube-collisions.html).
+[Four edits across three questions](experiments/q18/four-changes.html) took
+a strategy with 64 ties to a [10×18 detector](matrices/beta_Q18_le_10.txt).
+The [search and verification](experiments/q18/) also give **T(5) = 11**
+with 30 equivalence classes. The next open case here is 10 ≤ β(Q₁₉) ≤ 11.
+
+The [Lean checks](experiments/q16/lean/) cover both the Q₁₈ and M(17) certificates,
+algebraic reductions and one complete exclusion branch. The full exclusion relies on enumeration in Rust.
+
+[Collision bounds for detecting sign matrices and the metric dimension of hypercubes](preprint/main.pdf)
+is a separate preprint on lower bounds and ternary constructions. See the [source, checks and prior-art comparison](preprint/).
+
+The [earlier manuscript](paper/main.pdf) is retained for historical comparison.
+Its citation and novelty issues are discussed in the [literature audit](preprint/NOVELTY.md).
+Use the current results below and the [reproducibility guide](REPRODUCIBILITY.md).
+
+## What did we check exhaustively?
+
+There are two separate questions.
+
+**Can ten sheets work for 18 true-or-false questions?** Pick the
+[ten sheets](matrices/beta_Q18_le_10.txt) we found. For each of the
+262,144 possible answer keys, write down the ten scores in order.
+Every list is different. A single successful choice of sheets suffices.
+
+**Could nine sheets work?** If so, fix the last two correct answers.
+They now contribute a known number of points to each sheet. Subtract
+those points to get nine sheets that work for 16 questions. So we
+only need to exclude nine sheets on 16 questions.
+
+The search covers every such set of sheets, grouping equivalent choices
+together. For example, swapping the names of two questions everywhere
+cannot create or resolve a tie. Flipping all answers on a sheet replaces
+a score of s by 16−s, which carries the same information.
+
+Choose the pair of sheets that agree most after allowing this flip.
+They disagree in d positions, where d is between 0 and 8. To see why
+the pair helps, suppose d = 3. On the 13 questions where they agree,
+let the number of correct guesses be A. On the remaining three,
+suppose the first gets B right. Then the scores are A+B and A+3−B.
+Adding them gives 2A+3. That tells us A, and now we can recover B.
+The two scores separate the questions into two blocks.
+
+For d up to 6, the program lists all ways the other seven sheets can
+look on the agreement block, up to symmetry, discarding any layout that
+already ties there. It tests whether the other block can complete any
+survivor. For d = 7 or 8 the rows must be almost balanced against one
+another. The Walsh calculation gives just three possible starting
+patterns of five rows, and the program checks their extensions.
+[The case counts, proof and replay commands](experiments/q16/) explain
+how coverage is checked. Every nine-sheet choice leaves at least 16
+pairs tied on the 16-question quiz.
 
 ## 1. Exact values: β(Q₁₄) = β(Q₁₅) = 9
 
@@ -57,27 +109,34 @@ The code-level exhaustiveness argument is written out in
 [`enumerate/ENUMERATION_PROOF.md`](enumerate/ENUMERATION_PROOF.md), including
 the proof obligations for every pruning rule and the ten-way split. A separate
 small Python enumerator checks complete solution sets, symmetry representatives,
-and partition unions on tractable instances without reusing the C search.
-The full 8×14 computation has also been reproduced by a standalone safe-Rust
-implementation whose ten complete node vectors match the C implementation
-exactly and whose runtime is comparable.
+and partition unions on tractable instances directly.
+In the earlier 8×14 audit, all ten complete node vectors matched across
+the original C and Rust implementations. The maintained enumerator is Rust.
 
 ## 2. Explicit upper-bound certificates
 
 <!-- CURRENT_RESULTS:BEGIN -->
-As of **2026-12-13**. Exact β(Q_n) for n=1..15: `[1, 2, 3, 4, 4, 5, 6, 6, 7, 7, 8, 8, 8, 9, 9]` (index n starts at 1).
+As of **2026-12-13**. Exact β(Q_n) for n=1..18: `[1, 2, 3, 4, 4, 5, 6, 6, 7, 7, 8, 8, 8, 9, 9, 10, 10, 10]` (index n starts at 1).
 
 The following are certificate-backed upper bounds; each gives a strategy using q fixed landmark queries and one deduced final submission (q+1 attempts). Their optimality is not established:
 
 | n | bound from the cited literature | certified statement | certificate | guaranteed attempts |
 |---:|---|---|---|---:|
+| 22 | 13 (Cáceres et al. and Lu–Ye) | `beta(Q_22) <= 12` | [`experiments/paired-rows/seeds/beta_Q22_le_12.txt`](experiments/paired-rows/seeds/beta_Q22_le_12.txt) | 13 |
 | 24 | 14 (Hertz 2020; Lu–Ye 2022) | `beta(Q_24) <= 13` | [`matrices/beta_Q24_le_13.txt`](matrices/beta_Q24_le_13.txt) | 14 |
 | 26 | 14 (Cáceres et al. and Lu–Ye) | `beta(Q_26) <= 14` | [`matrices/beta_Q26_le_14.txt`](matrices/beta_Q26_le_14.txt) | 15 |
+| 27 | 15 (Cáceres et al. and Lu–Ye) | `beta(Q_27) <= 14` | [`experiments/paired-rows/seeds/beta_Q27_le_14.txt`](experiments/paired-rows/seeds/beta_Q27_le_14.txt) | 15 |
 | 29 | 15 (Cáceres et al. and Lu–Ye) | `beta(Q_29) <= 15` | [`matrices/beta_Q29_le_15.txt`](matrices/beta_Q29_le_15.txt) | 16 |
 
 `M(14) = 8` is exact; its certificate is [`matrices/M14_le_8.txt`](matrices/M14_le_8.txt).
 
-`E(9)` remains **unresolved**: whether E(9) <= 15.
+[`M(23) <= 12`](matrices/M23_le_12.txt) follows from a binary projection of the Q₂₄ matrix. The direct check covers all 8,388,608 subset sums.
+
+The ternary lifts also certify [`M(21) <= 11`](experiments/paired-rows/seeds/M21_le_11.txt) and [`M(26) <= 13`](experiments/paired-rows/seeds/M26_le_13.txt).
+
+The [sign-only paired-row construction](experiments/paired-rows/) improves the shifted Lu–Ye Table 4 comparison in **30 dimensions** from Q35 through Q93. The [coupled sign and ternary table](experiments/finite-bounds/bounds.csv) raises that count to **41** over the same range. See the [prior-art audit](preprint/NOVELTY.md).
+
+The [9×16 exclusion](experiments/q16/README.md) and [10×18 certificate](matrices/beta_Q18_le_10.txt) give **E(9) = 15** and **D(8) = 14**. The weighing numbers [M(15)](matrices/M15_le_9.txt), [M(16)](matrices/M16_le_9.txt) and [M(17)](matrices/M17_le_9.txt) are all 9.
 <!-- CURRENT_RESULTS:END -->
 
 [Cáceres et al., Theorem 4.1](https://arxiv.org/pdf/math/0507527#page=4),
@@ -89,6 +148,17 @@ bounds that already follow from the literature. Lu–Ye also explicitly note β(
 In riddle form, a score-only true/false test with 24, 26 or 29 questions
 can be guaranteed perfect in at most 14, 15 or 16 attempts, respectively.
 [Interactive demo](https://crack-the-test.netlify.app).
+
+## 3. Finite bounds through Q₁₀₂₅
+
+The [two-sided table](experiments/finite-bounds/bounds.csv) gives lower and
+upper bounds for every dimension from 16 to 1025. For example,
+11 ≤ β(Q₂₄) ≤ 13, 13 ≤ β(Q₂₉) ≤ 15 and 30 ≤ β(Q₉₃) ≤ 36.
+The [proof, generator and checks](experiments/finite-bounds/README.md)
+use a finite Fourier sum to exclude row counts and optimize the split in
+the paired-row construction. For dimensions 16 through 19 the lower
+bound comes from the [9×16 exclusion](experiments/q16/). The product
+Fourier test first excludes nine rows at dimension 20.
 
 ## Why a sign matrix is a certificate
 
@@ -102,8 +172,8 @@ If x ≠ y have equal distance to every vᵢ, then z = x − y is a nonzero vect
 {−1,0,1}ⁿ with Wz = 0 — contradiction. ∎
 
 Call such a W a **detecting matrix**. The lemma runs both ways: an upper bound is
-certified by exhibiting one, while a *lower* bound requires an exhaustive
-nonexistence computation. Hence β(Q_n) = min { q : a q×n detecting matrix
+certified by exhibiting one, while a *lower* bound requires proving
+that no such matrix exists at a smaller height. Hence β(Q_n) = min { q : a q×n detecting matrix
 exists }, which is exactly what [`enumerate/`](enumerate/) decides.
 
 ## Verify it yourself
@@ -112,25 +182,22 @@ Current result metadata lives in [`results.json`](results.json). Run
 `python3 sync_results.py --check` to check the summary above, or `--write`
 after updating the metadata. The certificate checks below verify the mathematics.
 
-Every upper-bound certificate in `matrices/` reduces to one finite check — the
-matrix has no nonzero ternary kernel vector — done exhaustively by
-meet-in-the-middle over all 3ⁿ candidates (the largest half has 3¹⁵ ≈ 14.3M
-assignments for the 29-column certificate). Two
-independent implementations, seconds each:
+The search and verification programs build together with Cargo. The verifier
+accepts either sign matrices or binary weighings. It solves parity equations
+for possible supports and signs, then checks integer equalities. The optional
+`--count` mode cross-checks small instances by meet-in-the-middle enumeration.
 
 ```sh
-# JavaScript (bun or node >= 18)
-bun verify.js matrices/beta_Q24_le_13.txt
-
-# C
-cc -O2 -o verify verify.c
-./verify matrices/beta_Q24_le_13.txt
+cargo build --release --locked
+target/release/verify matrices/beta_Q17_le_10.txt
+target/release/verify matrices/M16_le_9.txt
+target/release/verify --count matrices/beta_Q24_le_13.txt
+./test.sh
 ```
 
-Expected output ends with `VALID certificate: beta(Q_n) <= q`.
-`./test.sh` runs both implementations on all four sign matrices, checks the
-M(14) weighing certificate, and requires both kinds of deliberately broken
-certificate plus an empty matrix to be rejected.
+The suite checks the certificates, positive and negative controls, and proof
+records. Set `CHECK_RUST=1` to include the extra enumeration controls.
+See [reproduction](REPRODUCIBILITY.md) for fresh exhaustive runs.
 
 For the lower bound, `enumerate/ladder.sh` checks the negative and positive
 ladder instances for n = 4…13 and then settles 8×14. The 9×15 certificate
@@ -144,7 +211,7 @@ Normalising row 0 to all +1 makes every column one of 2^(q−1) types and turns
 n-subsets with Read–Faradžev orderly generation then settles existence outright.
 Details in [`enumerate/README.md`](enumerate/README.md).
 
-**The upper bounds** came from simulated annealing over ±1 sign matrices, scored
+**The original sign matrices for Q₂₄, Q₂₆ and Q₂₉** came from simulated annealing over ±1 sign matrices, scored
 by exact ternary-kernel size (millions of candidates over ~10 CPU-days). The
 15×29 fell to annealing directly. The other two came from a cheaper trick —
 deleting columns preserves detection, while row/column slices must be checked
@@ -154,19 +221,25 @@ industrializing that observation, slicing many 13×23 children and scanning all
 2¹³ candidate extension columns for each; two independent slices extended by the
 same column. Deleting any column of a valid certificate keeps it valid, so the
 15×29 also witnesses β(Q₂₇), β(Q₂₈) ≤ 15, the 14×26 gives β(Q₂₅) ≤ 14, and the
-13×24 gives β(Q₂₃) ≤ 13 — matching (not beating) the published values there.
+13×24 gives β(Q₂₃) ≤ 13. A separate [ternary construction](experiments/finite-bounds/)
+now gives β(Q₂₇) ≤ 14 and β(Q₂₂) ≤ 12.
+
+The larger matrices use a different method. Subtracting two rows in each
+pair isolates a smaller detecting matrix and an identity block. Parity forces
+the coefficients of the identity block to vanish. See the
+[proof and reproduction commands](experiments/paired-rows/README.md).
 
 ## Search code
 
 - [`experiments/entropy-reduction/`](experiments/entropy-reduction/) — experimental exact-entropy and row-reduction search with a separate certificate checker. It has checked nonexistence proofs through 6×9; its bounded 7×11 and 8×14 runs remain inconclusive.
 - [`enumerate/`](enumerate/) — the exhaustive enumerator behind β(Q₁₄) = 9.
-  It includes separate C and safe-Rust implementations plus a direct Python
-  small-instance reference checker.
+  It includes a safe Rust implementation and a direct Python reference
+  check of small instances.
 - [`search/`](search/) — the annealer and extension pipelines behind the upper
   bounds, plus a methods write-up in [`search/METHODS.md`](search/METHODS.md)
   that includes what did *not* work on the lower-bound side.
 
-The certificates stand on their own: verification never touches the search code.
+The saved matrices can be checked without rerunning their discovery searches.
 
 ## References
 

@@ -28,3 +28,14 @@ tmp-*/
 
 /experiments/entropy-reduction/results/tests-linear.log
 /experiments/entropy-reduction/results/check-linear.log
+
+# Cargo and earlier local research artifacts
+/target/
+/tmp/
+/enumerate/enum_opt
+/paper/arxiv_submission.tar.gz
+/paper/optlett_submission.zip
+
+# Lean local build products
+*.olean
+*.ilean

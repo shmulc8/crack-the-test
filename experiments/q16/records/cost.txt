@@ -1,0 +1,3 @@
+frames=3 sixth=41 rows=41883 pairs=8531804 triples=467587134
+best=544 equal=42 max_shortest_support=10
+witness 65535 15555 17115 19755 45611 55104 26509 24087 1646

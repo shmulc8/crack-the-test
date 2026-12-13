@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Differential checks for enum.c using deliberately simple Python code.
+"""Differential checks for enum.rs using deliberately simple Python code.
 
 This is not a second 8x14 enumerator. It exhausts small instances directly
 with itertools.combinations and tuple-valued subset sums, then compares the
-complete solution sets with enum.c both with and without canonical pruning.
+complete solution sets with enum.rs both with and without canonical pruning.
 It also checks that split runs are disjoint and their union is complete.
 """
 
@@ -72,7 +72,7 @@ def pivot_transforms(q: int) -> list[list[int]]:
     A type encodes a length-q +/-1 column with row 0 pinned to +1. Applying a
     row permutation and row sign-flips, then renormalizing each column so row 0
     is +1 again, maps the type set to itself. This is the full group that
-    enum.c's --pivots quotients by (the baseline canonical_form above only uses
+    enum.rs's --pivots quotients by (the baseline canonical_form above only uses
     the row-0 stabilizer: translations and S_{q-1}). Each transform is a table
     mapping type_id -> type_id; duplicates are collapsed.
     """

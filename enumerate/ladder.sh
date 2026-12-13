@@ -4,9 +4,9 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 tmp_dir=$(mktemp -d "${TMPDIR:-/tmp}/crack-ladder.XXXXXX")
-enum_bin="$tmp_dir/enum"
+enum_bin="$tmp_dir/enum-rust"
 trap 'rm -f "$enum_bin" "$tmp_dir"/part-*.log; rmdir "$tmp_dir" 2>/dev/null || true' EXIT HUP INT TERM
-cc -O3 -o "$enum_bin" enum.c
+rustc --edition=2021 -C opt-level=3 -C target-cpu=native -C panic=abort -o "$enum_bin" enum.rs
 
 say() { printf '%-8s %-28s %s\n' "$1" "$2" "$3"; }
 check() {  # q n expect

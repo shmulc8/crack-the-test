@@ -1,0 +1,6 @@
+base15a
+rows=16384 nonempty=16384 singles=914923 pairs=87765 triangles=3562 detectors=0
+base15b
+rows=16384 nonempty=16384 singles=669488 pairs=114762 triangles=7236 detectors=0
+base15c
+rows=16384 nonempty=16384 singles=690094 pairs=180732 triangles=11265 detectors=0

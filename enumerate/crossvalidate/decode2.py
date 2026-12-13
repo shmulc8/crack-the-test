@@ -130,7 +130,7 @@ def main():
             print(" ".join(str(value) for value in row_types(matrix)))
             emitted += 1
 
-    check_result = f"{bad} failures" if args.check else "not checked (thm_check performs the exhaustive C check)"
+    check_result = f"{bad} failures" if args.check else "not checked (crossvalidate thm performs the exhaustive Rust check)"
     print(f"decoded {emitted} of {total} records; dissociativity: {check_result}", file=sys.stderr)
     return 1 if bad else 0
 

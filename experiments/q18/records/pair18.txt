@@ -1,0 +1,1 @@
+seeds=30 signsets=1936 fills=7296 trials=3735552 checks=5970480 matrices=7232028672 survivors=0

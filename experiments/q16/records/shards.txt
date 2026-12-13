@@ -1,0 +1,897 @@
+sources=a09001c4375f1d29f597e0ea79cdb49e2b523001d0b241f2cb7b38230ff125dc
+part=0/64
+m=6 count=259 xor=f3ce23cb0cc9d24b sum=fe3efaf2bd967431
+m=7 count=2833 xor=d31079b5f892015a sum=e7908d50efc250dc
+m=8 count=29807 xor=ce58dcb7fe78c0b6 sum=ca4dfda0a2ceba4e
+m=9 count=243048 xor=482b809b276e410e sum=cb41afdb11a8bd54
+m=10 count=1193392 xor=540c0e6be760da89 sum=5c25a7f1c4b30e37
+m=11 count=2043911 xor=c4d70010b1dc2807 sum=17b30ec10b3240a9
+m=12 count=265071 xor=b7c1c1575ac6923b sum=30ac851ea1d8a87d
+m=13 count=109 xor=c1dec9a71666dcc0 sum=c6e7e6bd2eaf45d8
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=819417 cliques=817482001 rows=62478214 tables=276343 passes=0 found=0 extensions=0
+m=11 checked=1873427 cliques=3920 rows=3430 tables=192 passes=0 found=0 extensions=0
+m=12 checked=265071 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=109 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=13952
+part=1/64
+m=6 count=259 xor=96199cc439a2a90f sum=d453aab9208c39ad
+m=7 count=3007 xor=f39359cc19c820da sum=67c4ccbb8e6d7ac2
+m=8 count=31757 xor=ffd47f557a65efdb sum=049cf84b44230ccd
+m=9 count=259981 xor=df1ab33d8effb80e sum=ce97a60e7f79154a
+m=10 count=1311387 xor=52158940463c54d8 sum=ec8bd01d09d2f3f2
+m=11 count=2338248 xor=d06a7a1c412a233b sum=e35883e04a6fd187
+m=12 count=319667 xor=765dae64974e3fe5 sum=96f82e4de6c55d53
+m=13 count=34 xor=a3208ff6599fddea sum=6ac47e31525e6f48
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=878576 cliques=373851997 rows=22904320 tables=293939 passes=0 found=0 extensions=0
+m=11 checked=2102911 cliques=230 rows=209 tables=115 passes=0 found=0 extensions=0
+m=12 checked=319667 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=34 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=4352
+part=2/64
+m=6 count=259 xor=d6fb9183d97f2bf0 sum=903532c1a68ace76
+m=7 count=2997 xor=902290fe30e89ec5 sum=af964a37e1b86055
+m=8 count=31158 xor=fb4ea95e08cd8f72 sum=f058ef48c12a0776
+m=9 count=252778 xor=e21f87d9b3c5825b sum=775b60f95b4789c3
+m=10 count=1238988 xor=b2534dad22baa01b sum=0843da8423804ae7
+m=11 count=2062090 xor=cc6955260f33c765 sum=d6fda884c43c6edf
+m=12 count=261391 xor=d093dbd4f9397d48 sum=de03eb06b2e64e34
+m=13 count=234 xor=da65e3e54f8f56d3 sum=6d44b9d273fdb275
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=817043 cliques=347512303 rows=20318500 tables=260310 passes=0 found=0 extensions=0
+m=11 checked=1833209 cliques=6716 rows=5053 tables=207 passes=0 found=0 extensions=0
+m=12 checked=261391 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=234 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=29952
+part=3/64
+m=6 count=259 xor=7dc6edfea72968f9 sum=8199004631cab50f
+m=7 count=3031 xor=146993abbcc77b8e sum=95e6b797e7b1a30e
+m=8 count=30152 xor=7083de71ba5a9ec7 sum=4d85cf593987cd55
+m=9 count=231307 xor=d74d68d5eab3e48e sum=8deb49a1f969ff64
+m=10 count=1068973 xor=d2968d6a75c46748 sum=5e79ac362b3835bc
+m=11 count=1743880 xor=ccf21352ee92b56a sum=40a96f3aed80dffe
+m=12 count=216582 xor=e251b388a8ac3d0c sum=e7aaa1ab91eec5f6
+m=13 count=148 xor=6b30ca35a74c764f sum=61fa884255955b29
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=760889 cliques=357307855 rows=23015225 tables=263156 passes=0 found=0 extensions=0
+m=11 checked=1607601 cliques=4206 rows=4022 tables=185 passes=0 found=0 extensions=0
+m=12 checked=216582 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=148 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=18944
+part=4/64
+m=6 count=259 xor=436f3df9e1937948 sum=7e73feb8bd94583e
+m=7 count=3004 xor=3ec2d83098307b49 sum=e6de138546ad85a9
+m=8 count=32336 xor=4e201318fa920abe sum=f69d350099384578
+m=9 count=275983 xor=ec3110e624163c92 sum=12579cf31aacde5c
+m=10 count=1414664 xor=b8808a09de6cc1e4 sum=7edb3ce333112b7a
+m=11 count=2506540 xor=47169fe22b29efdf sum=14ed5547e4d3e4d3
+m=12 count=333491 xor=3d89d31b130b5d04 sum=50877744ddd38740
+m=13 count=113 xor=d731a839cfc1a2b7 sum=98c9e51f7728a98f
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=929081 cliques=478109644 rows=30775341 tables=357054 passes=0 found=0 extensions=0
+m=11 checked=2200272 cliques=2713 rows=2212 tables=278 passes=0 found=0 extensions=0
+m=12 checked=333491 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=113 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=14464
+part=5/64
+m=6 count=259 xor=77137962e92a4073 sum=f2cd3959e81e1f71
+m=7 count=3114 xor=27ad68d92a8df64e sum=f5ab810a9a25906e
+m=8 count=35103 xor=11ff505bd40a4ece sum=b8d1056fc95896f2
+m=9 count=318665 xor=e6579dd16a032ee3 sum=83915aaff23ca40f
+m=10 count=1776033 xor=2976cd5b725ecf54 sum=45e518bfad296288
+m=11 count=3412789 xor=44f21aaf55788cc1 sum=49f73ebd7cd7c957
+m=12 count=477239 xor=000ebe8b2b0bb6d8 sum=4d67019046c17b90
+m=13 count=366 xor=116d4218e36b6d8d sum=e6a5f49049fc2385
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=1020981 cliques=827482794 rows=47499667 tables=347784 passes=0 found=0 extensions=0
+m=11 checked=2844338 cliques=14467 rows=10383 tables=358 passes=0 found=0 extensions=0
+m=12 checked=477239 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=366 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=46848
+part=6/64
+m=6 count=259 xor=c5e409bb41bfd50d sum=4d556fe432088eab
+m=7 count=2970 xor=8deca4ca21d535a8 sum=736b5eb03f1b771e
+m=8 count=31272 xor=9401bc31bbd8e374 sum=199075948edaac74
+m=9 count=272793 xor=a50be8bdfdcc7314 sum=0b8a849e0f9e0cc0
+m=10 count=1530392 xor=c8c639518bc1a139 sum=a562e680f88ef4bb
+m=11 count=3147990 xor=073cc0e1a57fbd29 sum=03e791f1e5a7bab5
+m=12 count=493157 xor=5de5a2ff4908a61d sum=6902e91e19dac899
+m=13 count=63 xor=9df2fc96757bf251 sum=49abd442375db8e7
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=841212 cliques=568318350 rows=31212232 tables=302216 passes=0 found=0 extensions=0
+m=11 checked=2551879 cliques=6539 rows=4479 tables=240 passes=0 found=0 extensions=0
+m=12 checked=493157 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=63 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=8064
+part=7/64
+m=6 count=259 xor=b956a3fe76baa3d8 sum=0940239b848b7f36
+m=7 count=2880 xor=f1e64fe96b1ca70f sum=5a28e249e0d154b3
+m=8 count=30132 xor=15fca2d35b66c33b sum=6aa6d869d8fa044b
+m=9 count=262915 xor=28067251992a7f6f sum=d3752873ac93e625
+m=10 count=1477548 xor=ad4a9e20c801933f sum=bca50188760d14bb
+m=11 count=3017019 xor=c820bc02e4bd576d sum=0c522f6f6fe9704b
+m=12 count=434319 xor=0534d68a7007041e sum=48b64baed07aa058
+m=13 count=229 xor=390727c8f642b4ce sum=c919a94ba54645ca
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=803780 cliques=684229216 rows=38495615 tables=243003 passes=0 found=0 extensions=0
+m=11 checked=2480090 cliques=16126 rows=12526 tables=311 passes=0 found=0 extensions=0
+m=12 checked=434319 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=229 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=29312
+part=8/64
+m=6 count=259 xor=83249bb291579d58 sum=8f7f491414e8c8be
+m=7 count=2935 xor=5df7ec9e6dd5b4d1 sum=cee36ff3a2443deb
+m=8 count=31781 xor=db70642c872712e5 sum=91458f0015cab367
+m=9 count=278205 xor=150e8a7098784c9c sum=b114e1b39e6e0cd2
+m=10 count=1473705 xor=5283f4c38640c784 sum=494d1feb59db48a4
+m=11 count=2719995 xor=b07051cfb29d2288 sum=2778dbaec9278194
+m=12 count=404229 xor=b8c510aca2adf235 sum=b9fda2cfc8239d99
+m=13 count=378 xor=490d68a92318663f sum=f7fcf38e63b5f923
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=857222 cliques=470589767 rows=24397095 tables=279517 passes=0 found=0 extensions=0
+m=11 checked=2374975 cliques=8200 rows=6015 tables=317 passes=0 found=0 extensions=0
+m=12 checked=404229 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=378 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=48384
+part=9/64
+m=6 count=259 xor=860bfdf776fed2f4 sum=d4eee0b9f917f46c
+m=7 count=2905 xor=5cf56283bfdcebe4 sum=6786d64edc79d524
+m=8 count=30109 xor=423b1b0a0b8a5482 sum=fc0a3c73e6501518
+m=9 count=250739 xor=4b632773abb205ac sum=05fd289571f91c94
+m=10 count=1280730 xor=69f1774e763903bd sum=d5733878e5679ecb
+m=11 count=2379852 xor=748a5d8810bc478b sum=12247a005155bc71
+m=12 count=352698 xor=d679a2dc8c1c8be2 sum=69c66228a406977c
+m=13 count=94 xor=42edd724caf82a58 sum=8866f86fb8d2673a
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=795254 cliques=422168202 rows=26346213 tables=281744 passes=0 found=0 extensions=0
+m=11 checked=2101586 cliques=1938 rows=1540 tables=237 passes=0 found=0 extensions=0
+m=12 checked=352698 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=94 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=12032
+part=10/64
+m=6 count=259 xor=b20706f86b88bf98 sum=ed9d935f27f9af00
+m=7 count=2741 xor=381b059ab0da8554 sum=4d83ce9b8a199d40
+m=8 count=28280 xor=4a702d0366bf62d9 sum=289929e61335be87
+m=9 count=234894 xor=7146bcd0dbf6eade sum=66f1674756d96798
+m=10 count=1176870 xor=103d6c517f68af21 sum=f3af2e72ee5e246b
+m=11 count=2035538 xor=6348d8494f1ced45 sum=b0cf4142a653dbd5
+m=12 count=256699 xor=7861d00d309aa788 sum=c736416d3c266e14
+m=13 count=115 xor=e74048c4c58d81d5 sum=8b537c96ebeaefcf
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=754372 cliques=284164904 rows=17140481 tables=251419 passes=0 found=0 extensions=0
+m=11 checked=1843023 cliques=1802 rows=1420 tables=171 passes=0 found=0 extensions=0
+m=12 checked=256699 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=115 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=14720
+part=11/64
+m=6 count=259 xor=0f930dd6a831578f sum=5b8647c16c166b59
+m=7 count=2729 xor=efcfbdd2d9ff4410 sum=0a33b0818406fbd6
+m=8 count=28042 xor=ebd9ff91d8c2f9e5 sum=c6088ac0a848e677
+m=9 count=235726 xor=8411b863275c5a68 sum=0be3237c9bf17ebc
+m=10 count=1233504 xor=3d87e1d46af1a500 sum=1e9d2833561f3b70
+m=11 count=2297456 xor=939908de06056df4 sum=232e87fded507a28
+m=12 count=331967 xor=e12db9b500bf10e0 sum=20d1d98a265fce02
+m=13 count=137 xor=06ffc38bae70df7c sum=dd792f4b2b406832
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=730774 cliques=765756570 rows=36114324 tables=234086 passes=0 found=0 extensions=0
+m=11 checked=2005627 cliques=7274 rows=5413 tables=312 passes=0 found=0 extensions=0
+m=12 checked=331967 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=137 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=17536
+part=12/64
+m=6 count=259 xor=dbba9aaaeeb0a638 sum=bb07b56d79ccf4fc
+m=7 count=2627 xor=e0930295565e9555 sum=67f245ec099b00c1
+m=8 count=27768 xor=f2a6d72a38e83c6f sum=217f4c65f54579d7
+m=9 count=234200 xor=950afac222e862fd sum=f9c3eacc3a31792d
+m=10 count=1188979 xor=9463bf8fc04e746f sum=bfc4323f8ea27b11
+m=11 count=2078649 xor=97d3de72c9463bf4 sum=ff002416c081b850
+m=12 count=277644 xor=4f7c3c743f513b4b sum=df4dfacc5bd295a7
+m=13 count=522 xor=a80d6d461abcd510 sum=11ad2dc85e573346
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=783179 cliques=528288241 rows=26942158 tables=272907 passes=0 found=0 extensions=0
+m=11 checked=1874449 cliques=9456 rows=7611 tables=464 passes=0 found=0 extensions=0
+m=12 checked=277644 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=522 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=66816
+part=13/64
+m=6 count=259 xor=cfc29124dec5c5f6 sum=99afdbc7b657f788
+m=7 count=2829 xor=7923e9eb8f8ef412 sum=ab05de5291165544
+m=8 count=30667 xor=a9d47db9f86a3fd3 sum=534028b5defc29cf
+m=9 count=263242 xor=f8db38dc3b85f6aa sum=965d15858d01046e
+m=10 count=1378295 xor=30a8ae2c72bb9d20 sum=ca5294b2a879af6e
+m=11 count=2605442 xor=2c58936b3cc5a885 sum=3f2214a2036225e7
+m=12 count=403129 xor=ee4b02ae561aa891 sum=906b1ca4a19b9d4b
+m=13 count=321 xor=f021acb0f95d495e sum=d266092a301b650e
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=921897 cliques=508916291 rows=30332963 tables=329849 passes=0 found=0 extensions=0
+m=11 checked=2385575 cliques=5856 rows=4612 tables=288 passes=0 found=0 extensions=0
+m=12 checked=403129 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=321 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=41088
+part=14/64
+m=6 count=259 xor=4d48cb851b95c2eb sum=0cc559312aee8435
+m=7 count=3033 xor=d3f4d3061bec242d sum=de8ce563c8f97bf5
+m=8 count=33901 xor=9ed506ba7c9248ec sum=cb1c86ed5fb16a10
+m=9 count=302743 xor=108561a5b1d45396 sum=7488daa88701a700
+m=10 count=1677321 xor=317cbe1587450729 sum=aed4d73dc2484c15
+m=11 count=3340350 xor=333d2ec2ae38ba8b sum=55ecf7f1735e3a93
+m=12 count=516363 xor=c072c48d9f676f64 sum=20db945b02fcd478
+m=13 count=555 xor=441ed717b62b6c9f sum=6e0de5cedc9ba9b5
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=987869 cliques=552866046 rows=27654662 tables=348978 passes=0 found=0 extensions=0
+m=11 checked=2879241 cliques=12002 rows=8940 tables=511 passes=0 found=0 extensions=0
+m=12 checked=516363 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=555 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=71040
+part=15/64
+m=6 count=259 xor=2cdfcf3b91a479f5 sum=41ab1d4a83095123
+m=7 count=2958 xor=a5ee76b96a5f3633 sum=06a7e20d86b2a6cd
+m=8 count=31915 xor=ccf3e995f948ab3d sum=182bbd64b067cdcf
+m=9 count=264408 xor=2e9a3dcab8a110eb sum=84da7820556d3acd
+m=10 count=1317935 xor=72ecd3b9fa21aeee sum=6390adbd5ec3c9d2
+m=11 count=2259337 xor=e91d5016948949b2 sum=116d624922f71c2e
+m=12 count=308484 xor=e372dc856099e62a sum=ff8b1e9235ecb46e
+m=13 count=118 xor=02dcddc17b03adf0 sum=aedecfbe8083f3cc
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=809628 cliques=598749311 rows=41626313 tables=278734 passes=0 found=0 extensions=0
+m=11 checked=1942106 cliques=8443 rows=6938 tables=464 passes=0 found=0 extensions=0
+m=12 checked=308484 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=118 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=15104
+part=16/64
+m=6 count=259 xor=0e26ef99156d70f5 sum=1255b9ef39bab56f
+m=7 count=2918 xor=935467f72e4482bb sum=ed0f25d94a538fe3
+m=8 count=32272 xor=b1803c656097a171 sum=5cf44d8f1b81c939
+m=9 count=292462 xor=93b9241079a596b7 sum=a83d0f5cbc8aa62f
+m=10 count=1639096 xor=0e75af5b343b2197 sum=f135b13a538b9527
+m=11 count=3104390 xor=3cab5fecc8a270ea sum=b99d75bc1245c606
+m=12 count=430847 xor=b87ed29590e932f3 sum=ef04ff727cf2de19
+m=13 count=554 xor=9425e74b8114045f sum=66918a342a8d860b
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=877812 cliques=319906681 rows=17487278 tables=262858 passes=0 found=0 extensions=0
+m=11 checked=2546623 cliques=19415 rows=15008 tables=439 passes=0 found=0 extensions=0
+m=12 checked=430847 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=554 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=70912
+part=17/64
+m=6 count=259 xor=596a3557121660e5 sum=c878eb2daebd6b57
+m=7 count=2974 xor=f9501335c9ba1d19 sum=390460bbb60c0f25
+m=8 count=32967 xor=125f2a08cc7e0ccf sum=c26223ae5121762d
+m=9 count=293166 xor=5fa33fa841687719 sum=eb5a87bd55d82295
+m=10 count=1610190 xor=20c89e91202dda02 sum=4e76399025011b46
+m=11 count=3096817 xor=169249ce1eccc291 sum=12d9f065478d19ad
+m=12 count=421258 xor=4bb62615e5cca5e1 sum=eaacf05a99d993cf
+m=13 count=267 xor=d01b61c361fcb78e sum=8e6741247a34355e
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=902817 cliques=357780376 rows=21753352 tables=281886 passes=0 found=0 extensions=0
+m=11 checked=2532047 cliques=7171 rows=5807 tables=414 passes=0 found=0 extensions=0
+m=12 checked=421258 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=267 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=34176
+part=18/64
+m=6 count=259 xor=f04fea57d34d083b sum=16e001e9ab01a841
+m=7 count=2895 xor=5683213870893f16 sum=14db4803defc6fa4
+m=8 count=31024 xor=8c3c9238f17f5b43 sum=0780d5d1fdb96093
+m=9 count=270071 xor=8d8b707fdd62b8cf sum=279f57b6fed7eae3
+m=10 count=1470144 xor=799f6651836e25e1 sum=b435f3e944165db1
+m=11 count=2771412 xor=6e1bdd5510b4cc24 sum=ef9d12be3027a052
+m=12 count=397307 xor=00bcecce1f100ea9 sum=1340e814aa51af93
+m=13 count=381 xor=ea7bc2f2e42286a6 sum=39a95ce9cacb4486
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=773181 cliques=410827809 rows=21584845 tables=251349 passes=0 found=0 extensions=0
+m=11 checked=2314037 cliques=6774 rows=5207 tables=390 passes=0 found=0 extensions=0
+m=12 checked=397307 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=381 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=48768
+part=19/64
+m=6 count=259 xor=821134cd9d2d1734 sum=a07e1af11cfcd436
+m=7 count=3154 xor=5d4e6301d7cdcba8 sum=c2cba9c8445caf36
+m=8 count=37453 xor=f53d4d62441d7af2 sum=033f6526616fde20
+m=9 count=354384 xor=9317916592ff82d5 sum=39ee45b9841c9aad
+m=10 count=2002410 xor=5fae499716a2a452 sum=f23a033bec391f3c
+m=11 count=3760956 xor=e89d42521c4014cd sum=a2444f261b3a409d
+m=12 count=515757 xor=5e474f49a1795d20 sum=42c9762ae2b7ce92
+m=13 count=318 xor=6236caadc93b901c sum=9abb9706f4420d10
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=1030893 cliques=421404105 rows=21519592 tables=309871 passes=0 found=0 extensions=0
+m=11 checked=3022549 cliques=7966 rows=6468 tables=397 passes=0 found=0 extensions=0
+m=12 checked=515757 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=318 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=40704
+part=20/64
+m=6 count=259 xor=4963720ffbf55325 sum=c4a16126e6c2d4e7
+m=7 count=3033 xor=c2c7df05efab4797 sum=faa1ddab24118209
+m=8 count=33831 xor=2b7d97f42d085f61 sum=5de3769593dd0fcb
+m=9 count=302295 xor=a8ab0ef62a9b16d1 sum=6fe8e0c6d47a2b2d
+m=10 count=1667241 xor=a44626fd4392df43 sum=943cba37fdb335d9
+m=11 count=3227904 xor=639285e078912fbc sum=0b1c3093a83f5464
+m=12 count=429384 xor=b6c8a75fe35ffae5 sum=d48d1060c791e23f
+m=13 count=234 xor=4c44db68f589b9a1 sum=2c5c63020f961ce1
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=997033 cliques=523723641 rows=30987957 tables=339236 passes=0 found=0 extensions=0
+m=11 checked=2760734 cliques=5114 rows=4014 tables=298 passes=0 found=0 extensions=0
+m=12 checked=429384 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=234 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=29952
+part=21/64
+m=6 count=259 xor=23f2042e82946941 sum=44d909586b76248b
+m=7 count=3125 xor=5a9bb48e6770e1fd sum=e52227a52d423b1d
+m=8 count=35788 xor=7de2cbd2cda3ffd9 sum=c648bbeb0cfadcd5
+m=9 count=318836 xor=f8e24437ecf79a4d sum=70c62063caee1949
+m=10 count=1722895 xor=8c970cdb732fec7a sum=f379c4bd5e22d8aa
+m=11 count=3230735 xor=7abaf1a47cebb9c5 sum=dd43ce9724486a51
+m=12 count=395866 xor=22258db039ca984c sum=650d6531627dec1e
+m=13 count=148 xor=0fb66a1db09e0ec0 sum=342cc452a57145c6
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=951261 cliques=470642887 rows=29108274 tables=320854 passes=0 found=0 extensions=0
+m=11 checked=2621353 cliques=2387 rows=1792 tables=282 passes=0 found=0 extensions=0
+m=12 checked=395866 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=148 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=18944
+part=22/64
+m=6 count=259 xor=e4f704bf49398c90 sum=e46e51e5eeda9c94
+m=7 count=3048 xor=a00027747eee6709 sum=fef0ae332130475d
+m=8 count=32238 xor=9977d3bd68a097d6 sum=99de423d36c14a78
+m=9 count=275466 xor=8fe3c86ae7d87af4 sum=af51a58f1262a2fc
+m=10 count=1482591 xor=9c1b3ac3223c6f00 sum=10ff19d416dd04bc
+m=11 count=2692028 xor=5dcf8be168d33367 sum=0259bc66be1a904b
+m=12 count=311192 xor=40a897f4e60504d9 sum=cea38f887db46555
+m=13 count=91 xor=ff790e1481d055e8 sum=258a16016f67b1a8
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=789980 cliques=474333768 rows=26579291 tables=243867 passes=0 found=0 extensions=0
+m=11 checked=2164320 cliques=4050 rows=2895 tables=248 passes=0 found=0 extensions=0
+m=12 checked=311192 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=91 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=11648
+part=23/64
+m=6 count=259 xor=a98cdff0d6e596d7 sum=7e63c6173cf674a1
+m=7 count=3135 xor=f96208e5ff2d8dbb sum=d101bd0b07fed557
+m=8 count=32293 xor=ffcafd462c075850 sum=8bf47e97a64f821e
+m=9 count=258531 xor=1c496874d03b2724 sum=6e079c6585e4e5ee
+m=10 count=1318857 xor=7fe24439e4874c68 sum=667b981488bcfa58
+m=11 count=2339860 xor=c9acafda8cc4ab75 sum=6dae8cc01cfabfdb
+m=12 count=261043 xor=21fc7a7013b6d9d2 sum=bf848a0f48cb6d2a
+m=13 count=360 xor=2add8f3d13466cd6 sum=ade828edb73cecc6
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=735981 cliques=413478310 rows=25118572 tables=247157 passes=0 found=0 extensions=0
+m=11 checked=1842484 cliques=9241 rows=7776 tables=373 passes=0 found=0 extensions=0
+m=12 checked=261043 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=360 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=46080
+part=24/64
+m=6 count=259 xor=7847f117b072f55c sum=e57dce53eaf4d264
+m=7 count=3081 xor=34120c5388146526 sum=f001fea75492e3fa
+m=8 count=33037 xor=c48d76a3d083745b sum=95b9cfffe579b98b
+m=9 count=274917 xor=5aa1e0dfca3f15e0 sum=7f418c34397b4a68
+m=10 count=1360388 xor=254387c02c6d2315 sum=ab61aa84c400547b
+m=11 count=2172321 xor=734324796b1109da sum=d62d11c86d6003a6
+m=12 count=212762 xor=782532bd92ed7d89 sum=cac41d7e9fd88e21
+m=13 count=160 xor=7fefe496fcfed970 sum=e4f772c280e70c54
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=771396 cliques=402243199 rows=24997492 tables=232137 passes=0 found=0 extensions=0
+m=11 checked=1829506 cliques=6389 rows=3885 tables=232 passes=0 found=0 extensions=0
+m=12 checked=212762 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=160 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=20480
+part=25/64
+m=6 count=259 xor=3168d526ea880d36 sum=306c3397ce6d003c
+m=7 count=3110 xor=78e728324f8f239a sum=2b1531fd45db084c
+m=8 count=33290 xor=8ddda96e74edd4b8 sum=570d4d3441df24a6
+m=9 count=275296 xor=296d2a8416cbf282 sum=4ada4a66a8a737f8
+m=10 count=1384606 xor=785f1a53d4dd6719 sum=28ed47c7ef853bb5
+m=11 count=2414175 xor=79b5c281d004751a sum=a32587d110c4d150
+m=12 count=302155 xor=fcbb1f4f1ea11e80 sum=0ca89b6c10a6f2a0
+m=13 count=283 xor=e03f331c12f47f7b sum=a652b3c1ddbf3a09
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=812911 cliques=574055813 rows=34560247 tables=238289 passes=0 found=0 extensions=0
+m=11 checked=2056480 cliques=4137 rows=3040 tables=241 passes=0 found=0 extensions=0
+m=12 checked=302155 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=283 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=36224
+part=26/64
+m=6 count=259 xor=26070d28a06a8501 sum=9a7e5a3ee8a393fd
+m=7 count=2878 xor=c753facab23094aa sum=b8e63a8766faafb2
+m=8 count=31360 xor=525d0de8f37f0ec1 sum=e6ad4858edae7159
+m=9 count=284595 xor=306aed67d6954272 sum=fe519c0e759a419c
+m=10 count=1635273 xor=d5e97a578ec65b24 sum=84c2486a7c91ac88
+m=11 count=3288332 xor=d9e68c20ac0a6c4b sum=0e36732bb0d48acb
+m=12 count=456833 xor=01171b56fe2e68ac sum=4807a0141b611cea
+m=13 count=109 xor=e95f8a00089c2dc9 sum=209778594d29e289
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=855882 cliques=291897045 rows=16967182 tables=242894 passes=0 found=0 extensions=0
+m=11 checked=2663891 cliques=2698 rows=1957 tables=233 passes=0 found=0 extensions=0
+m=12 checked=456833 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=109 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=13952
+part=27/64
+m=6 count=259 xor=8821c34e3d737a73 sum=abbf1061989444cf
+m=7 count=2792 xor=288844d8a33ecb7d sum=10aef0747cc74513
+m=8 count=28887 xor=20d542cc49c06f0b sum=6622fcd264036303
+m=9 count=240367 xor=64ed0f569786ad29 sum=adcb10d1cf57aa69
+m=10 count=1242898 xor=8e8cd824b57a53e6 sum=70577f96ab24730a
+m=11 count=2205876 xor=d509acdfb0c0bdb8 sum=c13e55c2a2da03c6
+m=12 count=264947 xor=efa17ec77b5e2d56 sum=4eb087b034cff84c
+m=13 count=408 xor=8d5c866b57d91baa sum=0349e89bffb56b1e
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=702941 cliques=332356607 rows=18857685 tables=208045 passes=0 found=0 extensions=0
+m=11 checked=1839986 cliques=5714 rows=4386 tables=324 passes=0 found=0 extensions=0
+m=12 checked=264947 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=408 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=52224
+part=28/64
+m=6 count=259 xor=ca52134bfb55ec40 sum=1bf878bd82c9cfa4
+m=7 count=2770 xor=2600833abca55db8 sum=37d5c7d8c439c81e
+m=8 count=28700 xor=9ec3a649d5595f37 sum=65f8a9ba26e53c2f
+m=9 count=242306 xor=aaa20facb8a05949 sum=cd0ec3752bae2855
+m=10 count=1296400 xor=c0a9da1822564dc7 sum=1fb14126ab4b91bf
+m=11 count=2400956 xor=eab2ce56eb6e3fba sum=4946c5a5ed5331d0
+m=12 count=304165 xor=c05edde348853706 sum=e98db59816347f40
+m=13 count=189 xor=0197c6d03d455b97 sum=98cd1d8bef370a1f
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=726876 cliques=1183759932 rows=46543718 tables=207639 passes=0 found=0 extensions=0
+m=11 checked=1974356 cliques=21855 rows=13467 tables=319 passes=0 found=0 extensions=0
+m=12 checked=304165 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=189 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=24192
+part=29/64
+m=6 count=259 xor=c5f0940ef3344f2e sum=73e38868eb289524
+m=7 count=2838 xor=3ced8c7476325d66 sum=321a3c9d60a2a7a6
+m=8 count=28371 xor=e14d70bc8231a972 sum=5ef0a71d15e19994
+m=9 count=229071 xor=f80805f130165936 sum=7c630fef7ca8411c
+m=10 count=1167396 xor=6bf51967fee6abda sum=01fc78db6b92d796
+m=11 count=2139166 xor=8788d03c91c85f7f sum=675e729555b2163b
+m=12 count=281926 xor=9a20b83149f5b221 sum=615551422cc65b63
+m=13 count=211 xor=d5c3a31414a8b08a sum=88d49ecb918d2ab2
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=678677 cliques=234000486 rows=12313665 tables=193442 passes=0 found=0 extensions=0
+m=11 checked=1783506 cliques=4687 rows=3872 tables=208 passes=0 found=0 extensions=0
+m=12 checked=281926 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=211 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=27008
+part=30/64
+m=6 count=259 xor=c604e213489fa55a sum=bcc57ec4311d774c
+m=7 count=3005 xor=975bc38f83215809 sum=db3f7f630b631583
+m=8 count=31048 xor=b82adff852958959 sum=1a309b9a9944bbad
+m=9 count=248928 xor=f5572b0985ef6e10 sum=a6fc0e236f6a6a82
+m=10 count=1210552 xor=4861b28be18e8262 sum=2b956336d6eaff32
+m=11 count=2038064 xor=9ebaa22490d444b9 sum=c8f77d5906a9a405
+m=12 count=236630 xor=0487821274178c93 sum=2bc7504dd2249913
+m=13 count=103 xor=5725bf0dd46a2172 sum=f08310c0e77da2f4
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=787970 cliques=239516809 rows=13990778 tables=237987 passes=0 found=0 extensions=0
+m=11 checked=1849297 cliques=2358 rows=2117 tables=180 passes=0 found=0 extensions=0
+m=12 checked=236630 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=103 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=13184
+part=31/64
+m=6 count=259 xor=93508d67a3efdcd4 sum=ecd96151fc9188e6
+m=7 count=2856 xor=d4f89a789b696a1c sum=f4b21e9083228c10
+m=8 count=29288 xor=64910656abca99a8 sum=3fa0c7b487c176e2
+m=9 count=239779 xor=23045d1dd412f83c sum=0d0c857f6c37f926
+m=10 count=1198114 xor=1d366d922820bc4b sum=8a6e948311a36741
+m=11 count=2099411 xor=d2a4350df4fab9a1 sum=f96838a7d15bacaf
+m=12 count=280402 xor=050b992c7a740cd2 sum=dda4ce78d164d05c
+m=13 count=440 xor=e9e696fbeed2863e sum=fee4fa2c2075830c
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=763382 cliques=315940107 rows=17264496 tables=250869 passes=0 found=0 extensions=0
+m=11 checked=1864636 cliques=8440 rows=7250 tables=346 passes=0 found=0 extensions=0
+m=12 checked=280402 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=440 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=56320
+part=32/64
+m=6 count=259 xor=c90da71f54f0a368 sum=09c0ac38dae1924e
+m=7 count=2792 xor=77b4ca0b0c18db09 sum=4e761729809ece73
+m=8 count=28820 xor=9d3f31dcecc330dc sum=3e2f9b5af1dbe81e
+m=9 count=251425 xor=81720ef315f05256 sum=18eb9f3ece3f095c
+m=10 count=1382934 xor=b99a035fb2af8c3b sum=1a30fd0088b224cb
+m=11 count=2549893 xor=2dbcfb9c7c132bf5 sum=92b86bcd3fb21607
+m=12 count=329318 xor=d4953dd87d88ff42 sum=6ad564ce77115888
+m=13 count=162 xor=a186cfa80ca944ac sum=3e94777aa60ef00e
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=762699 cliques=285728680 rows=13897044 tables=228464 passes=0 found=0 extensions=0
+m=11 checked=2086687 cliques=7850 rows=6541 tables=291 passes=0 found=0 extensions=0
+m=12 checked=329318 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=162 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=20736
+part=33/64
+m=6 count=259 xor=1c1fee19dfb42810 sum=e51face1bee1c2bc
+m=7 count=2708 xor=b56d5099871445d2 sum=addde14589778056
+m=8 count=25409 xor=7231153c1a13ee49 sum=560efdb85ac8cbdd
+m=9 count=194966 xor=a0e9beab56af6657 sum=f86d76b4d8de318d
+m=10 count=926789 xor=d61540975b3e8380 sum=194ef663ca9b46bc
+m=11 count=1522183 xor=34061f318e0e28a1 sum=44a07d0c363c671b
+m=12 count=197831 xor=fee0d79cf9e2ade6 sum=bb6f6949405e9226
+m=13 count=436 xor=7b9bdf9cda9cc0c2 sum=dfd9ccdafaf9e420
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=596901 cliques=326615295 rows=13065662 tables=182504 passes=0 found=0 extensions=0
+m=11 checked=1365940 cliques=14154 rows=10112 tables=342 passes=0 found=0 extensions=0
+m=12 checked=197831 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=436 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=55808
+part=34/64
+m=6 count=259 xor=c47bcc0646e76f87 sum=918d45aba1a634ff
+m=7 count=2843 xor=cc2798bebc728c82 sum=8aba56f62b816112
+m=8 count=27931 xor=b9410fb6acca91af sum=d920d2b61cfb2931
+m=9 count=214859 xor=ae45f3282ee5ce00 sum=2bdb3105a781f5cc
+m=10 count=969989 xor=15e8ce5ecdc2e911 sum=6a141bb694bc2889
+m=11 count=1468469 xor=fb6bbc8bd10c211a sum=646214b02970a36a
+m=12 count=165465 xor=6d901b14bac4bc5c sum=7a458f0849ddecba
+m=13 count=141 xor=18d6591acb938fea sum=456d5c7e578d6202
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=643406 cliques=1035603118 rows=57655510 tables=204607 passes=0 found=0 extensions=0
+m=11 checked=1299741 cliques=13820 rows=10703 tables=376 passes=0 found=0 extensions=0
+m=12 checked=165465 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=141 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=18048
+part=35/64
+m=6 count=259 xor=136ff9a6308867d7 sum=fd52eeb0550fd1ff
+m=7 count=2823 xor=30ead0ba6bf3b5cb sum=9e39b841e630b227
+m=8 count=27985 xor=5a749e777a953226 sum=270affda3fc526ea
+m=9 count=224910 xor=384581f92da22d64 sum=e66d7472d6c57d82
+m=10 count=1094518 xor=70dbf718f81a32f4 sum=6db397c9bc2f3764
+m=11 count=1771067 xor=979786a58181b0a8 sum=3356414c891e0aba
+m=12 count=192832 xor=79d9df23e3e1faa2 sum=717564d58d93c0a2
+m=13 count=66 xor=610391aa62213142 sum=9f25bfdcde689238
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=636428 cliques=238100589 rows=15349076 tables=194607 passes=0 found=0 extensions=0
+m=11 checked=1447428 cliques=1428 rows=1054 tables=152 passes=0 found=0 extensions=0
+m=12 checked=192832 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=66 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=8448
+part=36/64
+m=6 count=259 xor=0c8441d1f9299595 sum=33f3326f22623df3
+m=7 count=2641 xor=6c343983f06e3691 sum=5ee5efae29c4c1fd
+m=8 count=23490 xor=1b468aab022976ed sum=26bc26f92439906b
+m=9 count=163951 xor=b8c7a293ff0464bf sum=e56a71c461214fc7
+m=10 count=694759 xor=34494a3f536011fa sum=6907b8fe16cf8454
+m=11 count=1041672 xor=713571ff36090f90 sum=3467d2deb1099c42
+m=12 count=124361 xor=187b3bae36ac930f sum=f637517a3786a8fd
+m=13 count=286 xor=b089e33385c5433d sum=557caf4508c7146f
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=448137 cliques=350016214 rows=18098551 tables=152131 passes=0 found=0 extensions=0
+m=11 checked=904306 cliques=8930 rows=6605 tables=280 passes=0 found=0 extensions=0
+m=12 checked=124361 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=286 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=36608
+part=37/64
+m=6 count=259 xor=b2feba23bddafea7 sum=a2666a755bcdec8b
+m=7 count=2728 xor=ce4a3b470309319f sum=846772a9a50f0559
+m=8 count=26514 xor=4bdb7e34eeb0dd97 sum=940f41bac83feb43
+m=9 count=202819 xor=6d1e23a61d016b14 sum=162bc06ec075f1a8
+m=10 count=946871 xor=c90ef01b4d3cf7e6 sum=148ac05d63f65ea4
+m=11 count=1523843 xor=b536e5647dc34a83 sum=c895da8c2a386be5
+m=12 count=156812 xor=e7e3d6d986cf10fb sum=fd1da66a602857a3
+m=13 count=53 xor=ed4d839fb6238892 sum=9903c2ef0ca105e2
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=599696 cliques=260946837 rows=17906149 tables=213402 passes=0 found=0 extensions=0
+m=11 checked=1308808 cliques=800 rows=708 tables=113 passes=0 found=0 extensions=0
+m=12 checked=156812 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=53 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=6784
+part=38/64
+m=6 count=259 xor=8f752e17b3422b03 sum=065b50881fd6b9ed
+m=7 count=2664 xor=136fffc3081277ed sum=9db0c730efe4e3f5
+m=8 count=26170 xor=5feb9ba31563d48d sum=6dbfb9a5fa26d94f
+m=9 count=207287 xor=c5600c290737beb3 sum=2acc35b337e5a857
+m=10 count=1019736 xor=eb7e8e8eb040efd1 sum=e58ed6b0c7a965e3
+m=11 count=1779680 xor=7da2b976b14eb341 sum=075e369b6e65d683
+m=12 count=226663 xor=0b13885faa5e2300 sum=1ec88cce0c4774d8
+m=13 count=417 xor=4c4b5e686eb448f2 sum=8a706f61fc29a78c
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=636415 cliques=560258978 rows=36042804 tables=242614 passes=0 found=0 extensions=0
+m=11 checked=1527960 cliques=16000 rows=12716 tables=390 passes=0 found=0 extensions=0
+m=12 checked=226663 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=417 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=53376
+part=39/64
+m=6 count=259 xor=3ceb12a54ed556bc sum=c580a4c6afad82d2
+m=7 count=2704 xor=09c766b3a5778ba9 sum=5eb57f634c224603
+m=8 count=27090 xor=685a0c4d37158420 sum=053ba18f537aebe4
+m=9 count=217375 xor=7436da3f88d505f4 sum=3c48b4b286277428
+m=10 count=1100383 xor=8f61a72c1b536d29 sum=76d5a2bd2254fa61
+m=11 count=2037645 xor=faf6e0649ed51dc1 sum=7d8a5634a27f34b3
+m=12 count=271606 xor=db019898f7bbfe08 sum=7458be422f02c272
+m=13 count=90 xor=8d8d7f7bc6e2f4b0 sum=57eb5b2d34a166fa
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=663565 cliques=323882637 rows=21980012 tables=230387 passes=0 found=0 extensions=0
+m=11 checked=1716230 cliques=2124 rows=1577 tables=230 passes=0 found=0 extensions=0
+m=12 checked=271606 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=90 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=11520
+part=40/64
+m=6 count=259 xor=51b8e92b271397ee sum=f0c4b0c0047d4f64
+m=7 count=2657 xor=713adba4e38c3a20 sum=edae33560dcb0698
+m=8 count=27881 xor=1767d9b421d5e0cf sum=1eda1f0f937547d1
+m=9 count=233550 xor=f0dce25f374be1ce sum=2939ef1c1a7aac0a
+m=10 count=1184819 xor=ee93b7818c974f07 sum=2a9542c09b2293d3
+m=11 count=2122941 xor=aa3fe340266f4b2f sum=55731702566e1151
+m=12 count=300644 xor=1f9781d9949d1491 sum=b9cd373e88bc0971
+m=13 count=363 xor=7f34cc505ea75480 sum=b4785146f0ac2914
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=740821 cliques=576210868 rows=38564151 tables=288193 passes=0 found=0 extensions=0
+m=11 checked=1874957 cliques=10920 rows=8893 tables=468 passes=0 found=0 extensions=0
+m=12 checked=300644 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=363 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=46464
+part=41/64
+m=6 count=259 xor=7c3f476f0c479dce sum=e8d95831e4f7af28
+m=7 count=2602 xor=ecf5f4687374b0f6 sum=7e27e43993afa9da
+m=8 count=25490 xor=cee9da28c7dc6576 sum=071e9c30c0b834fa
+m=9 count=197805 xor=d82725ee59b8af9b sum=f1aff9bc7e3315f9
+m=10 count=974540 xor=5673ab8341ee8ec7 sum=b8ea294bef32529d
+m=11 count=1887673 xor=199c81ab3fd91808 sum=2a51b03a375a47b8
+m=12 count=346220 xor=7a3dc94833f6001c sum=3944d328e4421a8e
+m=13 count=215 xor=69b32aa277e38b8a sum=bdc906632a3c7340
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=630566 cliques=485782261 rows=24534107 tables=237947 passes=0 found=0 extensions=0
+m=11 checked=1673791 cliques=14668 rows=11639 tables=378 passes=0 found=0 extensions=0
+m=12 checked=346220 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=215 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=27520
+part=42/64
+m=6 count=259 xor=9595e9c328bc87eb sum=59419bad75cecd6b
+m=7 count=2614 xor=5fbf75997d2f99fe sum=35f7cda997165948
+m=8 count=26070 xor=129d9057a10a0ff1 sum=15a3963d9cadc1d9
+m=9 count=199369 xor=c172311024c77fac sum=d59b529b1cafc122
+m=10 count=932506 xor=85d8b8c22313ebf2 sum=fbf96634ee187c32
+m=11 count=1626249 xor=7ce1630350c25f2b sum=c79fffe79c406b27
+m=12 count=230513 xor=f1d89543d41a0e0f sum=21f3aee6ab660f55
+m=13 count=155 xor=9427f21e1ff8283d sum=6ac30db9227bf877
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=659139 cliques=414748618 rows=26653423 tables=254701 passes=0 found=0 extensions=0
+m=11 checked=1491094 cliques=6683 rows=4442 tables=251 passes=0 found=0 extensions=0
+m=12 checked=230513 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=155 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=19840
+part=43/64
+m=6 count=259 xor=acd264fb98a8edca sum=d49cb78bd4e0569a
+m=7 count=2736 xor=f30e3e0aa91cf074 sum=eaa9543cbd3ec092
+m=8 count=28124 xor=1edf1aa22c7ba09a sum=56173b163798627e
+m=9 count=227795 xor=4eaea40bc7d3c1a5 sum=db27668981bbc96d
+m=10 count=1159533 xor=1f743162bdcb27ff sum=9267a69c4328eaad
+m=11 count=2119801 xor=933f21f2c5ca84fa sum=cf09c64994eecf94
+m=12 count=284363 xor=43715729f8204ff5 sum=f94d898478f3c02d
+m=13 count=20 xor=a8b5f4af29befebd sum=aeba5ebcbc6097af
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=703566 cliques=264589767 rows=14796097 tables=215482 passes=0 found=0 extensions=0
+m=11 checked=1843247 cliques=805 rows=688 tables=129 passes=0 found=0 extensions=0
+m=12 checked=284363 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=20 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=2560
+part=44/64
+m=6 count=259 xor=16458e555be3691e sum=6bcfe113c255a55c
+m=7 count=2695 xor=7f87927256fffd65 sum=b2748427e5f8b867
+m=8 count=27607 xor=75b267ac76424bac sum=265f20baaaba6a24
+m=9 count=223755 xor=10fa8836d65e8395 sum=a57d66a33af12bcf
+m=10 count=1131547 xor=9da9e1b7b1b8386f sum=b7765a36d724bac3
+m=11 count=1997607 xor=0fe2a9ab715f2cd5 sum=f26049043250573f
+m=12 count=259275 xor=b3a84e0246bc26a0 sum=0de5fcf0494d13a8
+m=13 count=141 xor=8c31cb8b95835594 sum=7b164c9dbd65e19c
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=652022 cliques=580881820 rows=32714332 tables=235738 passes=0 found=0 extensions=0
+m=11 checked=1655622 cliques=6451 rows=4927 tables=356 passes=0 found=0 extensions=0
+m=12 checked=259275 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=141 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=18048
+part=45/64
+m=6 count=258 xor=c4d047ae8d913049 sum=a01ccac45f9a7d5b
+m=7 count=2860 xor=b025f9848db6ada0 sum=1131af75f03bf9c8
+m=8 count=32246 xor=c51e573bfa80fd29 sum=d3a14866d0e32515
+m=9 count=285604 xor=50b02d9341527e08 sum=84d825f7d961e0b4
+m=10 count=1570776 xor=784c66feb282aeba sum=02466fd46b23212a
+m=11 count=3032520 xor=9f6dff516b61af07 sum=adc723eb5606757f
+m=12 count=400868 xor=9352170502c9f4bc sum=f2de265ada254e9e
+m=13 count=24 xor=fe1e67e09e1318d3 sum=c95f2c5313f40afb
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=944304 cliques=678868378 rows=41168767 tables=364977 passes=0 found=0 extensions=0
+m=11 checked=2518056 cliques=6151 rows=5357 tables=429 passes=0 found=0 extensions=0
+m=12 checked=400868 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=24 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=3072
+part=46/64
+m=6 count=258 xor=0162fcec94bb677b sum=685bcd13c941dda5
+m=7 count=2921 xor=90cb93c4799fe9d3 sum=4d851ee75f7abf89
+m=8 count=32523 xor=d46a2834f70baa22 sum=9f49793884bf0b5e
+m=9 count=298924 xor=0d2589386c68e61e sum=187244b67943528a
+m=10 count=1768550 xor=c5ab3c67cde3cb76 sum=e9bc28a26f9fce88
+m=11 count=3704321 xor=94be071798c4a9f0 sum=1c642ac6b544dc78
+m=12 count=597660 xor=a389a404e05457c3 sum=7152bc11cd22e5ff
+m=13 count=91 xor=a307ec48abf142c2 sum=49e0665ffda420f4
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=911765 cliques=1507003269 rows=94007876 tables=355102 passes=0 found=0 extensions=0
+m=11 checked=2930764 cliques=19230 rows=15933 tables=442 passes=0 found=0 extensions=0
+m=12 checked=597660 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=91 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=11648
+part=47/64
+m=6 count=258 xor=cbaba859a15faad8 sum=6a54150c718cbf7a
+m=7 count=2987 xor=dc5b7d1433575392 sum=105db8e50cc0b07e
+m=8 count=32394 xor=dbadbadeaa32f6f1 sum=ca9d8a1799fe09dd
+m=9 count=281826 xor=a771ec9ec342cbd1 sum=0ded193d51b00ec1
+m=10 count=1561695 xor=e8a0c94645a2c226 sum=ff3fb7cbaa1f0f96
+m=11 count=3169658 xor=8939bdb6e5505582 sum=34c6a7a4e8e64286
+m=12 count=475655 xor=2a78e28808ea203e sum=4046a56bc49fb3d0
+m=13 count=41 xor=bd157061e29215b0 sum=626b04d8fe6703f2
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=867196 cliques=783907011 rows=50206958 tables=315508 passes=0 found=0 extensions=0
+m=11 checked=2646828 cliques=6713 rows=5330 tables=401 passes=0 found=0 extensions=0
+m=12 checked=475655 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=41 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=5248
+part=48/64
+m=6 count=258 xor=25b5a3ef788627c7 sum=231e47ac5c12e79f
+m=7 count=2924 xor=9835cd847754fe6e sum=e02c460999aa08ac
+m=8 count=30616 xor=81ddd14e0567717e sum=e5a348d73cba59e8
+m=9 count=261936 xor=ad53eaa5b26d4022 sum=536570e8f02d10e8
+m=10 count=1417946 xor=635ba3f53646006c sum=c65b9ee9e5329cf2
+m=11 count=2687033 xor=0fd2ce470986f647 sum=a14f5a37f6417117
+m=12 count=333832 xor=caddc81030d39a24 sum=b80447db6a50f3da
+m=13 count=487 xor=4a79e777a6ff3fdb sum=17e0cbeb624c04ef
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=806658 cliques=762614060 rows=38426791 tables=266268 passes=0 found=0 extensions=0
+m=11 checked=2309273 cliques=20930 rows=13639 tables=518 passes=0 found=0 extensions=0
+m=12 checked=333832 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=487 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=62336
+part=49/64
+m=6 count=258 xor=038b031a58862793 sum=35a98c686cb4dfe5
+m=7 count=2927 xor=58c1dd712039a948 sum=c4a7d39442b87fea
+m=8 count=30266 xor=c5c261b57fd97aee sum=e71875d4546917c6
+m=9 count=252404 xor=c0434571a88f2e39 sum=f075261d91003899
+m=10 count=1317621 xor=c3ca516aa2819867 sum=222679b1b93c6753
+m=11 count=2404811 xor=89629f26edfa14c4 sum=78ce3617f44c5fcc
+m=12 count=315175 xor=4f316a243818d64c sum=d36a5ce706ac0440
+m=13 count=318 xor=3ecf32e5f98ba49f sum=750c36dbe15aae47
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=827228 cliques=595957497 rows=33264658 tables=291948 passes=0 found=0 extensions=0
+m=11 checked=2113323 cliques=13008 rows=10931 tables=324 passes=0 found=0 extensions=0
+m=12 checked=315175 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=318 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=40704
+part=50/64
+m=6 count=258 xor=30479701cb893fc3 sum=0b0d870f3899d89f
+m=7 count=2945 xor=a043b8263ec3effd sum=1d11733592bc0743
+m=8 count=31321 xor=2f9a91835f28b29b sum=c178c784facc14a1
+m=9 count=269785 xor=82150a9ee6b5e8df sum=16bd908e0aac05e5
+m=10 count=1447184 xor=432e69ecb97834dd sum=7954c3723a593a93
+m=11 count=2717165 xor=55306bfe168e8ec5 sum=0f4f04342a6fc4bf
+m=12 count=364871 xor=d636a22be4f372ee sum=e0254a565ce17afe
+m=13 count=174 xor=862f93691f4b2eed sum=4b513ea4ec9f3393
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=939184 cliques=625712429 rows=36766582 tables=334858 passes=0 found=0 extensions=0
+m=11 checked=2458072 cliques=10348 rows=7100 tables=384 passes=0 found=0 extensions=0
+m=12 checked=364871 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=174 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=22272
+part=51/64
+m=6 count=258 xor=794135a06f4f7d8a sum=1d62d488a1c518dc
+m=7 count=3002 xor=3167a5755a63753f sum=50691c305f797dab
+m=8 count=31774 xor=5259f795875284e6 sum=4aac0054491500a2
+m=9 count=264943 xor=55a5a1dbef7862f1 sum=2ef8042ef3bb95fb
+m=10 count=1340265 xor=1e8b87fafff89086 sum=a31295edde5e96b0
+m=11 count=2369610 xor=9baa54e4c03d75ee sum=7b372b1e33be870e
+m=12 count=336857 xor=b614765936ae5157 sum=b94b48d384ba600f
+m=13 count=226 xor=0ff41db0650dec92 sum=653745c654dc768c
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=861442 cliques=989234233 rows=48833204 tables=334317 passes=0 found=0 extensions=0
+m=11 checked=2107617 cliques=24573 rows=16832 tables=675 passes=0 found=0 extensions=0
+m=12 checked=336857 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=226 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=28928
+part=52/64
+m=6 count=258 xor=5232da8996ad5a31 sum=051c720fbbda9579
+m=7 count=3018 xor=a11f145e1ace13a4 sum=31bf2260fe3f8dd8
+m=8 count=31089 xor=7e11ad631fe54e53 sum=6315d9c37f5fcaf1
+m=9 count=247392 xor=f7399e70191a88a9 sum=36c5c29d7fd48897
+m=10 count=1182105 xor=f2caf50aca129fb3 sum=469d90b309a52bb3
+m=11 count=1994875 xor=18091848baea491c sum=1083b8f6d84dd2f4
+m=12 count=268424 xor=8edf85f55f87f65f sum=819f745ede0b7129
+m=13 count=386 xor=a15e0d248952d9d7 sum=21207bf79892f70f
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=801890 cliques=505542170 rows=34052779 tables=295135 passes=0 found=0 extensions=0
+m=11 checked=1777369 cliques=10994 rows=8498 tables=404 passes=0 found=0 extensions=0
+m=12 checked=268424 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=386 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=49408
+part=53/64
+m=6 count=258 xor=1a05a6633dcda4d8 sum=9d35ffbb4a0075bc
+m=7 count=3013 xor=cdff877f928ac6aa sum=2f1ade7f4c562332
+m=8 count=33840 xor=500b721d443bad82 sum=af5d27fab14a3a80
+m=9 count=304062 xor=6c5bd50430b06cc8 sum=703153bd9375617e
+m=10 count=1628485 xor=bdc5607eb2c30972 sum=aaa485557980a988
+m=11 count=2920248 xor=5f1f88a2e858c6bf sum=12f39190e4d8ed1b
+m=12 count=362335 xor=21dc1efca40435f1 sum=1b39595571af8da1
+m=13 count=335 xor=c0138b52777728e3 sum=78214bf20501c9e3
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=958644 cliques=611511626 rows=40241650 tables=325053 passes=0 found=0 extensions=0
+m=11 checked=2485515 cliques=7011 rows=5899 tables=418 passes=0 found=0 extensions=0
+m=12 checked=362335 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=335 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=42880
+part=54/64
+m=6 count=258 xor=bf5ca63c15c8cfde sum=bb89aa25e91e8b54
+m=7 count=2988 xor=66363d650b357c03 sum=83145f6261707db5
+m=8 count=32629 xor=3792ff12e28469ff sum=1ef81fd07a852843
+m=9 count=284528 xor=8c85dacc313929ef sum=1e6ee1997577a3bf
+m=10 count=1555802 xor=d1c8cb5a3372acaf sum=af92fe92bb675f03
+m=11 count=3025313 xor=721d77d1c087f9ce sum=420559f3643d13d8
+m=12 count=418910 xor=82cc35f034f17e37 sum=2c8791a212b0bce7
+m=13 count=303 xor=70349693a31d4f42 sum=e8a33d1e5a929342
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=891587 cliques=877421064 rows=46164534 tables=315475 passes=0 found=0 extensions=0
+m=11 checked=2508993 cliques=25912 rows=19973 tables=599 passes=0 found=0 extensions=0
+m=12 checked=418910 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=303 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=38784
+part=55/64
+m=6 count=258 xor=c52f08cd8533e597 sum=6461889db81b31c9
+m=7 count=2957 xor=823f735dee11e539 sum=4a3fe44d3707e46b
+m=8 count=33654 xor=063be1a49fbee49a sum=90eea03902bf35be
+m=9 count=328309 xor=33e6c7ae67106789 sum=66be60ce4fd4d717
+m=10 count=2059717 xor=9dd204a4af145391 sum=750a780c13e086ed
+m=11 count=4379466 xor=dd530451711890ae sum=fd9b08e31b273792
+m=12 count=638417 xor=39aff3de20dde7d9 sum=fb748deb6782c551
+m=13 count=348 xor=a30a305367b72ae3 sum=3ab9b6968f7bf407
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=968657 cliques=726123942 rows=35157010 tables=324204 passes=0 found=0 extensions=0
+m=11 checked=3253714 cliques=6609 rows=4701 tables=390 passes=0 found=0 extensions=0
+m=12 checked=638417 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=348 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=44544
+part=56/64
+m=6 count=258 xor=426ec71f437f781d sum=6ffbede9e11ccaed
+m=7 count=2884 xor=39ebea65e339bb47 sum=7f6da263d69743fb
+m=8 count=32264 xor=e921880746d1cf16 sum=f5cfc505fa5f75c0
+m=9 count=295393 xor=14db0815eaeb7516 sum=77198baf35c5d9b6
+m=10 count=1704476 xor=852c00aff1fb71db sum=f3af5f79fa09768b
+m=11 count=3428863 xor=613dcbc99ab8e731 sum=ca1b6a6588b823d1
+m=12 count=506728 xor=7c5121a4c726fbc3 sum=710c36147b0e1cf9
+m=13 count=309 xor=abe142400111c635 sum=e65375aacf652e03
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=819825 cliques=296822437 rows=16676211 tables=249384 passes=0 found=0 extensions=0
+m=11 checked=2597342 cliques=3960 rows=2966 tables=252 passes=0 found=0 extensions=0
+m=12 checked=506728 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=309 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=39552
+part=57/64
+m=6 count=258 xor=bb18575e1e751159 sum=89f90e54c902ab05
+m=7 count=2998 xor=940ff869eaefe20b sum=6b42ea1f3a67cd41
+m=8 count=35040 xor=83b22430b0084465 sum=1c14f27ed5d33819
+m=9 count=330804 xor=ddf54385e4212ce4 sum=6a0d361dee529fa4
+m=10 count=1866023 xor=f716e4c8b1b938b6 sum=1e7ebad2fe0d435c
+m=11 count=3527729 xor=26faea5ebebe2cc1 sum=bf7b66c7302009a9
+m=12 count=465046 xor=db6eefbf38a36072 sum=5c032d8b04f134fc
+m=13 count=245 xor=5c19d5763fa69a03 sum=acf34ef4947336e9
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=1072402 cliques=449676317 rows=27909137 tables=372960 passes=0 found=0 extensions=0
+m=11 checked=3035052 cliques=2744 rows=2083 tables=341 passes=0 found=0 extensions=0
+m=12 checked=465046 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=245 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=31360
+part=58/64
+m=6 count=258 xor=7fafd9e8288dd8ee sum=b3e1e273771ca57a
+m=7 count=2963 xor=fbab30eff6e43fd3 sum=4f18bad90694cc9d
+m=8 count=34238 xor=0bbeda78394b1e66 sum=acf9683eabc77d86
+m=9 count=313046 xor=8e16943796d70c88 sum=61b06ad9d126cae0
+m=10 count=1736896 xor=b4570bf7cbeeed1d sum=b5bca40495e2f413
+m=11 count=3299197 xor=7b8c1351abe7f72c sum=f1c929df9930324a
+m=12 count=438592 xor=1105b40a36543f11 sum=1478412817917087
+m=13 count=267 xor=ec398de8221e94ef sum=23a2ad7e5a8dad87
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=910969 cliques=417255690 rows=25721408 tables=306829 passes=0 found=0 extensions=0
+m=11 checked=2639538 cliques=2829 rows=2306 tables=317 passes=0 found=0 extensions=0
+m=12 checked=438592 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=267 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=34176
+part=59/64
+m=6 count=258 xor=cf1ed467b56878ba sum=5d1f125fe68604f8
+m=7 count=2740 xor=120c18435eac5c92 sum=4417057f323e4804
+m=8 count=30435 xor=a347c251f36d278a sum=6443a2728603db7e
+m=9 count=270687 xor=46f8942e9f8aa226 sum=0885a06e27cf7c3c
+m=10 count=1461603 xor=97101d5ef53797bc sum=a061e4dfaecac850
+m=11 count=2706188 xor=6818386e53305612 sum=ebad46ca3ec92ce8
+m=12 count=367173 xor=1df737f02404ea8c sum=3916174842b84bc8
+m=13 count=323 xor=5d53fd4af2efb2e0 sum=e67fca8f645a409c
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=811593 cliques=364086060 rows=20603946 tables=269579 passes=0 found=0 extensions=0
+m=11 checked=2223688 cliques=4977 rows=3970 tables=290 passes=0 found=0 extensions=0
+m=12 checked=367173 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=323 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=41344
+part=60/64
+m=6 count=258 xor=2d3cd1a92eadaf42 sum=db301cf41e892534
+m=7 count=2776 xor=3dc863924de921e7 sum=add2d154d91cdc59
+m=8 count=28972 xor=5a4933aeecf3143e sum=a84880b82f32e67e
+m=9 count=233254 xor=3e08f2dea1461da8 sum=b1114ffe1c8fc3c8
+m=10 count=1132877 xor=b7deb5bac527ac56 sum=f792572f63ed1ec2
+m=11 count=1882247 xor=3f57f4fd720ccece sum=a558cfb0175145b8
+m=12 count=218933 xor=cffc6996c1a1dcb0 sum=fd84d18986059a20
+m=13 count=54 xor=264888e90ea8ecd3 sum=adeb11a5e6c1aaaf
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=713385 cliques=230043734 rows=14279518 tables=220828 passes=0 found=0 extensions=0
+m=11 checked=1676465 cliques=1065 rows=906 tables=164 passes=0 found=0 extensions=0
+m=12 checked=218933 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=54 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=6912
+part=61/64
+m=6 count=258 xor=3335658f1ad7faa0 sum=abf9e6876b6a632c
+m=7 count=2943 xor=5553898fa55713da sum=e3536b058bc80ae2
+m=8 count=31204 xor=aa8e50b5a3470cd2 sum=4cc119495e2bbbd2
+m=9 count=269529 xor=72a3f2b274e13ce9 sum=8d044a813c1e8ef7
+m=10 count=1432615 xor=5da220893a3023ea sum=cbac91ffd405aac4
+m=11 count=2555394 xor=2cc8d98f9293f20d sum=65c6f0fc2e23633d
+m=12 count=320424 xor=96c34527b7485293 sum=8f359ae88ad6403d
+m=13 count=137 xor=5371429fea054e9c sum=1fc47970e4e3cd14
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=826635 cliques=271307683 rows=13539128 tables=230730 passes=0 found=0 extensions=0
+m=11 checked=2176287 cliques=3394 rows=2755 tables=233 passes=0 found=0 extensions=0
+m=12 checked=320424 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=137 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=17536
+part=62/64
+m=6 count=258 xor=15d9038258eadd55 sum=a6cc83c1070663d5
+m=7 count=2947 xor=725e7c98711eec18 sum=1c0215127f2f97dc
+m=8 count=32184 xor=343435a4814bd7ea sum=7c10c78315444b52
+m=9 count=275319 xor=a674955584e0b188 sum=b38787ae72c19c36
+m=10 count=1431361 xor=46fdcdc16c00e8a3 sum=f55f438a3f9a2c5b
+m=11 count=2622956 xor=15fa2e4c84489b76 sum=40295162fba804c6
+m=12 count=362705 xor=3ea73439a17ff539 sum=1241d222b2ab35f1
+m=13 count=467 xor=ba96d41dc6ddc2f6 sum=a57b39419c4b995c
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=899863 cliques=433442510 rows=25634747 tables=283732 passes=0 found=0 extensions=0
+m=11 checked=2307930 cliques=9821 rows=8296 tables=353 passes=0 found=0 extensions=0
+m=12 checked=362705 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=467 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=59776
+part=63/64
+m=6 count=258 xor=fd6d44082b979cae sum=2ce697971b55baf2
+m=7 count=2808 xor=bf120ea31d971ebb sum=e86053aa5411affb
+m=8 count=27970 xor=c98f9e980e44ec2d sum=ad0c933195512a91
+m=9 count=212751 xor=d407fe938f96d97d sum=7aceb1527b998d8f
+m=10 count=1011405 xor=e824ead583e2c6b8 sum=ba69b37ce59e9dd2
+m=11 count=1775561 xor=ace9ce7b411d1582 sum=17b53198260751ec
+m=12 count=263624 xor=a3e4c2a92b691f4e sum=e95ab1419b4c2138
+m=13 count=414 xor=885cb442233f7ee0 sum=9dbca8e04f38bc22
+m=14 count=0 xor=0000000000000000 sum=0000000000000000
+m=10 checked=676884 cliques=608351685 rows=37826978 tables=229128 passes=0 found=0 extensions=0
+m=11 checked=1576644 cliques=9974 rows=7665 tables=398 passes=0 found=0 extensions=0
+m=12 checked=263624 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=0
+m=13 checked=414 cliques=0 rows=0 tables=0 passes=0 found=0 extensions=52992
