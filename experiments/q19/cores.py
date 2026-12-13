@@ -25,6 +25,7 @@ def main() -> int:
     if args.jobs < 1 or 3060 % args.jobs:
         parser.error("--jobs must be a positive divisor of 3060")
     matrix = MATRIX.read_text()
+
     def run_shard(shard: int) -> tuple[int, str, dict[int, int]]:
         start = 3060 * shard // args.jobs
         end = 3060 * (shard + 1) // args.jobs
@@ -37,10 +38,13 @@ def main() -> int:
         )
         line = next((line for line in result.stdout.splitlines() if line.startswith("keep14 ")), "")
         match = re.search(r"histogram=(\{.*?\})", line)
-        if not match:
-            raise RuntimeError(f"missing histogram for shard {shard}: {result.stdout}")
+        prefix = f"keep14 range={start}..{end} tested={end - start}/3060 "
+        if not match or not line.startswith(prefix):
+            raise RuntimeError(f"incomplete result for shard {shard}: {result.stdout}")
         histogram = ast.literal_eval(match.group(1))
-        return shard, line, {int(key): int(value) for key, value in histogram.items()}
+        if sum(histogram.values()) != end - start or any(v <= 0 for v in histogram.values()):
+            raise RuntimeError(f"bad histogram for shard {shard}: {histogram}")
+        return shard, line, histogram
 
     merged: dict[int, int] = {}
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
