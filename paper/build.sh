@@ -24,6 +24,8 @@ sed -e 's|../../matrices/|../certificates/|g' -e 's|../paired-rows/seeds/|../cer
     "$q18/README.md" >"$anc/q18/README.md"
 cp ../verify.rs "$anc/"
 cp ../verification/*.rs "$anc/verification/"
+mkdir -p "$anc/q19"
+sed 's|../../verification/parity.rs|../verification/parity.rs|' ../experiments/q19/odd.rs >"$anc/q19/odd.rs"
 sed 's|../../verification/parity.rs|../verification/parity.rs|' "$q18/repair.rs" >"$anc/q18/repair.rs"
 cp -R "$q18/records" "$q18/seeds" "$anc/q18/"
 cp ../matrices/beta_Q15_le_9.txt "$anc/q18/seeds/cohen.txt"
@@ -57,6 +59,8 @@ find "$anc" -name .DS_Store -delete
   python3 check_records.py
   python3 controls.py
   python3 q18/verify.py
+  rustc --edition=2021 -O q19/odd.rs -o odd19
+  ./odd19
   python3 lean/check.py
   python3 q18/blockers.py --lean --z3
 )

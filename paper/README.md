@@ -1,4 +1,4 @@
-# Exact Metric Dimensions and Detecting-Matrix Certificates for Hypercubes
+# Exact Metric Dimensions of Hypercubes through Dimension 18
 
 [PDF](main.pdf) · [LaTeX](main.tex) · [Bibliography](references.bib) · [Source with proof files](arxiv.tar.gz) · [arXiv fields](metadata.txt)
 
@@ -26,7 +26,8 @@ every possible hidden string.
 5. Section 8 explains [how the ten guesses for Q₁₈ were found](../experiments/q18/).
    Section 9 separates quick checks from full replays. The appendices
    cover the paired construction, earlier certificates and the integer
-   arithmetic used in the programs.
+   arithmetic used in the programs. Appendix D gives the
+   [odd-order symmetry restriction for Q₁₉](../experiments/q19/#odd-order-row-symmetries).
 
 The [Lean files](../experiments/q16/lean/) check the upper-bound certificates
 at width 18 and selected reductions. The global exclusion depends on the
@@ -78,7 +79,8 @@ From the repository root, run `./paper/build.sh`. This needs pdfLaTeX,
 BibTeX, the plainurl bibliography style, the packages named in the preamble, Rust 2021 on a 64-bit target,
 Python 3.10+, Lean 4.34.1 and Z3. The build checks a newly unpacked
 distribution before replacing the PDF and archive. Its quick checks include
-the 64 saved partition records. [Preflight](preflight.py) also checks
+the 64 saved partition records. The build also repeats the full odd-order
+symmetry exclusion for Q₁₉. [Preflight](preflight.py) checks
 archive paths, internal documentation links, reference keys, title, author and
 abstract before generating the submission fields. Follow the [reproduction guide](../REPRODUCIBILITY.md)
 to regenerate the full computation.

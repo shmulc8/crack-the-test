@@ -1,6 +1,6 @@
 # Priority and attribution for the hypercube manuscript
 
-Review dated 13 December 2026 (Asia/Jerusalem). This covers [the revised paper](main.tex), including the results in Appendices A and B. The [separate analytic preprint](../preprint/NOVELTY.md) and exploratory searches at 19 are outside this assessment. A negative search result is provisional. The manuscript states the theorems directly and avoids claims of first discovery.
+Review dated 13 December 2026 (Asia/Jerusalem). This covers [the revised paper](main.tex), including the results in Appendices A and B. Appendix D was added after the main search. A targeted follow-up for that result is recorded separately below. The [separate analytic preprint](../preprint/NOVELTY.md) and other exploratory searches at 19 are outside this assessment. A negative search result is provisional. The manuscript states the theorems directly and avoids claims of first discovery.
 
 ## Numerical results
 
@@ -27,6 +27,10 @@ The reverse implication from an arbitrary sign detector to a binary detector wit
 | Short collisions and covering | [Hertz, introduction](https://www.gerad.ca/~alainh/Hypercubes.pdf) describes earlier optimization of unresolved pairs. The exclusion here forces a relation on at most 12 columns. Enlarging smaller supports without increasing total cost and taking complements permits [Schönheim's Theorem I](https://msp.org/pjm/1964/14-4/pjm-v14-n4-p29-s.pdf) to give at least 12 six-sets at n = 18. Hence 12·64 = 768. The covering inequality is classical. The universal lower bounds 4, 40, 16, 128 and 768 are not claims of sharpness. The minimum 544 for 9×16 is restricted to minimum projective distance at least 7. An unrestricted example gives 368. |
 | Construction machinery | [Mow, p. 96](https://doi.org/10.1109/TIT.2008.2008139), Theorem 7 equation (8) supplies the binary-to-sign augmentation. Theorem 8 supplies the paired construction. Using the total number B(k) of set bits in 0,…,k−1, the classical widths B(10) = 15 for nine binary rows, B(10)+1 = 16 for ten sign rows and B(5)+5 = 10 for five ternary rows are construction benchmarks only. Compare also the [reproduction script](../experiments/finite-bounds/compare_mow.py). |
 | Ternary Appendix A | For binary inputs, changing 0/1 to ±1 preserves injectivity by affine rescaling. [Kulhandjian, D'Amours and Kulhandjian, `II](https://arxiv.org/pdf/1902.09526#page=2) report widths 5 and 8 at heights 3 and 4. No prior matching determination of width 11 at height 5, its 30 classes or the support profile (12 classes at radius 5 and 18 at 6) was located. Priority here is less secure because related coding papers use different alphabets and terminology. The nonextension theorem concerns only the specified 5×6 and 5×11 paired family. |
+
+## Follow-up on Appendix D
+
+A targeted search for symmetry groups, stabilizers, cyclic constructions, and automorphisms of hypercube resolving sets and detecting matrices located [Nikolić, Čangalović and Grujičić](https://rfos.fon.bg.ac.rs/handle/123456789/1688). The abstract describes the use of hypercube symmetries in a greedy upper-bound heuristic. Appendix D concerns a different question, the possible stabilizer of a single hypothetical 10×19 matrix under signed row permutations acting on its column pairs. The search did not locate this restriction elsewhere. This was a narrower follow-up, with limited full-text coverage. No priority claim is made for group-based symmetry reduction, Cauchy's theorem, or the use of column orbits. The result leaves both possible values for Q₁₉ open.
 
 ## Evidence and limitations
 
