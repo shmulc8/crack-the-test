@@ -30,27 +30,29 @@
 \maketitle
 
 \begin{abstract}
-A landmark is a fixed binary string. Its distance from an unknown
-string counts the positions in which the two differ. The metric
-dimension of a hypercube is the minimum number of landmarks needed
-to identify every vertex from its distances to them. We prove that this minimum is 10
-in dimensions 16, 17 and 18. We exhibit ten landmarks in dimension
-18 and prove by exhaustive search that nine cannot suffice even
-in dimension 16. The proof recovers the earlier value 9 in
-dimensions 14 and 15.
+We prove that the binary hypercubes of dimensions 16, 17 and 18
+all have metric dimension 10. We construct ten landmarks that
+resolve the 18-cube, improving the upper bound of 11 given by Hertz.
+Conversely, every choice of nine landmarks in the 16-cube leaves
+two vertices at distance at most 12 with identical distance lists.
+A covering argument then forces at least 768 indistinguishable pairs
+for any nine landmarks in the 18-cube.
 
-The key is to choose two landmarks as close as possible, allowing
-each landmark to be replaced by its bitwise complement. If they differ
-in at most six coordinates, we first enumerate the possibilities on
-the coordinates where they agree. We then test how the remaining
-coordinates can be filled in. Otherwise, representing the nine landmarks
-as rows of signs gives five mutually orthogonal rows. Walsh inversion
-reduces these five rows to three cases.
+The computer-assisted proof splits the search at a closest pair of
+landmarks, allowing each landmark to be replaced by its complement.
+If the pair differs in at most six coordinates, we enumerate the
+possible restrictions to the coordinates where they agree and give
+an exact criterion for extending each restriction. Otherwise, five
+of the nine landmarks must be mutually orthogonal when written as
+sign vectors. Walsh inversion reduces these five rows to three cases
+up to symmetry.
 
-In dimension 18, any nine landmarks leave at least 768 pairs of
-vertices indistinguishable. We also prove that for 15, 16 or 17 coins of two known
-weights, the minimum number of weighings chosen in advance to
-identify all the heavy coins is nine.
+The proof also recovers metric dimension 9 in dimensions 14 and 15.
+We show that the largest set of binary vectors of length eight with
+distinct subset sums has size 14. Together with an explicit binary
+detecting matrix with nine rows and 17 columns, this proves that
+for 15, 16 or 17 coins, each of one of two known weights, exactly
+nine nonadaptive weighings are necessary and sufficient.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
