@@ -947,11 +947,37 @@ and $1,4,12,33$ for nine rows. Multiplication by $2^{n-12}$
 gives the table.
 \end{proof}
 
-If ten landmarks resolve $Q_{19}$, deleting any one of them leaves
-at least $4\,224$ pairs distinguished only by that landmark.
-No pair can be counted for two different deletions. Thus at least $42\,240$ unordered pairs of vertices at
-distance at most twelve must have distance vectors differing in
-exactly one entry.
+In every minimum resolving set of $Q_{18}$, at least $7\,680$
+unordered pairs at distance at most twelve are distinguished by
+exactly one landmark. Indeed, deleting any one of the ten landmarks
+leaves at least $768$ such pairs unresolved by Corollary~\ref{cover}.
+Each of these pairs was distinguished only by the deleted landmark,
+so the ten collections are disjoint. If ten landmarks resolve $Q_{19}$,
+the same argument gives at least $10\cdot4\,224=42\,240$ such pairs.
+
+\paragraph{Indistinguishable coin configurations.}
+For a binary weighing matrix $B$, let $N_j$ count unordered pairs of
+distinct configurations $x,y$ with $Bx=By$ and $\bigl||x|-|y|\bigr|=j$.
+The sign matrix $W$ constructed in Lemma~\ref{augment} satisfies
+\[
+ C(W)=2N_0+N_1
+\]
+even when $B$ is not detecting. Indeed, the outputs agree exactly when $Bx=By$
+and $t+|x|=u+|y|$ for the two extra bits $t,u$. If $x=y$ this forces
+identical inputs. Otherwise there are two choices for $(t,u)$ when
+$j=0$, one when $j=1$, and none when $j\ge2$.
+Thus $N_0+N_1\ge C(W)/2$. By Corollary~\ref{cover}, eight fixed
+weighings of $15$, $16$ or $17$ coins leave at least $8$, $64$ or
+$384$ indistinguishable pairs, respectively, in which the numbers of
+heavy coins differ by at most one. In each of these pairs the configurations
+differ in at most twelve positions, since deleting the extra bit cannot
+increase their distance.
+
+For eleven fixed weighings of
+$28$ coins, the Fourier bound in
+Corollary~\ref{morepairs} below gives at least $1\,203\,255$
+indistinguishable pairs whose numbers of heavy coins differ by at most
+one, without the restriction on distance.
 
 \section{Fourier bounds and asymptotic estimates}\label{sec:fourier}
 Section~\ref{sec:count} counted pairs by the support of their
@@ -1533,6 +1559,7 @@ $q$ & $n$ & $D$ & $10^6R$ & $10^3\rho$ & $10^6 J$, at least\\
 \end{tabular}
 \end{center}
 
+The first row improves the bound of Corollary~\ref{gridpairs}.
 \begin{corollary}\label{morepairs}
 Every twelve landmarks in $Q_{29}$ leave at least $2\,406\,510$
 unordered pairs unresolved.
@@ -1966,7 +1993,7 @@ which proves the lower bound. For the upper bound, append a $+1$ column
 to the ten-row certificate and duplicate its first row, changing the
 new entry to $-1$ in the copy. Subtraction recovers the new bit.
 This also recovers the bound in Hertz \cite[Table 2]{hertz2020}.
-If ten landmarks suffice, at least $42\,240$ vertex pairs must
+If ten landmarks suffice, at least $42\,240$ unordered pairs at distance at most twelve must
 be distinguished by just one landmark (see the argument following Corollary~\ref{cover}).
 Moreover, the sign matrix admits no nontrivial symmetry of odd
 order (Theorem~\ref{thm:odd}).
