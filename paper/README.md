@@ -1,4 +1,4 @@
-# Metric Dimension of Hypercubes: Exact Values, Fourier Bounds, and Detecting Matrices
+# Fourier Lower Bounds and Exact Values for the Metric Dimension of Hypercubes
 
 [PDF](main.pdf) · [Review checks](REVIEW.md) · [LaTeX](main.tex) · [Bibliography](references.bib) · [Source with proof files](arxiv.tar.gz) · [arXiv fields](metadata.txt)
 
@@ -9,8 +9,8 @@ every possible hidden string.
 
 ## Reading the proof
 
-1. Section 1 states the five exact values and summarizes the main
-   contributions on page 2. Figure 1 (p. 3) shows how two distances
+1. Section 1 compares the Fourier and entropy bounds, explains the covering
+   argument and states the five exact values on page 2. Figure 1 (p. 3) shows how two distances
    recover the mismatch counts in two blocks.
 2. Section 2 converts landmarks to sign matrices, counts unresolved pairs
    by the support of a relation and gives the weighing certificates.

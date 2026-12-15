@@ -11,7 +11,7 @@
 \usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{
-  pdftitle={Metric Dimension of Hypercubes: Exact Values, Fourier Bounds, and Detecting Matrices},
+  pdftitle={Fourier Lower Bounds and Exact Values for the Metric Dimension of Hypercubes},
   pdfauthor={Shmulik Cohen},
   pdfkeywords={metric dimension, hypercube, detecting matrix, coin weighing}
 }
@@ -31,7 +31,7 @@
 \newcommand{\R}{\mathbb R}
 \newcommand{\T}{\mathbb T}
 \DeclareMathOperator{\Var}{Var}
-\title{Metric Dimension of Hypercubes:\\Exact Values, Fourier Bounds, and Detecting Matrices}
+\title{Fourier Lower Bounds and Exact Values\\for the Metric Dimension of Hypercubes}
 \author{Shmulik Cohen\\\normalsize Tel Aviv University, Tel Aviv, Israel\\\normalsize\href{mailto:shmulikcohen@mail.tau.ac.il}{\texttt{shmulikcohen@mail.tau.ac.il}}}
 \date{December 2026}
 
@@ -39,27 +39,26 @@
 \maketitle
 
 \begin{abstract}
-We give a unified proof that the metric dimension of the binary
-hypercube is 9 in dimensions 14 and 15 and 10 in dimensions 16, 17
-and 18. We partition the candidate resolving sets according
-to the minimum distance between two landmarks, allowing either
-landmark to be complemented. A computer-assisted enumeration rules
-out nine landmarks in dimension 16, while an explicit construction
-resolves the 18-dimensional cube with ten landmarks.
+We improve the second-order term in the entropy lower bound for the
+metric dimension of the binary hypercube. We express the probability
+that two independent uniform vertices have identical distance vectors
+as a Fourier integral and bound it by a change of measure. In 999 of
+the 1,006 dimensions from 20 through 1,025, our finite estimates
+improve the integer lower bound given by parity-conditioned entropy.
+In dimension 29, adapting the measure to the landmarks raises this
+bound from twelve to thirteen.
 
-For larger dimensions we express the probability of equal distance
-vectors for two independent uniform vertices as a Fourier integral.
-A change of measure improves the second-order term in the
-parity-conditioned entropy bound. Our finite lower bounds exceed
-the integer bound from the same entropy inequality in
-999 of the 1,006 dimensions from 20 through 1,025. In dimension 29,
-adapting the sampling distribution to the landmarks shows that at
-least thirteen landmarks are necessary.
+A second method bounds the number of pairs that the landmarks fail
+to distinguish. We find such pairs at small Hamming distance in
+lower-dimensional subcubes and use a covering argument to account
+for overlap. In dimension 18 this gives at least 768 unresolved
+pairs for every choice of nine landmarks.
 
-We also exploit the connection between hypercube metric dimension
-and detecting matrices to construct resolving sets of sizes 12 and
-14 in dimensions 22 and 27, respectively, and to determine the exact
-number of nonadaptive weighings required for 15 through 17 coins.
+We determine the metric dimension exactly in five consecutive
+dimensions. It is nine in dimensions 14 and 15 and ten in dimensions
+16, 17 and 18. The proof combines an enumeration based on the closest
+pair of landmarks up to complementation with explicit constructions
+from detecting matrices.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -111,58 +110,17 @@ in \cite{cohen}, and left open whether nine landmarks suffice
 for $Q_{16}$.
 
 \subsection{Main results}
-\begin{theorem}\label{thm:main}
-The metric dimensions of the binary hypercubes in dimensions
-14 through 18 are
-\[
- \beta(Q_{14})=\beta(Q_{15})=9,\qquad
- \beta(Q_{16})=\beta(Q_{17})=\beta(Q_{18})=10.
-\]
-\end{theorem}
-In a preliminary version of this work \cite{cohen}, we determined
-the values for $Q_{14}$ and $Q_{15}$. They are recorded in OEIS
-A303735 \cite{oeisA303735}. Here Lemma~\ref{fourteen} excludes
-eight landmarks in $Q_{14}$ by a different enumeration. The exclusions
-in dimensions 14 and 16 rely on exhaustive computations in Rust.
-Appendix~\ref{app:replay} specifies which steps are formalized in Lean.
+We obtain lower bounds by counting unresolved pairs in two ways.
+A positive count for every set of $q$ landmarks proves that at
+least $q+1$ are necessary.
 
-\paragraph{Main contributions.}
-For $Q_{16}$ we choose two landmarks at minimum distance after allowing
-complements. If they differ in at most six positions, we give an exact
-test for completing the remaining landmarks from the coordinates of
-agreement. Otherwise, Walsh inversion leaves only three configurations
-of five mutually orthogonal sign rows up to symmetry. For $Q_{29}$ we
-show that even the best fixed sampling distribution on our Fourier
-grid fails to exclude twelve landmarks by Jensen's inequality. Adapting
-the distribution to the landmarks on the same grid succeeds.
-Finally, we use a classification of extremal five-row ternary matrices
-to prove that no member of a specified family of Mow's paired
-constructions \cite{mow} extends from 17 to 18 columns.
-
-To see what changes, combine $\beta(Q_{15})=9$ with the constructions
-of Hertz \cite[Tables 1 and 2]{hertz2020}. These give
-\[
- 9\le\beta(Q_{16})\le\beta(Q_{17})\le10,\qquad
- 9\le\beta(Q_{18})\le11.
-\]
-Indeed, fixing the last bit to zero makes its contribution to every
-distance known, so deleting that coordinate preserves resolution.
-We raise the lower bound at dimension 16 to ten and reduce the upper
-bound at dimension 18 to ten. The same argument now gives
-\[
- 10\le\beta(Q_{16})\le\beta(Q_{17})\le\beta(Q_{18})\le10.
-\]
-
-The enumeration also gives lower bounds on the number of unresolved
-pairs. If two vertices are indistinguishable, flipping any bit on which
-they agree in both vertices preserves the tie. Thus a single unresolved
-pair at short distance yields many others. A covering argument extends
-these bounds to larger cubes (Corollary~\ref{cover}).
-
-Fourier analysis lets us bound the same count without enumerating
-the landmark sets. We express the probability that two
-independent uniform vertices have the same distance vector as a Fourier
-integral. Both the entropy estimate and our Fourier bound have the
+\paragraph{Fourier lower bounds.}
+Two independent uniform vertices have the same distance vector
+with probability at least $2^{-n}$, since they may coincide.
+Any excess over $2^{-n}$ comes from unresolved pairs. We express
+this probability as a Fourier integral and choose a measure that
+concentrates where the integrand is large.
+Both the entropy estimate and our Fourier bound have the
 classical leading term $2n/\log_2 n$. They differ in the next term.
 \[
 \begin{aligned}
@@ -188,6 +146,60 @@ narrowing the interval from $[12,15]$ to $[13,15]$.
 Section~\ref{sec:comparison} gives both calculations, and
 Appendix~\ref{app:certificates} gives the upper bound.
 
+For this last example we show why the choice of measure matters.
+On the grid of Section~\ref{sec:grid}, even the best fixed measure
+falls short in Jensen's inequality. Choosing the measure after
+observing the signs of the inner products between rows suffices.
+
+\paragraph{Counting pairs in subcubes.}
+Fix any two coordinates of $Q_{18}$. For any nine landmarks,
+our enumeration in dimension 16 guarantees an unresolved pair
+differing in at most twelve of the remaining coordinates.
+Changing any common bit of both vertices preserves the equality
+of their distance vectors. Thus a single pattern of differences
+gives many pairs, but it may recur for different choices of the
+two fixed coordinates. We bound this overlap using a covering
+number and obtain at least $768$ distinct unordered pairs
+(Corollary~\ref{cover}).
+
+\paragraph{Exact values.}
+\begin{theorem}\label{thm:main}
+The metric dimensions of the binary hypercubes in dimensions
+14 through 18 are
+\[
+ \beta(Q_{14})=\beta(Q_{15})=9,\qquad
+ \beta(Q_{16})=\beta(Q_{17})=\beta(Q_{18})=10.
+\]
+\end{theorem}
+In a preliminary version of this work \cite{cohen}, we determined
+the values for $Q_{14}$ and $Q_{15}$. They are recorded in OEIS
+A303735 \cite{oeisA303735}. Here Lemma~\ref{fourteen} excludes
+eight landmarks in $Q_{14}$ by a different enumeration. The exclusions
+in dimensions 14 and 16 rely on exhaustive computations in Rust.
+Appendix~\ref{app:replay} specifies which steps are formalized in Lean.
+
+
+For $Q_{16}$ we choose two landmarks at minimum distance after allowing
+complements. If they differ in at most six positions, we give an exact
+test for completing the remaining landmarks from the coordinates of
+agreement. Otherwise, Walsh inversion leaves only three configurations
+of five mutually orthogonal sign rows up to symmetry.
+
+To see what changes, combine $\beta(Q_{15})=9$ with the constructions
+of Hertz \cite[Tables 1 and 2]{hertz2020}. These give
+\[
+ 9\le\beta(Q_{16})\le\beta(Q_{17})\le10,\qquad
+ 9\le\beta(Q_{18})\le11.
+\]
+Indeed, fixing the last bit to zero makes its contribution to every
+distance known, so deleting that coordinate preserves resolution.
+We raise the lower bound at dimension 16 to ten and reduce the upper
+bound at dimension 18 to ten. The same argument now gives
+\[
+ 10\le\beta(Q_{16})\le\beta(Q_{17})\le\beta(Q_{18})\le10.
+\]
+
+\paragraph{Constructions.}
 The constructions use matrices whose column subset sums are all
 distinct. We call such matrices \emph{detecting}. A landmark gives
 a row of signs, a weighing gives a binary row, and half the difference

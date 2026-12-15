@@ -1,11 +1,11 @@
 Title
-Metric Dimension of Hypercubes: Exact Values, Fourier Bounds, and Detecting Matrices
+Fourier Lower Bounds and Exact Values for the Metric Dimension of Hypercubes
 
 Authors
 Shmulik Cohen
 
 Abstract
-We give a unified proof that the metric dimension of the binary hypercube is 9 in dimensions 14 and 15 and 10 in dimensions 16, 17 and 18. We partition the candidate resolving sets according to the minimum distance between two landmarks, allowing either landmark to be complemented. A computer-assisted enumeration rules out nine landmarks in dimension 16, while an explicit construction resolves the 18-dimensional cube with ten landmarks. For larger dimensions we express the probability of equal distance vectors for two independent uniform vertices as a Fourier integral. A change of measure improves the second-order term in the parity-conditioned entropy bound. Our finite lower bounds exceed the integer bound from the same entropy inequality in 999 of the 1,006 dimensions from 20 through 1,025. In dimension 29, adapting the sampling distribution to the landmarks shows that at least thirteen landmarks are necessary. We also exploit the connection between hypercube metric dimension and detecting matrices to construct resolving sets of sizes 12 and 14 in dimensions 22 and 27, respectively, and to determine the exact number of nonadaptive weighings required for 15 through 17 coins.
+We improve the second-order term in the entropy lower bound for the metric dimension of the binary hypercube. We express the probability that two independent uniform vertices have identical distance vectors as a Fourier integral and bound it by a change of measure. In 999 of the 1,006 dimensions from 20 through 1,025, our finite estimates improve the integer lower bound given by parity-conditioned entropy. In dimension 29, adapting the measure to the landmarks raises this bound from twelve to thirteen. A second method bounds the number of pairs that the landmarks fail to distinguish. We find such pairs at small Hamming distance in lower-dimensional subcubes and use a covering argument to account for overlap. In dimension 18 this gives at least 768 unresolved pairs for every choice of nine landmarks. We determine the metric dimension exactly in five consecutive dimensions. It is nine in dimensions 14 and 15 and ten in dimensions 16, 17 and 18. The proof combines an enumeration based on the closest pair of landmarks up to complementation with explicit constructions from detecting matrices.
 
 Comments
 40 pages. Includes ancillary source code, certificates and verification instructions.
