@@ -81,7 +81,7 @@ different weights. The guesses remain fixed throughout.
 
 The first line limits a particular proof technique. It does not assert
 that the true probability is below 1 times the threshold. The last line
-rules out twelve guesses. See [Sections 4 and 5.2](../paper/main.pdf) for the exact
+rules out twelve guesses. See [Section 5.2 and Appendix E.2](../paper/main.pdf) for the exact
 integer comparison.
 
 ## Translating the margin back into pairs
@@ -103,7 +103,7 @@ bound of 13 landmarks. The known upper bound is 15.
 On the continuous frequency space, start by choosing a random point
 on a sphere and keeping its first q coordinates. A linear map stretches
 the resulting ball in some directions and shrinks it in others. Its axes
-depend on correlations between the guesses. Section 5.3 proves how much
+depend on correlations between the guesses. Section 5.3 and Appendix E.3 show how much
 this helps even when we know only that the correlations are odd. It gives
 a natural-log gap of at least 0.008925. Multiplying exp(0.008925) − 1
 by 2²⁸ and rounding up proves **at least 2,406,510 unresolved pairs**

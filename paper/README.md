@@ -21,14 +21,15 @@ every possible hidden string.
 4. Section 4 derives the Fourier integral and the asymptotic lower bound.
 5. Section 5 gives finite lower bounds using projections of spheres,
    discrete measures, deformations and a degree-four harmonic correction.
-   Figure 3 (p. 22) compares the three tests for twelve landmarks in dimension 29.
+   Figure 3 (p. 21) compares the three tests for twelve landmarks in dimension 29.
 6. Section 6 uses ternary matrices to construct resolving sets for
    dimensions 22 and 27.
 7. Section 7 discusses open problems, including dimension 19.
 
 Appendices A–D cover the ternary classification, earlier certificates,
 integer encodings and the symmetry restriction in dimension 19.
-Appendix E gives numerical enclosures and Appendix F explains what
+Appendix E follows Sections 5.1–5.4 in order, with the derivations and
+numerical error bounds for each method. Appendix F explains what
 the checks establish. The [supplement](supplement.md) describes the
 18-cube search and reproduces the four earlier certificates.
 

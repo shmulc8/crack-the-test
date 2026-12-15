@@ -1226,11 +1226,21 @@ $2^n\le(n+1)^q$. Divide \eqref{estimate} by $q/2$ and convert to bits.
 \end{proof}
 
 \section{Finite lower bounds}\label{sec:finite}
-We return to binary inputs. For fixed $q$ and $n$, our aim is to
-prove that $\ln(2^nP_W)>0$ for every $q\times n$ sign matrix $W$.
-We call a certified lower bound on this logarithm the \emph{gap}.
-A positive gap excludes $q$ landmarks and gives $\beta(Q_n)\ge q+1$.
-Appendix~\ref{app:numeric} gives the rounding and truncation bounds.
+We return to binary inputs. Even a perfect set of landmarks gives
+the same distance vector twice when we draw the same vertex twice.
+This happens with probability $2^{-n}$. Any excess over this value
+comes from distinct vertices that the landmarks fail to distinguish.
+Our task is to prove such an excess for \emph{every} choice of $q$
+landmarks, however small the excess may be.
+
+We measure it on a logarithmic scale. By \eqref{count-probability},
+\[
+ \ln(2^nP_W)=\ln\bigl(1+2^{1-n}C(W)\bigr).
+\]
+We call a certified lower bound on this quantity the \emph{gap}.
+A positive gap rules out $q$ landmarks and proves $\beta(Q_n)\ge q+1$.
+The tests below differ in how much they use about the unknown matrix
+$W$. Appendix~\ref{app:numeric} gives the calculations in the same order.
 
 \begin{theorem}\label{finite}
 The following are lower bounds on the number of landmarks.
@@ -1266,69 +1276,34 @@ already follow from the product bound and the tables of Lu and Ye
 as detailed in Appendix~\ref{app:certificates}.
 
 \subsection{A finite bound from projections of spheres}\label{sphere}
-Every sign column has length $\sqrt q$. With a rotationally
-invariant distribution, all projections onto these columns therefore
-have the same law. Let $T$ be the first $q$ coordinates of a point
+Every sign column has length $\sqrt q$. If the sampling distribution
+is rotationally invariant, the projection onto any one column has
+the same law as the projection onto any other. The resulting
+bound depends only on the dimensions of $W$.
+
+Let $T$ be the first $q$ coordinates of a point
 uniform on the radius-$R$ sphere in $\R^D$, where $0<R\le1$ and
 $D>q+2$. The shortest nonzero even shift on the torus has length
 $\pi/\sqrt2>2R$, so the supports in Lemma~\ref{variational} are disjoint.
-Put $b=(D-q)/2$, $s=D/2$, and let $\psi_0$ denote the logarithmic
-derivative of the gamma function. The density and entropy are
-\begin{align*}
- p(t)&=\frac{\Gamma(s)}{(\pi R^2)^{q/2}\Gamma(b)}
-       (1-\|t\|^2/R^2)^{b-1}\quad(\|t\|<R),\\
- h(T)&=\tfrac q2\ln(\pi R^2)+\ln\frac{\Gamma(b)}{\Gamma(s)}
-                 +(b-1)(\psi_0(s)-\psi_0(b)).
-\end{align*}
-Indeed the direction of a standard Gaussian is uniform, so
-$\|T\|^2/R^2$ is a ratio of one chi-square variable to its sum with
-an independent one, with degrees of freedom $q,D-q$. This is the
-$\operatorname{Beta}(q/2,b)$ law. Differentiate the beta integral in
-$b$ to compute the entropy.
 
-By rotational symmetry $\sum T_i$ has the law of $R\sqrt q\,U$, where
-$U$ has density $f(u)$ proportional to $(1-u^2)^{(D-3)/2}$ on $(-1,1)$.
-Writing $\phi_k=\E\cos(2kR\sqrt q\, U)$ gives
-\begin{align}
- \E\ln\cos^2(R\sqrt q\,U)&=-2\ln2+
-                2\sum_{k\ge1}\frac{(-1)^{k+1}}{k}\phi_k,\label{logcos}\\
- \phi_k&=\sum_{\ell\ge0}
- \frac{(-k^2 R^2 q)^\ell}{\ell!\,(D/2)_\ell}.\label{cf}
-\end{align}
-Here $(x)_\ell$ is the rising factorial. Equation~\eqref{cf} follows
-from $\E U^{2\ell}=(1/2)_\ell/(D/2)_\ell$. For \eqref{logcos},
-expand $2\ln|1+\rho e^{2iz}|-2\ln2$ for $\rho<1$ and let $\rho\uparrow1$.
-For $\rho\ge1/2$ the squared modulus is at least $2\cos^2z$, giving
-integrable domination. The following bound justifies passage in the series.
+The radius controls a trade-off. Near the origin the cosine factors
+are close to one, but a distribution confined to a small ball has
+low entropy. Projecting from a higher dimension lets us vary how
+strongly the mass concentrates near the origin while keeping the
+same outer radius.
 
-\begin{lemma}\label{tail}
-For integers $j,K\ge1$ with $D>4j+3$, truncating \eqref{logcos}
-after $K$ terms costs at most
+Let $U$ be the first coordinate of a uniform point on the unit sphere
+in $\R^D$. For every column $w_j$, the projection $w_j\cdot T$ has
+the law of $R\sqrt q\,U$. Thus Lemma~\ref{variational} gives
 \[
- \frac{A_j}{j(4qR^2K^2)^j},\qquad
- A_j=\frac{(2j)!}{j!}\prod_{i=1}^j(D-2i).
+ \ln(2^nP_W)\ge (n+q-1)\ln2-q\ln\pi+h(T)
+                    +n\E\ln\cos^2(R\sqrt q\,U).
 \]
-\end{lemma}
-\begin{proof}
-Write $\alpha=(D-3)/2$. To bound the $L^1$ norm of $f^{(2j)}$,
-expand $(1-u^2-2uh-h^2)^\alpha$ in $h$. The coefficient of
-$h^{2j}$ with $i$ quadratic factors has absolute integral, after
-normalizing and multiplying by $(2j)!$, equal to
-\[
- \frac{(2j)!\,2^{2j-2i}\Gamma(\alpha+1)}
- {i!(2j-2i)!\,\Gamma(\alpha-2j+i+1)}
- \frac{\mathrm B(j-i+1/2,\alpha-2j+i+1)}
-      {\mathrm B(1/2,\alpha+1)}.
-\]
-Summing for $0\le i\le j$ gives $A_j$ by the gamma recurrence and
-$\sum_i 1/(i!(j-i)!)=2^j/j!$. The derivatives through order $2j-1$
-vanish at the endpoints. Integrate by parts $2j$ times to get
-$|\phi_k|\le A_j/(2kR\sqrt q)^{2j}$, then use the integral test.
-\end{proof}
-
-Adding $n\ln2$ to the right side of \eqref{var} gives the gap.
-For example, the first line below excludes $59$ landmarks in $Q_{224}$
-and hence gives $\beta(Q_{224})\ge60$. We use $K=48$ and $j=8$.
+Only a one-dimensional expectation remains. Appendix~\ref{app:sphere}
+evaluates the entropy and bounds the error from truncating the
+Fourier series of the logarithm.
+For example, at $n=224$ the gap is at least $0.003725$ for
+$q=59$. Thus $\beta(Q_{224})\ge60$.
 \begin{center}
 \begin{tabular}{rrrrr}
 \toprule
@@ -1344,7 +1319,15 @@ $q$ & $n$ & $D$ & $10^6R$ & $10^6$ times gap, at least\\
 \end{center}
 
 \subsection{Discrete measures and the role of odd inner products}\label{sec:grid}
-In this subsection logarithms are taken to base two. For any integer $p>n$, replace torus
+A sphere treats all directions alike. In odd dimensions, however,
+two sign rows cannot be orthogonal. We will exploit this restriction
+by choosing the signs of the sampling coordinates after seeing the
+matrix. A finite grid lets us compare this choice with the best
+distribution fixed in advance.
+
+First we explain why the grid gives the exact integral. The integrand
+contains only finitely many frequencies, so a sufficiently fine grid
+averages every nonconstant term to zero. For any integer $p>n$, replace torus
 integration in \eqref{collision} by a uniform average at
 $t_i=\pi(k_i+\theta_i)/p$, $0\le k_i<p$, with arbitrary fixed offsets.
 The result is unchanged. Each coordinate frequency of $W(X-Y)$ has
@@ -1352,6 +1335,12 @@ absolute value at most $n$, and the geometric series kills every nonzero
 one. This freedom lets us avoid the zeros of the cosine.
 
 \paragraph{A product test.}
+We begin with independent coordinates. Symmetry removes the column
+signs, and the sum of independent binomial variables with the same
+success probability is again binomial. Thus a single binomial average
+will suffice for all columns. We use logarithms to base two throughout
+this subsection.
+
 Let $0\le m_i<p/2$ be integers with odd sum $m_*$. Take independent
 $U_i\sim\operatorname{Bin}(m_i,1/2)$, and use the law of
 $\pi(U_i-m_i/2)/p$ with a uniform even shift as in Lemma~\ref{variational}.
@@ -1374,24 +1363,15 @@ $(q,n,p,m,r')$ make the right side strictly larger than $-n$:
 \]
 The second certificate applies at $n=24$ by deletion.
 The file \texttt{witnesses.csv} gives one such test for each
-$9\le q\le210$. For fixed $p,q,m_*$ this choice of adjacent
-support sizes maximizes the entropy term. Indeed
-$H^{(2)}_{k+1}-H^{(2)}_k=I(X_0;X_0+S_k)$, with $X_0$ a fair bit
-independent of the sum $S_k$ of $k$ other fair bits. Adding an
-independent bit cannot increase this mutual information, by data
-processing. Balancing any two sizes differing by at least two therefore
-cannot decrease the bound. All witnesses are checked by \texttt{fourier.py}.
-For large binomials the program encloses the weights relative to a
-central term by the recurrence for consecutive binomial coefficients.
-It uses upper weights for the negative log terms, lower weights for the
-positive denominator, and charges every omitted term the first omitted
-weight bound and the worst possible log at an odd residue.
+$9\le q\le210$. Appendix~\ref{app:grid}
+explains the choice of adjacent sizes and the numerical checks.
 
 \paragraph{The best matrix-independent Jensen test.}
 Could dependence among the coordinates improve the product test?
 We first allow any joint law on a fixed grid, subject to choosing it
-before $W$ is known. The next theorem gives the best lower bound
-obtainable by Jensen's inequality in this order of choice.
+before $W$ is known. Write $F_W$ for the integrand in
+\eqref{collision}. The next theorem gives the best bound obtainable
+by Jensen's inequality in this order of choice.
 
 \begin{theorem}\label{minimax}
 Let $G$ be a finite grid invariant under coordinate sign changes, on
@@ -1421,114 +1401,41 @@ same expected logarithm, and equality holds in Jensen.
 \paragraph{A change of measure on signs.}
 We now choose the law after seeing $W$. We keep the magnitudes
 of the grid coordinates fixed and adjust the probabilities of their
-signs. For odd $n$ each row inner product has absolute value at
-least one. The next lemma uses this fact to bound the gain uniformly in $W$.
+signs. To see why this can help, suppose the first two rows agree
+more often than they disagree. When the first two coordinates have
+equal nonzero magnitudes and opposite signs, their contributions
+to $w_j\cdot t$ cancel in every column where the rows agree.
+Equal signs instead give cancellation where the rows disagree.
 
-For a fixed magnitude vector $x=(x_i)$, let $\sigma_i$ be independent
-uniform signs. Given a real even function $f$ on the relevant signed sums,
-write
-\[
- L(\sigma)=\sum_{j=1}^n f\left(\sum_i x_i\sigma_i W_{ij}\right),
- \qquad \mu=\E f\left(\sum_i x_i\sigma_i\right).
-\]
-Fix a coordinate $h$ and define $A=\sum_{i\ne h}x_i\sigma_i$,
-$R_1=\sum_{i\ne h}x_i$, $V=\sum_{i\ne h}x_i^2$ and
-$B_1=|\E[A f(x_h+A)]|$, with $x_i\ge0$.
-
-\begin{lemma}\label{star}
-For odd $n$ and $R_1>0$,
-\[
- \log_2\E 2^{L(\sigma)}\ge n\mu+
- \max_{0\le\lambda\le1/R_1}(\lambda B_1-\lambda^2 V).
-\]
-For $R_1=0$ use zero gain.
-\end{lemma}
-\begin{proof}
-Write $\widehat f_{hi}=\E[\sigma_h\sigma_i f(\sum_k x_k\sigma_k)]$.
-Changing signs in each column gives
-\[
- \E[\sigma_h\sigma_i L]=
-   \left(\sum_j W_{hj} W_{ij}\right)\widehat f_{hi}.
-\]
-The parenthesis is odd. Choose $\epsilon_i\in\signs$ so the product
-of $\epsilon_i$ with this expectation is nonnegative. With respect to
-the uniform sign law use the density
-$D_0=1+\lambda\sum_{i\ne h}x_i\epsilon_i\sigma_h\sigma_i$.
-It is nonnegative and has mean one. Therefore
-\[
- \E[D_0 L]\ge n\mu+\lambda\sum_{i\ne h} x_i|\widehat f_{hi}|
-       \ge n\mu+\lambda B_1.
-\]
-For the last step condition on $\sigma_h$ and use evenness to obtain
-$\sum_{i\ne h}x_i\widehat f_{hi}=\E[A f(x_h+A)]$.
-
-The products $\sigma_h\sigma_i$, $i\ne h$, are independent fair signs.
-Thus $D_0-1$ is symmetric with variance $\lambda^2 V$. For $|u|\le1$,
-\[
- \tfrac12\big((1+u)\log_2(1+u)+(1-u)\log_2(1-u)\big)\le u^2.
-\]
-Indeed the even power series has nonnegative coefficients starting
-at degree two and summing to one at $u=1$, with $0\log 0=0$.
-Consequently $\E[D_0\log_2 D_0]\le\lambda^2V$.
-Jensen under this density gives
-$\log_2\E 2^L\ge\E[D_0 L]-\E[D_0\log_2D_0]$.
-Restricting to $D_0>0$ only decreases the original sum.
-\end{proof}
+For odd $n$ these two counts always differ. To use this imbalance
+we must account for the full logarithm of the cosine, including the
+other coordinates. We choose one coordinate
+and bias its sign relative to each of the others. The gain in the
+expected logarithm is linear in the size of the bias, whereas the
+entropy cost is at most quadratic (Lemma~\ref{star}).
 
 \paragraph{Exclusion of twelve rows in dimension 29.}
-Use $p=32$ and write grid points as $t_i=\pi u_i/(2p)$.
-Take the first eleven $u_i$ independently uniform on odd residues
-modulo $2p$, the last on even residues. Generate these as
-$u_i=\sigma_i x_i+p b_i\bmod 2p$, with independent signs, fair bits
-$b_i$, and independent magnitudes as follows. For each odd coordinate
-use $1,3,\ldots,15$ with multiplicity two each. For the even one use
-$0,2,\ldots,16$ with multiplicity two in the interior and one at
-each endpoint. Each list has total mass 16. The random signs account
-for reflection modulo $p$ and the bits choose the two lifts.
-Only $\delta=p(\sum b_i\bmod2)$ matters to the integrand, since
-each $W_{ij}$ is odd.
-
-For each $\delta\in\{0,p\}$ use the even function
+Take $p=32$ and $t_i=\pi u_i/(2p)$, with the first eleven $u_i$
+odd and the last even, all modulo $2p$. Every signed sum of the
+$u_i$ is odd, so no cosine vanishes. On this same grid we compare
+the best common law of Theorem~\ref{minimax} with the sign bias just
+described. The exact sums in Appendix~\ref{app:grid} give
 \[
- f(s)\le\log_2\cos^2\!\left(\frac{\pi(\delta+s)}{2p}\right)
+  2^{29} S_G < 0.990,\qquad 2^{29} P_W > 1.0036 .
 \]
-obtained by downward rounding (Appendix~\ref{app:grid}). The argument $s$ is odd.
-We apply Lemma~\ref{star} to the \emph{same rounded function} in both
-the mean and the signed coefficient. This avoids any assumption that
-pointwise rounding preserves a signed sum. Choose $x_h=\max_i x_i$.
-The gain is $B_1^2/(4V)$ if $B_1R_1\le2V$, and
-$B_1/R_1-V/R_1^2$ otherwise. Compute both moments by starting at
-mass one at zero and, for each remaining $x_i$, adding a copy of the
-current counts at each shift $\pm x_i$. The final mass is $2^{11}$.
+The detection threshold is one on this scale. Thus the best common
+law falls short even though a law chosen for each matrix proves a
+uniform exclusion. Multiplying the excess over one by $2^{28}$ gives
+the number of unresolved pairs by \eqref{count-probability}.
+We use the exact integer comparison to retain the full precision.
 
-There are $9\binom{18}{11}=286416$ magnitude lists after sorting the
-odd coordinates. Give each list its product multiplicity times the
-number of distinct permutations of the odd coordinates. These weights
-sum to $16^{12}$. For the adaptive test sum the conditional lower bounds
-over both offsets and all lists. For the common-law test the zero-gain
-conditional geometric mean, using the exact logarithm, is precisely
-$2^{ng(t)}$ in Theorem~\ref{minimax}. Indeed averaging over the signs
-of $t$ preserves $\delta$ modulo $2p$. We bound this quantity from
-\emph{above}. Both calculations use the same weights and scale $2^{80}$. The exact integer results from \texttt{orbit.py} are
-\begin{center}
-\begin{tabular}{lr}
-\toprule
-Calculation & Scaled sum\\
-\midrule
-Upper bound for scaled $S_G$ & $1254783298751620059756836943872$\\
-Detection threshold $2\cdot16^{12}2^{80-29}$ & $1267650600228229401496703205376$\\
-Lower bound from Lemma~\ref{star} & $1272274657273988948898106189824$\\
-\bottomrule
-\end{tabular}
-\end{center}
-Thus the best common law on this grid falls short by more than $1\%$,
-while the conditional choice exceeds the threshold by over $0.36\%$.
 \begin{corollary}\label{gridpairs}
 Any twelve landmarks in $Q_{29}$ fail to resolve at least $979\,184$
 unordered pairs of distinct vertices.
 \end{corollary}
 \begin{proof}
-Let $L$ and $D$ be the last and middle entries in the table. For $C$
+Let $L$ and $D$ be the lower bound and threshold in
+Table~\ref{tab:grid-sums} of Appendix~\ref{app:grid}. For $C$
 unresolved unordered pairs, $1+C/2^{28}=2^{29}P_W\ge L/D$.
 Thus $C\ge\lceil 2^{28}(L-D)/D\rceil=979\,183$. Complementing both
 vertices preserves a collision. A fixed unordered pair would consist of
@@ -1536,28 +1443,22 @@ complementary vertices, whose distances to any landmark sum to 29
 and hence differ. Therefore $C$ is even.
 \end{proof}
 
-To interpret the adaptive bound as a single Jensen test for each $W$,
-first work on the augmented space of magnitudes, bits and signs.
-Group by the ordered magnitudes and offset. Give each group its original
-mass times two to the power of its conditional log bound, then normalize.
-Within the group keep the conditional bit law and use the sign density
-of Lemma~\ref{star}. The entropy chain rule gives the log of the summed
-bound. Finally push this test law and the original law to $G$. Relative
-entropy cannot increase by the log-sum inequality, and the expected
-log integrand is unchanged. This handles duplicate representations,
-even when an endpoint permits two different offset labels.
-
 \begin{proof}[Conclusion of the proof of Theorem~\ref{finite}]
-The four product witnesses, Lemma~\ref{star} with the displayed sum,
+The four product witnesses, Corollary~\ref{gridpairs},
 and the five spherical witnesses each give $P_W>2^{-n}$ at the
 specified excluded row count. Equation~\eqref{collision} concludes the proof.
 \end{proof}
 
 \subsection{Deforming the sphere}\label{ellipsoid}
-A matrix-dependent test also works in some even dimensions. Its
-advantages are that all pair correlations enter simultaneously and
-that one can bound the cost without knowing their signs. We revert to
-natural logarithms. Put $G=WW^\top$ and let $T$ have the projected
+The grid test used correlations between one row and the others.
+We can use many correlations at once by changing the shape of the
+projected sphere. If the columns tend to point in a particular
+direction, compressing the distribution along that direction shortens
+many projections. The cost is a loss of entropy. We choose the
+deformation so that the improvement in the cosine terms outweighs
+this loss.
+
+We return to natural logarithms. Put $G=WW^\top$ and let $T$ have the projected
 sphere law of Section~\ref{sphere}. For a symmetric matrix $A$ with
 $\|A\|_{\rm op}\le\rho<1$, use $ST$ with $S=(I-A)^{1/2}$ and the same
 uniform even shifts. Assume $R^2(1+\rho)<9/8$. The support before
@@ -1568,7 +1469,8 @@ to the entropy. Set
  y_j=w_j^\top A w_j/q,\qquad z_j=1-y_j,\qquad
  f(y)=\E\ln\cos^2(R\sqrt{q(1-y)}\,U),
 \]
-where $U$ is a unit sphere coordinate in dimension $D$. By rotational
+where $U$ is a unit sphere coordinate in dimension $D$. The quantity
+$z_j$ is the ratio $\|Sw_j\|^2/\|w_j\|^2$. By rotational
 symmetry of $T$, each column contributes $f(y_j)$. Jensen's inequality
 on the shifted density therefore gives
 \begin{equation}\label{ell}
@@ -1585,34 +1487,19 @@ parity of the number of minus signs and set $h=2$. In either case
 $|G_{ij}|\ge h$ on distinct indices within a block. Indeed $G_{ij}$
 equals $n$ minus twice the Hamming distance.
 
-On a block of $u\ge2$ rows take $C$ with zero diagonal and
-$C_{ij}=\operatorname{sign} G_{ij}$ off the diagonal. Use $A=\gamma C$
-on this block for $0\le\gamma\le\rho/(u-1)$, with zero entries across
-blocks and on singleton blocks. The row-sum bound gives the required
-operator norm. Put $K=u(u-1)$, write $G_u$ for the principal submatrix,
-and let $s=\operatorname{tr}(CG_u)\ge hK$. Since $C^2$ has diagonal
-$u-1$ and absolute off-diagonal entries at most $u-2$,
+Choose the off-diagonal entries of $A$ within each block to have
+the signs of the corresponding entries of $G$, all with a common
+small magnitude for that block. Set all other entries to zero.
+Each row pair then makes a nonnegative contribution to the
+linear term.
 \[
- \operatorname{tr}(C^2G_u)\le nK+(u-2)s.
+ B\sum_j y_j=\frac Bq\operatorname{tr}(AG)
+            =\frac Bq\sum_{i\ne k}|A_{ik}|\,|G_{ik}|.
 \]
-Moreover $\sum y_j=\operatorname{tr}(AG)/q$ and by Cauchy--Schwarz
-$\sum y_j^2\le \operatorname{tr}(A^2G)/q$. This last estimate already
-includes the cross terms between blocks. Because $\operatorname{tr} A=0$,
-\[
- \ln\det(I-A)\ge -\kappa\operatorname{tr}(A^2),\quad
- \kappa=\sum_{i=2}^{23}\rho^{i-2}/i+\rho^{22}/(24(1-\rho)),
-\]
-by the series for $\ln(1-x)$. Thus the block contributes at least
-\[
- \frac{\gamma Bs-c\gamma^2(nK+(u-2)s)}q
-       -\tfrac12\kappa\gamma^2 K
-\]
-to the gain over $J_0$. With
-$P=2c(n+h(u-2))+q\kappa$ take
-$\gamma=\min(\rho/(u-1),hB/P)$. Since $B\ge c\gamma(u-2)$ we can
-substitute $s=hK$, obtaining the gain
-$K\gamma(hB-\gamma P/2)/q$. Write $J$ for $J_0$ plus the minimum of
-the sum of these gains over the possible block sizes.
+Since $A$ has zero diagonal, the entropy loss has no linear term.
+Appendix~\ref{app:ellipsoid} bounds the two costs and chooses
+the magnitudes. Minimizing over the possible block sizes gives a
+lower bound $J$ on $\ln(2^nP_W)$ independent of the matrix.
 
 \begin{center}
 \begin{tabular}{rrrrrr}
@@ -1667,13 +1554,38 @@ Percentages are rounded.}
 \end{figure}
 
 \subsection{A degree-four harmonic correction}\label{harmonic}
-Orthogonal rows give no gain from pair correlations. We therefore
-consider two cases after the deformation of Section~\ref{ellipsoid}.
-If the transformed columns concentrate along one direction, we
-shrink the ellipsoid further in that direction. Otherwise a bound on
-the largest eigenvalue controls the cost of biasing the distribution
-by a polynomial of degree four. The program \texttt{harmonic.py}
-certifies the following gaps. At $n=792$ we start with $A=0$.
+If the rows are mutually orthogonal, $WW^\top=nI$. In that case
+every unit vector $v$ gives the same sum of squared projections,
+\[
+ \sum_j(v\cdot w_j)^2=v^\top WW^\top v=n .
+\]
+The fourth powers can still distinguish directions. A few large
+projections contribute more to the sum of fourth powers than many
+small ones with the same sum of squares. This motivates a correction
+of degree four.
+
+We first check whether the columns after deformation concentrate
+along a single direction. If the largest eigenvalue of $SGS$ is at
+least $Ln$, we shrink the distribution along a corresponding
+eigenvector by a factor $\sqrt{1-\alpha}$. Otherwise the eigenvalue
+bound controls the fourth-degree calculation below.
+
+Let $X$ be uniform on the unit sphere in $\R^D$. We change its density
+before projection by the factor
+\[
+ g(X)=\frac{(1+tH(X))^2}{1+t^2},\qquad
+ \E H=0,\qquad \E H^2=1 .
+\]
+Here $H$ is a homogeneous polynomial of degree four with zero
+Laplacian, chosen to increase the expected log integrand. Squaring
+keeps the density nonnegative, and the two moment conditions give
+$\E g=1$. For small $t$, the change in the expected log integrand
+has a linear term, while the entropy cost starts at order $t^2$.
+
+Appendix~\ref{app:harmonic} constructs $H$ from the column directions
+and bounds both terms. The table gives a gap valid in both eigenvalue
+cases, verified by \texttt{harmonic.py}. At $n=792$ we start with
+$A=0$, so the test applies even to mutually orthogonal rows.
 \begin{center}
 \begin{tabular}{rrrrrrrrr}
 \toprule
@@ -1687,232 +1599,10 @@ $q$ & $n$ & $D$ & $10^6R$ & $10^3\rho$ & $L$ & $\alpha$ & $t$ & $10^6$ gap, at l
 \bottomrule
 \end{tabular}
 \end{center}
-\paragraph{An eigenvalue alternative.}
-
-Use the notation of the ellipsoid test. Put $S=(I-A)^{1/2}$ and write
-$Sw_j=\sqrt{qz_j}\,v_j$ with $v_j$ a unit vector in the first
-$q$ coordinates and $z_j=1-y_j$. The deformation parameter is $\rho$ in the
-table, with $A=0$ if $\rho=0$. Obtain the polynomial lower envelope
-$f(y)\ge a+By-cy^2$ on the wider interval $|y|\le\rho+\alpha(1-\rho)$.
-Use this same envelope for the choice of the blocks of $A$ and for
-their gain. Write $J_0$ for the undeformed baseline with constant $a$,
-and $J$ for this baseline plus the certified block gain.
-At width 379 we use the modified gain and entropy estimate below.
-
-If $SGS$ has an eigenvalue $\lambda\ge Ln$, shrink the spherical
-coordinates along its unit eigenvector $e$ by $\sqrt{1-\alpha}$ before
-applying $S$. This adds $\frac12\ln(1-\alpha)$ to the entropy and
-increases each $y_j$ by $\delta_j=\alpha z_j(e\cdot v_j)^2$. Thus
-$\sum\delta_j=\alpha\lambda/q$, $\delta_j\le\alpha(1+\rho)$ and
-$y_j+\delta_j\le\rho+\alpha(1-\rho)$. The proof of the ellipsoid
-bound now gives at least
-\[
- J+\tfrac12\ln(1-\alpha)
- +\alpha [B-c(2\rho+\alpha(1+\rho))] Ln/q.
-\]
-The bracket is checked positive. This shrunk support is contained
-in the original ellipsoid.
-
-In the other case we have the operator inequalities
-\[
- \sum_j z_j v_jv_j^\top\preceq (Ln/q)I,\qquad
- \sum_j v_jv_j^\top\preceq U I,\quad U=\frac{Ln}{(1-\rho)q}.
-\]
-Also assume the mean of the $y_j$ is at most
-$Y=(1/50+\ell-J_0+cn\rho^2)/(Bn)$, where $\ell$ is the upper bound
-on $-\tfrac12\ln\det(I-A)$ from Section~\ref{ellipsoid}, maximized over
-the possible block sizes. Otherwise the first ellipsoid alone yields a
-gap of at least $1/50$. Set $Y=0$ when $\rho=0$.
-
-\paragraph{Moments of a spherical harmonic.}
-
-Let $X$ here denote a uniform point on the unit sphere in $\mathbb R^D$.
-Use its first $q$ coordinates $X'$ for the query angles $RSX'$.
-All tensors below are zero outside the first $q$ coordinates.
-For a symmetric trace-free tensor $T$ of order four let
-$H(X)=T[X,X,X,X]$. Here trace-free means that contracting any two
-indices gives zero. Write $d_m(D)=\prod_{a=0}^{m-1}(D+2a)$.
-Then $\mathbb EH=0$ and
-$\mathbb EH^2=24\|T\|^2/d_4(D)$ in the Euclidean tensor norm.
-Indeed the moment of $2m$ linear forms on the unit sphere is the sum
-over pairings of products of inner products divided by $d_m(D)$.
-This follows by taking normal vectors, expanding their exponential
-moment $\exp(\|s\|^2/2)$ and separating radius and direction.
-Internal pairings within a copy of $T$ vanish.
-
-Write $\phi_d(k,z)=\mathbb E\cos(2kR\sqrt{qz}\,X_1)$ in dimension $d$.
-For $l=0,\ldots,4$ put
-\[
- U_{d,l}(z)=\sum_{k\ge1}
- \frac{2(-1)^{k+1}}{k}(4qR^2 k^2 z)^l\phi_d(k,z).
-\]
-For a fixed column put $F_j(X)=\ln\cos^2(R\sqrt{qz_j}\,v_j\cdot X)$.
-Pairing against the cosine series gives
-\[
- \mathbb E[H F_j]=\frac{U_{D+8,2}(z_j)}{d_4(D)}\,T[v_j^4].
-\]
-Indeed the four tensor indices must all pair with the exponential
-indices. Their removal contributes the fourth power of the frequency
-divided by $d_4(D)$, leaving the characteristic series in dimension
-$D+8$. Likewise
-\[
- \frac{\mathbb E[H^2 F_j]}{\mathbb EH^2}-\mathbb EF_j
- = U_{D+8,0}(z_j)-U_{D,0}(z_j)
-   +\sum_{l=1}^4 b_l(z_j)\frac{\|T[v_j^l]\|^2}{\|T\|^2},
-\]
-where $T[v^l]$ contracts $l$ indices against $v$ and
-\[
- b_l(z)=\frac{(-1)^l\binom4l}{l!\,d_l(D+8)}
- U_{D+8+2l,l}(z).
-\]
-In this pairing $4-l$ indices from each copy of $T$ pair across the
-copies, in $\binom4l^2(4-l)!$ ways. The other $2l$ indices pair with
-the exponential, leaving dimension $D+8+2l$. Dividing by 24 gives
-$\binom4l/l!$. These calculations first apply to each frequency by the
-absolutely convergent exponential series. For log cosine, use Abel
-regularization as in Section~\ref{sphere}. The polynomial weights
-are bounded on the sphere and the Fourier tails below are summable.
-
-\paragraph{A direction with a large linear gain.}
-
-Write $P(v)$ for the trace-free projection of $v^{\otimes4}$ in $q$
-dimensions. For unit $v,w$,
-\[
- \langle P(v),P(w)\rangle=K((v\cdot w)^2),\qquad
- K(s)=s^2-\frac{6s}{q+4}+\frac{3}{(q+2)(q+4)} .
-\]
-Indeed the homogeneous polynomial
-$(v\cdot x)^4-6\|x\|^2(v\cdot x)^2/(q+4)
- +3\|x\|^4/((q+2)(q+4))$ has zero Laplacian and differs from the
-fourth power by a multiple of $\|x\|^2$. These are precisely the
-trace-free condition and the perpendicular correction.
-
-The verifier bounds $a_j=-U_{D+8,2}(z_j)$ below by a positive affine
-function of $y_j$ of negative slope. Its value at $Y$ is $w>0$, so
-$\sum a_j\ge nw$. In the space of symmetric trace-free tensors take $T$ in the direction $-\sum a_jP(v_j)$ and
-normalize so $\mathbb EH^2=1$. To see that this direction is nonzero,
-let $x=\min(3/(q+4),(U-1)/(n-1))$, $m=2x-6/(q+4)$ and
-$b=3/((q+2)(q+4))-x^2$. For off-diagonal terms use the tangent
-$K(s)\ge b+ms$. Since $m\le0$ and
-\[
- \sum_{i\ne j}a_i a_j(v_i\cdot v_j)^2\le (U-1)\sum a_i^2
-\]
-by $2a_i a_j\le a_i^2+a_j^2$ and the operator bound, the squared norm
-of the sum is at least
-\[
- C\sum a_i^2+b(\sum a_i)^2\ge n w^2(C+nb),
- \qquad C=K(1)-b+m(U-1).
-\]
-Both $C\ge0$ and $C+nb>0$ are checked. Therefore
-$\mathbb E[H\sum F_j]\ge N=\sqrt{nw^2(C+nb)/(24d_4(D))}$.
-
-For the quadratic term, let $\Delta$ be a lower bound on
-$U_{D+8,0}-U_{D,0}$, and let $B_*$ be the sum over $l$ of upper bounds
-on $\max(0,-b_l(z)/z)$ on $1-\rho\le z\le1+\rho$.
-Contracting further against a unit vector cannot increase the norm.
-The weighted operator bound thus gives
-\[
- \sum_j \mathbb E[(H^2-1)F_j]\ge n\Delta-B_*Ln/q .
-\]
-
-\paragraph{Entropy of the changed law.}
-
-Reweight the sphere by $g=(1+tH)^2/(1+t^2)$ and keep the uniform shifts.
-The weight depends only on $X'$, so the same density ratio applies after
-projection and the invertible linear map. Write $p$ for the original
-projected and transformed density before the shifts. The contribution
-from $-\ln p$ at first order vanishes by trace-freeness conditional on
-$\|X'\|$. Under weight $H^2$ the squared radius changes from
-$\operatorname{Beta}(q/2,(D-q)/2)$ to
-$\operatorname{Beta}(q/2+4,(D-q)/2)$ by homogeneity. Differentiating
-the beta integral therefore gives
-\[
- \mathbb E[(H^2-1)(-\ln p)]
- =D_*=\frac{D-q-2}{2}\sum_{i=0}^3 \frac{2}{D+2i}.
-\]
-
-For the entropy penalty, $\mathbb EH^4\le639$. In the pairing expansion
-for four copies of $T$, the numbers of edges between opposite pairs
-of copies agree, say $a,b,c$ with $a+b+c=4$. Every contraction is at
-most $\|T\|^4$ by Cauchy–Schwarz, first grouping two tensors on each
-side and then bounding the norm of each partial contraction by the
-product of norms. The multiplicity is $(4!)^4/(a!b!c!)^2$. Divide by
-$(4!)^2$ and use $d_4(D)^2\le d_8(D)$ to get the sum of the squared
-multinomial coefficients, 639. Hence $\mathbb E|H|^3\le\sqrt{639}<26$.
-For real $u$, with the continuous value at $-1$,
-\[
- (1+u)^2\ln(1+u)^2\le 2u+3u^2+\tfrac23|u|^3.
-\]
-Integrate the second derivative $6+4\ln|1+u|\le6+4|u|$ twice.
-Using $(1+t^2)\ln(1+t^2)\ge t^2$ now gives
-$\mathbb E[g\ln g]\le(2t^2+52t^3/3)/(1+t^2)$.
-The final lower bound in this branch is
-\[
- J+\frac{2tN-t^2(B_*Ln/q-n\Delta-D_*+2+52t/3)}{1+t^2}.
-\]
-
-\paragraph{A signed correction at width 379.}
-
-When $n\equiv3\pmod4$, negate rows to give each an even number of
-minus signs. Every off-diagonal Gram entry is then $-1$ modulo four.
-Let $C$ be the matrix of their signs with zero diagonal. Put
-$K_0=q(q-1)$, $R_0=\sum_{i\ne j}|G_{ij}|-K_0$ and $b=\rho/(q-1)$.
-Use $A=bC$ and the same upper bound $\ell=\kappa b^2 K_0/2$ for
-the entropy loss in the definition of $Y$.
-There are at most $R_0/2$ positive ordered entries. Starting with
-all negative signs, each such entry affects at most $3(q-2)$ terms
-in $\operatorname{tr}(C^3)$ and changes them by at most two each.
-Consequently
-\[
- \operatorname{tr}(C^3)\le -(q-2)K_0+3(q-2)R_0,\qquad
- \operatorname{tr}(C^2G)\le(n-q+2)K_0+4(q-2)R_0 .
-\]
-For the second inequality, write $G=nI+C+E$ and use
-$\sum_{ij}|E_{ij}|=R_0$ with $|(C^2)_{ij}|\le q-2$ off the diagonal.
-Retain the cubic term of the log determinant series, improving
-the previous entropy lower bound by at least
-$(\rho\operatorname{tr}(A^2)-\operatorname{tr}(A^3))/6$.
-The coefficient of $R_0$ in the combined lower bound is
-$bB/q-4cb^2(q-2)/q-b^3(q-2)/2$, checked nonnegative. We may therefore use
-\[
- J=J_0+K_0 b\big(B-cb(n-q+2)\big)/q-\ell+(2q-3)K_0 b^3/6.
-\]
-
-We also bound the signed third moment. Regard
-$T_0=-\sum_j a_jP(v_j)$ as a symmetric matrix with two tensor
-indices on each side. It vanishes on antisymmetric matrices and on
-the identity. On a symmetric traceless matrix $M$,
-\[
- P(v)[M,M]=(v^\top Mv)^2-\frac4{q+4}\|Mv\|^2+
-             \frac2{(q+2)(q+4)}\|M\|^2
-\]
-by polarizing the displayed harmonic polynomial.
-Thus $\lambda_{\max}(T_0)\le 4U\max_j a_j/(q+4)$.
-In the third moment each pair of tensors must be joined by two
-edges. The $(4!)^3/(2!)^3=1728$ pairings give
-\[
- \mathbb EH^3=
- \frac{1728\,d_4(D)^{3/2}}{24^{3/2}d_6(D)}
- \frac{\operatorname{tr}(T_0^3)}{\|T_0\|^3}
- \le 15\,\frac{\lambda_{\max}(T_0)}{\|T_0\|}\le \tfrac12 .
-\]
-The norm here is Frobenius. The last inequality uses
-$\|T_0\|\ge N\sqrt{24d_4(D)}$ and an upper bound for $\max_j a_j$
-from the absolute Taylor coefficients about $y=0$ and the same
-remainder estimates as in Appendix~\ref{app:harmonic}.
-
-For real $u$ one has
-\[
- (1+u)^2\ln(1+u)^2\le 2u+3u^2+\tfrac23u^3+\tfrac18u^4 .
-\]
-Above $-1$ this follows by Taylor expansion at zero with nonpositive
-fourth derivative. For $u=-1-x$, $x>0$, use the tangent estimate
-$\ln x\le 2/5+x/4$ at four, since $\ln4<7/5$. The remaining difference
-is at least $11/24+5x/2+11x^2/180+x^2(x-8/3)^2/8$. At $-1$ use continuity.
-Consequently in the final tilted bound we can replace $52t/3$ by
-$t/3+639t^2/8$.
 
 \subsection{Comparison with parity entropy}
+To compare two lower bounds after rounding, we ask whether the entropy
+inequality still permits a row count that the Fourier test excludes.
 For each $20\le n\le1025$ let $L_n$ be one plus the greatest excluded
 row count among the 218 tests of width at most $n$. Put $H_n^{(2)}=H_n/\ln 2$. In 999 of these
 1006 dimensions we certify a strict improvement over the integer
@@ -1921,8 +1611,7 @@ bound from the first inequality in \eqref{entropy}. Specifically,
   (L_n-1)(H^{(2)}_n-1)\ge n-1
 \]
 still holds with the entropy rounded down. Thus parity entropy permits
-$L_n-1$ rows. This comparison uses only the specified entropy bound
-and does not count priority claims.
+$L_n-1$ rows. The comparison is with this particular entropy inequality.
 
 \section{Constructions and upper bounds}\label{upper}
 For upper bounds we fix the number of landmarks and ask how many
@@ -2501,11 +2190,70 @@ rustc --edition=2021 -O q19/odd.rs -o odd19
 ./odd19
 \end{verbatim}
 
-\section{Numerical enclosures for the Fourier bounds}\label{app:numeric}
+\section{Calculations and numerical enclosures for the Fourier bounds}\label{app:numeric}
 The certificate checks use integers, exact fractions and directed
 rounding on rational grids. The floating-point comparisons in the
 unit tests are used only as consistency checks.
-\subsection{Projected spheres}
+\subsection{Projected spheres}\label{app:sphere}
+We evaluate the two distribution-dependent terms in Section~\ref{sphere}.
+Recall that $T$ consists of the first $q$ coordinates of a uniform
+point on the sphere of radius $R$ in $\R^D$.
+Put $b=(D-q)/2$, $s=D/2$, and let $\psi_0$ denote the logarithmic
+derivative of the gamma function. The density and entropy are
+\begin{align*}
+ p(t)&=\frac{\Gamma(s)}{(\pi R^2)^{q/2}\Gamma(b)}
+       (1-\|t\|^2/R^2)^{b-1}\quad(\|t\|<R),\\
+ h(T)&=\tfrac q2\ln(\pi R^2)+\ln\frac{\Gamma(b)}{\Gamma(s)}
+                 +(b-1)(\psi_0(s)-\psi_0(b)).
+\end{align*}
+Indeed the direction of a standard Gaussian is uniform, so
+$\|T\|^2/R^2$ is a ratio of one chi-square variable to its sum with
+an independent one, with degrees of freedom $q,D-q$. This is the
+$\operatorname{Beta}(q/2,b)$ law. Differentiate the beta integral in
+$b$ to compute the entropy.
+
+By rotational symmetry $\sum T_i$ has the law of $R\sqrt q\,U$, where
+$U$ has density $f(u)$ proportional to $(1-u^2)^{(D-3)/2}$ on $(-1,1)$.
+Writing $\phi_k=\E\cos(2kR\sqrt q\, U)$ gives
+\begin{align}
+ \E\ln\cos^2(R\sqrt q\,U)&=-2\ln2+
+                2\sum_{k\ge1}\frac{(-1)^{k+1}}{k}\phi_k,\label{logcos}\\
+ \phi_k&=\sum_{\ell\ge0}
+ \frac{(-k^2 R^2 q)^\ell}{\ell!\,(D/2)_\ell}.\label{cf}
+\end{align}
+Here $(x)_\ell$ is the rising factorial. Equation~\eqref{cf} follows
+from $\E U^{2\ell}=(1/2)_\ell/(D/2)_\ell$. For \eqref{logcos},
+expand $2\ln|1+\rho e^{2iz}|-2\ln2$ for $\rho<1$ and let $\rho\uparrow1$.
+For $\rho\ge1/2$ the squared modulus is at least $2\cos^2z$, giving
+integrable domination. The following bound justifies passage in the series.
+
+\begin{lemma}\label{tail}
+For integers $j,K\ge1$ with $D>4j+3$, truncating \eqref{logcos}
+after $K$ terms costs at most
+\[
+ \frac{A_j}{j(4qR^2K^2)^j},\qquad
+ A_j=\frac{(2j)!}{j!}\prod_{i=1}^j(D-2i).
+\]
+\end{lemma}
+\begin{proof}
+Write $\alpha=(D-3)/2$. To bound the $L^1$ norm of $f^{(2j)}$,
+expand $(1-u^2-2uh-h^2)^\alpha$ in $h$. The coefficient of
+$h^{2j}$ with $i$ quadratic factors has absolute integral, after
+normalizing and multiplying by $(2j)!$, equal to
+\[
+ \frac{(2j)!\,2^{2j-2i}\Gamma(\alpha+1)}
+ {i!(2j-2i)!\,\Gamma(\alpha-2j+i+1)}
+ \frac{\mathrm B(j-i+1/2,\alpha-2j+i+1)}
+      {\mathrm B(1/2,\alpha+1)}.
+\]
+Summing for $0\le i\le j$ gives $A_j$ by the gamma recurrence and
+$\sum_i 1/(i!(j-i)!)=2^j/j!$. The derivatives through order $2j-1$
+vanish at the endpoints. Integrate by parts $2j$ times to get
+$|\phi_k|\le A_j/(2kR\sqrt q)^{2j}$, then use the integral test.
+\end{proof}
+
+\paragraph{Numerical evaluation.}
+For the table in Section~\ref{sphere} take $K=48$ and $j=8$.
 In \texttt{ball.py} the terms of \eqref{cf} are summed as fractions
 until magnitudes decrease below $2^{-100}$. The alternating remainder
 and rounding to that mesh together cost at most $2^{-99}$.
@@ -2522,6 +2270,138 @@ at this same precision cost at most another $2^{-100}$ in its logarithm.
 The signs of the multipliers determine which endpoints to use.
 
 \subsection{Discrete measures}\label{app:grid}
+We use base-two logarithms as in Section~\ref{sec:grid}.
+
+\paragraph{Choice of binomial sizes.}
+In \eqref{product} take the $m_i$ to differ by at most one.
+For fixed $p,q,m_*$ this choice of adjacent
+support sizes maximizes the entropy term. Indeed
+$H^{(2)}_{k+1}-H^{(2)}_k=I(X_0;X_0+S_k)$, with $X_0$ a fair bit
+independent of the sum $S_k$ of $k$ other fair bits. Adding an
+independent bit cannot increase this mutual information, by data
+processing. Balancing any two sizes differing by at least two therefore
+cannot decrease the bound. All witnesses are checked by \texttt{fourier.py}.
+For large binomials the program encloses the weights relative to a
+central term by the recurrence for consecutive binomial coefficients.
+It uses upper weights for the negative log terms, lower weights for the
+positive denominator, and charges every omitted term the first omitted
+weight bound and the worst possible log at an odd residue.
+
+\paragraph{Biasing the signs.}
+For a fixed magnitude vector $x=(x_i)$, let $\sigma_i$ be independent
+uniform signs. Given a real even function $f$ on the relevant signed sums,
+write
+\[
+ L(\sigma)=\sum_{j=1}^n f\left(\sum_i x_i\sigma_i W_{ij}\right),
+ \qquad \mu=\E f\left(\sum_i x_i\sigma_i\right).
+\]
+Fix a coordinate $h$ and define $A=\sum_{i\ne h}x_i\sigma_i$,
+$R_1=\sum_{i\ne h}x_i$, $V=\sum_{i\ne h}x_i^2$ and
+$B_1=|\E[A f(x_h+A)]|$, with $x_i\ge0$.
+
+\begin{lemma}\label{star}
+For odd $n$ and $R_1>0$,
+\[
+ \log_2\E 2^{L(\sigma)}\ge n\mu+
+ \max_{0\le\lambda\le1/R_1}(\lambda B_1-\lambda^2 V).
+\]
+For $R_1=0$ use zero gain.
+\end{lemma}
+\begin{proof}
+Write $\widehat f_{hi}=\E[\sigma_h\sigma_i f(\sum_k x_k\sigma_k)]$.
+Changing signs in each column gives
+\[
+ \E[\sigma_h\sigma_i L]=
+   \left(\sum_j W_{hj} W_{ij}\right)\widehat f_{hi}.
+\]
+The parenthesis is odd. Choose $\epsilon_i\in\signs$ so the product
+of $\epsilon_i$ with this expectation is nonnegative. With respect to
+the uniform sign law use the density
+$D_0=1+\lambda\sum_{i\ne h}x_i\epsilon_i\sigma_h\sigma_i$.
+It is nonnegative and has mean one. Therefore
+\[
+ \E[D_0 L]\ge n\mu+\lambda\sum_{i\ne h} x_i|\widehat f_{hi}|
+       \ge n\mu+\lambda B_1.
+\]
+For the last step condition on $\sigma_h$ and use evenness to obtain
+$\sum_{i\ne h}x_i\widehat f_{hi}=\E[A f(x_h+A)]$.
+
+The products $\sigma_h\sigma_i$, $i\ne h$, are independent fair signs.
+Thus $D_0-1$ is symmetric with variance $\lambda^2 V$. For $|u|\le1$,
+\[
+ \tfrac12\big((1+u)\log_2(1+u)+(1-u)\log_2(1-u)\big)\le u^2.
+\]
+Indeed the even power series has nonnegative coefficients starting
+at degree two and summing to one at $u=1$, with $0\log 0=0$.
+Consequently $\E[D_0\log_2 D_0]\le\lambda^2V$.
+Jensen under this density gives
+$\log_2\E 2^L\ge\E[D_0 L]-\E[D_0\log_2D_0]$.
+Restricting to $D_0>0$ only decreases the original sum.
+\end{proof}
+
+\paragraph{The two grid sums in dimension 29.}
+Use $p=32$ and write grid points as $t_i=\pi u_i/(2p)$.
+Take the first eleven $u_i$ independently uniform on odd residues
+modulo $2p$, the last on even residues. Generate these as
+$u_i=\sigma_i x_i+p b_i\bmod 2p$, with independent signs, fair bits
+$b_i$, and independent magnitudes as follows. For each odd coordinate
+use $1,3,\ldots,15$ with multiplicity two each. For the even one use
+$0,2,\ldots,16$ with multiplicity two in the interior and one at
+each endpoint. Each list has total mass 16. The random signs account
+for reflection modulo $p$ and the bits choose the two lifts.
+Only $\delta=p(\sum b_i\bmod2)$ matters to the integrand, since
+each $W_{ij}$ is odd.
+
+For each $\delta\in\{0,p\}$ use the even function
+\[
+ f(s)\le\log_2\cos^2\!\left(\frac{\pi(\delta+s)}{2p}\right)
+\]
+obtained by downward rounding as described below. The argument $s$ is odd.
+We apply Lemma~\ref{star} to the \emph{same rounded function} in both
+the mean and the signed coefficient. This avoids any assumption that
+pointwise rounding preserves a signed sum. Choose $x_h=\max_i x_i$.
+The gain is $B_1^2/(4V)$ if $B_1R_1\le2V$, and
+$B_1/R_1-V/R_1^2$ otherwise. Compute both moments by starting at
+mass one at zero and, for each remaining $x_i$, adding a copy of the
+current counts at each shift $\pm x_i$. The final mass is $2^{11}$.
+
+There are $9\binom{18}{11}=286416$ magnitude lists after sorting the
+odd coordinates. Give each list its product multiplicity times the
+number of distinct permutations of the odd coordinates. These weights
+sum to $16^{12}$. For the adaptive test sum the conditional lower bounds
+over both offsets and all lists. For the common-law test the zero-gain
+conditional geometric mean, using the exact logarithm, is precisely
+$2^{ng(t)}$ in Theorem~\ref{minimax}. Indeed averaging over the signs
+of $t$ preserves $\delta$ modulo $2p$. We bound this quantity from
+\emph{above}. Both calculations use the same weights and scale $2^{80}$. Table~\ref{tab:grid-sums}
+reports the exact integer results from \texttt{orbit.py}.
+\begin{table}[ht]
+\centering
+\begin{tabular}{lr}
+\toprule
+Calculation & Scaled sum\\
+\midrule
+Upper bound for scaled $S_G$ & $1254783298751620059756836943872$\\
+Detection threshold $2\cdot16^{12}2^{80-29}$ & $1267650600228229401496703205376$\\
+Lower bound from Lemma~\ref{star} & $1272274657273988948898106189824$\\
+\bottomrule
+\end{tabular}
+\caption{Grid sums for twelve landmarks in $Q_{29}$, in common units
+of $(2\cdot16^{12}2^{80})^{-1}$.}\label{tab:grid-sums}
+\end{table}
+
+To interpret the adaptive bound as a single Jensen test for each $W$,
+first work on the augmented space of magnitudes, bits and signs.
+Group by the ordered magnitudes and offset. Give each group its original
+mass times two to the power of its conditional log bound, then normalize.
+Within the group keep the conditional bit law and use the sign density
+of Lemma~\ref{star}. The entropy chain rule gives the log of the summed
+bound. Finally push this test law and the original law to $G$. Relative
+entropy cannot increase by the log-sum inequality, and the expected
+log integrand is unchanged. This handles duplicate representations,
+even when an endpoint permits two different offset labels.
+
+\paragraph{Directed rounding.}
 For $p$ a power of two, recursively enclose $\cos(\pi k/p)$ using
 reflection and the half-angle identity, rounding square roots outwards
 on a $2^{-96}$ mesh by integer square root. Use the lower endpoint in
@@ -2541,7 +2421,42 @@ $2^{-24}$. Add this error per column, round the mean contribution upward,
 and take an upper exponential by reciprocating the positive lower
 exponential of the negated argument. All comparisons use integers.
 
-\subsection{Deformed spheres}
+\subsection{Deformed spheres}\label{app:ellipsoid}
+We use natural logarithms and the notation of Section~\ref{ellipsoid}.
+Let $u$ be the number of rows in a block and let $h$ be the lower
+bound on the absolute inner products within that block. We derive the gain over $J_0$ from the bound $f(y)\ge a+By-cy^2$.
+
+For $u\ge2$ take $C$ with zero diagonal and
+$C_{ij}=\operatorname{sign} G_{ij}$ off the diagonal. Use $A=\gamma C$
+on this block for $0\le\gamma\le\rho/(u-1)$, with zero entries across
+blocks and on singleton blocks. The row-sum bound gives the required
+operator norm. Put $K=u(u-1)$, write $G_u$ for the principal submatrix,
+and let $s=\operatorname{tr}(CG_u)\ge hK$. Since $C^2$ has diagonal
+$u-1$ and absolute off-diagonal entries at most $u-2$,
+\[
+ \operatorname{tr}(C^2G_u)\le nK+(u-2)s.
+\]
+Moreover $\sum y_j=\operatorname{tr}(AG)/q$ and by Cauchy--Schwarz
+$\sum y_j^2\le \operatorname{tr}(A^2G)/q$. This last estimate already
+includes the cross terms between blocks. Because $\operatorname{tr} A=0$,
+\[
+ \ln\det(I-A)\ge -\kappa\operatorname{tr}(A^2),\quad
+ \kappa=\sum_{i=2}^{23}\rho^{i-2}/i+\rho^{22}/(24(1-\rho)),
+\]
+by the series for $\ln(1-x)$. Thus the block contributes at least
+\[
+ \frac{\gamma Bs-c\gamma^2(nK+(u-2)s)}q
+       -\tfrac12\kappa\gamma^2 K
+\]
+to the gain over $J_0$. With
+$P=2c(n+h(u-2))+q\kappa$ take
+$\gamma=\min(\rho/(u-1),hB/P)$. Since $B\ge c\gamma(u-2)$ we can
+substitute $s=hK$, obtaining the gain
+$K\gamma(hB-\gamma P/2)/q$. Write $J$ for $J_0$ plus the minimum of
+the sum of these gains over the possible block sizes. A singleton
+block contributes zero.
+
+\paragraph{Computing the quadratic lower bound.}
 In \eqref{logcos} replace $q$ in the argument by $qz$, $z=1-y$.
 Take $K=22$, $j=10$ in Lemma~\ref{tail} and charge the tail at
 $z=1-\rho$. Sum \eqref{cf} through order 600. At $z=1+\rho$, the sum
@@ -2557,7 +2472,233 @@ less $2\ln2$ and both tail costs. The implementation is
 
 \subsection{Harmonic correction}\label{app:harmonic}
 
-For the baseline use the polynomial of Section~\ref{ellipsoid}.
+\paragraph{An eigenvalue alternative.}
+
+Use the notation of the ellipsoid test. Put $S=(I-A)^{1/2}$ and write
+$Sw_j=\sqrt{qz_j}\,v_j$ with $v_j$ a unit vector in the first
+$q$ coordinates and $z_j=1-y_j$. The deformation parameter is $\rho$ in the
+table of Section~\ref{harmonic}, with $A=0$ if $\rho=0$. Obtain the polynomial lower envelope
+$f(y)\ge a+By-cy^2$ on the wider interval $|y|\le\rho+\alpha(1-\rho)$.
+Use this same envelope for the choice of the blocks of $A$ and for
+their gain. Write $J_0$ for the undeformed baseline with constant $a$,
+and $J$ for this baseline plus the certified block gain.
+At width 379 we use the modified gain and entropy estimate below.
+
+If $SGS$ has an eigenvalue $\lambda\ge Ln$, shrink the spherical
+coordinates along its unit eigenvector $e$ by $\sqrt{1-\alpha}$ before
+applying $S$. This adds $\frac12\ln(1-\alpha)$ to the entropy and
+increases each $y_j$ by $\delta_j=\alpha z_j(e\cdot v_j)^2$. Thus
+$\sum\delta_j=\alpha\lambda/q$, $\delta_j\le\alpha(1+\rho)$ and
+$y_j+\delta_j\le\rho+\alpha(1-\rho)$. The proof of the ellipsoid
+bound now gives at least
+\[
+ J+\tfrac12\ln(1-\alpha)
+ +\alpha [B-c(2\rho+\alpha(1+\rho))] Ln/q.
+\]
+The bracket is checked positive. This shrunk support is contained
+in the original ellipsoid.
+
+In the other case we have the operator inequalities
+\[
+ \sum_j z_j v_jv_j^\top\preceq (Ln/q)I,\qquad
+ \sum_j v_jv_j^\top\preceq U I,\quad U=\frac{Ln}{(1-\rho)q}.
+\]
+Also assume the mean of the $y_j$ is at most
+$Y=(1/50+\ell-J_0+cn\rho^2)/(Bn)$, where $\ell$ is the upper bound
+on $-\tfrac12\ln\det(I-A)$ from Appendix~\ref{app:ellipsoid}, maximized over
+the possible block sizes. Otherwise the first ellipsoid alone yields a
+gap of at least $1/50$. Set $Y=0$ when $\rho=0$.
+
+\paragraph{Moments of a spherical harmonic.}
+
+Let $X$ here denote a uniform point on the unit sphere in $\mathbb R^D$.
+Use its first $q$ coordinates $X'$ for the query angles $RSX'$.
+All tensors below are zero outside the first $q$ coordinates.
+For a symmetric trace-free tensor $T$ of order four let
+$H(X)=T[X,X,X,X]$. Here trace-free means that contracting any two
+indices gives zero. Write $d_m(D)=\prod_{a=0}^{m-1}(D+2a)$.
+Then $\mathbb EH=0$ and
+$\mathbb EH^2=24\|T\|^2/d_4(D)$ in the Euclidean tensor norm.
+Indeed the moment of $2m$ linear forms on the unit sphere is the sum
+over pairings of products of inner products divided by $d_m(D)$.
+This follows by taking normal vectors, expanding their exponential
+moment $\exp(\|s\|^2/2)$ and separating radius and direction.
+Internal pairings within a copy of $T$ vanish.
+
+Write $\phi_d(k,z)=\mathbb E\cos(2kR\sqrt{qz}\,X_1)$ in dimension $d$.
+For $l=0,\ldots,4$ put
+\[
+ U_{d,l}(z)=\sum_{k\ge1}
+ \frac{2(-1)^{k+1}}{k}(4qR^2 k^2 z)^l\phi_d(k,z).
+\]
+For a fixed column put $F_j(X)=\ln\cos^2(R\sqrt{qz_j}\,v_j\cdot X)$.
+Pairing against the cosine series gives
+\[
+ \mathbb E[H F_j]=\frac{U_{D+8,2}(z_j)}{d_4(D)}\,T[v_j^4].
+\]
+Indeed the four tensor indices must all pair with the exponential
+indices. Their removal contributes the fourth power of the frequency
+divided by $d_4(D)$, leaving the characteristic series in dimension
+$D+8$. Likewise
+\[
+ \frac{\mathbb E[H^2 F_j]}{\mathbb EH^2}-\mathbb EF_j
+ = U_{D+8,0}(z_j)-U_{D,0}(z_j)
+   +\sum_{l=1}^4 b_l(z_j)\frac{\|T[v_j^l]\|^2}{\|T\|^2},
+\]
+where $T[v^l]$ contracts $l$ indices against $v$ and
+\[
+ b_l(z)=\frac{(-1)^l\binom4l}{l!\,d_l(D+8)}
+ U_{D+8+2l,l}(z).
+\]
+In this pairing $4-l$ indices from each copy of $T$ pair across the
+copies, in $\binom4l^2(4-l)!$ ways. The other $2l$ indices pair with
+the exponential, leaving dimension $D+8+2l$. Dividing by 24 gives
+$\binom4l/l!$. These calculations first apply to each frequency by the
+absolutely convergent exponential series. For log cosine, use Abel
+regularization as in Section~\ref{sphere}. The polynomial weights
+are bounded on the sphere and the Fourier tails below are summable.
+
+\paragraph{A direction with a large linear gain.}
+
+Write $P(v)$ for the trace-free projection of $v^{\otimes4}$ in $q$
+dimensions. For unit $v,w$,
+\[
+ \langle P(v),P(w)\rangle=K((v\cdot w)^2),\qquad
+ K(s)=s^2-\frac{6s}{q+4}+\frac{3}{(q+2)(q+4)} .
+\]
+Indeed the homogeneous polynomial
+$(v\cdot x)^4-6\|x\|^2(v\cdot x)^2/(q+4)
+ +3\|x\|^4/((q+2)(q+4))$ has zero Laplacian and differs from the
+fourth power by a multiple of $\|x\|^2$. These are precisely the
+trace-free condition and the perpendicular correction.
+
+The verifier bounds $a_j=-U_{D+8,2}(z_j)$ below by a positive affine
+function of $y_j$ of negative slope. Its value at $Y$ is $w>0$, so
+$\sum a_j\ge nw$. In the space of symmetric trace-free tensors take $T$ in the direction $-\sum a_jP(v_j)$ and
+normalize so $\mathbb EH^2=1$. To see that this direction is nonzero,
+let $x=\min(3/(q+4),(U-1)/(n-1))$, $m=2x-6/(q+4)$ and
+$b=3/((q+2)(q+4))-x^2$. For off-diagonal terms use the tangent
+$K(s)\ge b+ms$. Since $m\le0$ and
+\[
+ \sum_{i\ne j}a_i a_j(v_i\cdot v_j)^2\le (U-1)\sum a_i^2
+\]
+by $2a_i a_j\le a_i^2+a_j^2$ and the operator bound, the squared norm
+of the sum is at least
+\[
+ C\sum a_i^2+b(\sum a_i)^2\ge n w^2(C+nb),
+ \qquad C=K(1)-b+m(U-1).
+\]
+Both $C\ge0$ and $C+nb>0$ are checked. Therefore
+$\mathbb E[H\sum F_j]\ge N=\sqrt{nw^2(C+nb)/(24d_4(D))}$.
+
+For the quadratic term, let $\Delta$ be a lower bound on
+$U_{D+8,0}-U_{D,0}$, and let $B_*$ be the sum over $l$ of upper bounds
+on $\max(0,-b_l(z)/z)$ on $1-\rho\le z\le1+\rho$.
+Contracting further against a unit vector cannot increase the norm.
+The weighted operator bound thus gives
+\[
+ \sum_j \mathbb E[(H^2-1)F_j]\ge n\Delta-B_*Ln/q .
+\]
+
+\paragraph{Entropy of the changed law.}
+
+Reweight the sphere by $g=(1+tH)^2/(1+t^2)$ and keep the uniform shifts.
+The weight depends only on $X'$, so the same density ratio applies after
+projection and the invertible linear map. Write $p$ for the original
+projected and transformed density before the shifts. The contribution
+from $-\ln p$ at first order vanishes by trace-freeness conditional on
+$\|X'\|$. Under weight $H^2$ the squared radius changes from
+$\operatorname{Beta}(q/2,(D-q)/2)$ to
+$\operatorname{Beta}(q/2+4,(D-q)/2)$ by homogeneity. Differentiating
+the beta integral therefore gives
+\[
+ \mathbb E[(H^2-1)(-\ln p)]
+ =D_*=\frac{D-q-2}{2}\sum_{i=0}^3 \frac{2}{D+2i}.
+\]
+
+For the entropy penalty, $\mathbb EH^4\le639$. In the pairing expansion
+for four copies of $T$, the numbers of edges between opposite pairs
+of copies agree, say $a,b,c$ with $a+b+c=4$. Every contraction is at
+most $\|T\|^4$ by Cauchy–Schwarz, first grouping two tensors on each
+side and then bounding the norm of each partial contraction by the
+product of norms. The multiplicity is $(4!)^4/(a!b!c!)^2$. Divide by
+$(4!)^2$ and use $d_4(D)^2\le d_8(D)$ to get the sum of the squared
+multinomial coefficients, 639. Hence $\mathbb E|H|^3\le\sqrt{639}<26$.
+For real $u$, with the continuous value at $-1$,
+\[
+ (1+u)^2\ln(1+u)^2\le 2u+3u^2+\tfrac23|u|^3.
+\]
+Integrate the second derivative $6+4\ln|1+u|\le6+4|u|$ twice.
+Using $(1+t^2)\ln(1+t^2)\ge t^2$ now gives
+$\mathbb E[g\ln g]\le(2t^2+52t^3/3)/(1+t^2)$.
+The final lower bound in this branch is
+\[
+ J+\frac{2tN-t^2(B_*Ln/q-n\Delta-D_*+2+52t/3)}{1+t^2}.
+\]
+
+\paragraph{A signed correction at width 379.}
+
+When $n\equiv3\pmod4$, negate rows to give each an even number of
+minus signs. Every off-diagonal Gram entry is then $-1$ modulo four.
+Let $C$ be the matrix of their signs with zero diagonal. Put
+$K_0=q(q-1)$, $R_0=\sum_{i\ne j}|G_{ij}|-K_0$ and $b=\rho/(q-1)$.
+Use $A=bC$ and the same upper bound $\ell=\kappa b^2 K_0/2$ for
+the entropy loss in the definition of $Y$.
+There are at most $R_0/2$ positive ordered entries. Starting with
+all negative signs, each such entry affects at most $3(q-2)$ terms
+in $\operatorname{tr}(C^3)$ and changes them by at most two each.
+Consequently
+\[
+ \operatorname{tr}(C^3)\le -(q-2)K_0+3(q-2)R_0,\qquad
+ \operatorname{tr}(C^2G)\le(n-q+2)K_0+4(q-2)R_0 .
+\]
+For the second inequality, write $G=nI+C+E$ and use
+$\sum_{ij}|E_{ij}|=R_0$ with $|(C^2)_{ij}|\le q-2$ off the diagonal.
+Retain the cubic term of the log determinant series, improving
+the previous entropy lower bound by at least
+$(\rho\operatorname{tr}(A^2)-\operatorname{tr}(A^3))/6$.
+The coefficient of $R_0$ in the combined lower bound is
+$bB/q-4cb^2(q-2)/q-b^3(q-2)/2$, checked nonnegative. We may therefore use
+\[
+ J=J_0+K_0 b\big(B-cb(n-q+2)\big)/q-\ell+(2q-3)K_0 b^3/6.
+\]
+
+We also bound the signed third moment. Regard
+$T_0=-\sum_j a_jP(v_j)$ as a symmetric matrix with two tensor
+indices on each side. It vanishes on antisymmetric matrices and on
+the identity. On a symmetric traceless matrix $M$,
+\[
+ P(v)[M,M]=(v^\top Mv)^2-\frac4{q+4}\|Mv\|^2+
+             \frac2{(q+2)(q+4)}\|M\|^2
+\]
+by polarizing the displayed harmonic polynomial.
+Thus $\lambda_{\max}(T_0)\le 4U\max_j a_j/(q+4)$.
+In the third moment each pair of tensors must be joined by two
+edges. The $(4!)^3/(2!)^3=1728$ pairings give
+\[
+ \mathbb EH^3=
+ \frac{1728\,d_4(D)^{3/2}}{24^{3/2}d_6(D)}
+ \frac{\operatorname{tr}(T_0^3)}{\|T_0\|^3}
+ \le 15\,\frac{\lambda_{\max}(T_0)}{\|T_0\|}\le \tfrac12 .
+\]
+The norm here is Frobenius. The last inequality uses
+$\|T_0\|\ge N\sqrt{24d_4(D)}$ and an upper bound for $\max_j a_j$
+from the absolute Taylor coefficients about $y=0$ and the same
+remainder estimates as in the numerical evaluation below.
+
+For real $u$ one has
+\[
+ (1+u)^2\ln(1+u)^2\le 2u+3u^2+\tfrac23u^3+\tfrac18u^4 .
+\]
+Above $-1$ this follows by Taylor expansion at zero with nonpositive
+fourth derivative. For $u=-1-x$, $x>0$, use the tangent estimate
+$\ln x\le 2/5+x/4$ at four, since $\ln4<7/5$. The remaining difference
+is at least $11/24+5x/2+11x^2/180+x^2(x-8/3)^2/8$. At $-1$ use continuity.
+Consequently in the final tilted bound we can replace $52t/3$ by
+$t/3+639t^2/8$.
+
+\paragraph{Numerical evaluation.}
+For the baseline use the polynomial of Appendix~\ref{app:ellipsoid}.
 For each $U_{d,l}$ use $K_0=28$ frequencies and the derivative bound
 $A_j(d)$ of the ellipsoid test with $j=14$. Summing absolute tails by
 the integral test gives at most
