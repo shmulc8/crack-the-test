@@ -43,20 +43,18 @@ We give a unified proof that the metric dimension of the binary
 hypercube is 9 in dimensions 14 and 15 and 10 in dimensions 16, 17
 and 18. We partition the candidate resolving sets according
 to the minimum distance between two landmarks, allowing either
-landmark to be complemented. A computer-assisted enumeration shows
-that any nine landmarks in dimension 16 leave two vertices at
-distance at most 12 indistinguishable. It follows that any nine
-landmarks in dimension 18 leave at least 768 unordered pairs
-unresolved. An explicit set of ten landmarks resolves this cube.
+landmark to be complemented. A computer-assisted enumeration rules
+out nine landmarks in dimension 16, while an explicit construction
+resolves the 18-dimensional cube with ten landmarks.
 
 For larger dimensions we express the probability of equal distance
 vectors for two independent uniform vertices as a Fourier integral.
 A change of measure improves the second-order term in the
 parity-conditioned entropy bound. Our finite lower bounds exceed
 the integer bound from the same entropy inequality in
-999 of the 1,006 dimensions from 20 through 1,025. In dimension 29 we
-prove that any twelve landmarks leave at least 2,406,510 pairs
-unresolved, so at least thirteen landmarks are necessary.
+999 of the 1,006 dimensions from 20 through 1,025. In dimension 29,
+adapting the sampling distribution to the landmarks shows that at
+least thirteen landmarks are necessary.
 
 Exactly nine nonadaptive weighings are necessary and sufficient
 for 15, 16 and 17 coins. A five-row ternary detecting matrix has
@@ -152,17 +150,14 @@ dimension, giving
  10\le\beta(Q_{16})\le\beta(Q_{17})\le\beta(Q_{18})\le10.
 \]
 
-We can also quantify the failure of smaller sets. By Theorem~\ref{short}, any nine landmarks in $Q_{16}$ leave a pair
-$x,y$ unresolved with $d(x,y)\le12$. Changing the common bits of
-$x$ and $y$ in the same way preserves equality of their distance
-vectors. Since the strings agree in at least four positions, this
-gives at least $2^4=16$ unresolved unordered pairs. Counting across
-subcubes raises the bound to $128$ in $Q_{17}$ and $768$ in $Q_{18}$
-for nine landmarks. For eight landmarks the corresponding bounds
-are $4$ in $Q_{14}$ and $40$ in $Q_{15}$ (Corollary~\ref{cover}).
+The enumeration also gives lower bounds on the number of unresolved
+pairs. If two vertices are indistinguishable, flipping any bit on which
+they agree in both vertices preserves the tie. Thus a single unresolved
+pair at short distance yields many others. A covering argument extends
+these bounds to larger cubes (Corollary~\ref{cover}).
 
-For larger cubes we estimate the number of unresolved pairs without
-enumerating the landmark sets. We express the probability that two
+Fourier analysis lets us bound the same count without enumerating
+the landmark sets. We express the probability that two
 independent uniform vertices have the same distance vector as a Fourier
 integral. A change of measure gives the asymptotic lower bound
 \[
@@ -176,8 +171,8 @@ lower bound than the parity-conditioned entropy inequality in
 $999$ of the $1006$ dimensions. Some of these tests use the
 geometry of the landmarks. For example,
 the inner product of two sign vectors of odd length cannot vanish.
-Using this constraint, we show that twelve landmarks in $Q_{29}$ leave
-at least $2\,406\,510$ pairs unresolved (Corollary~\ref{morepairs}).
+Using this constraint, we rule out twelve landmarks in $Q_{29}$
+(Corollary~\ref{morepairs}).
 Together with the upper bound in Appendix~\ref{app:certificates}, this
 gives $13\le\beta(Q_{29})\le15$.
 
@@ -250,15 +245,13 @@ two landmarks are complements, so the distances there sum to three.}
 
 The minimum distance determines which search to use. For $d\le6$, the
 two landmarks coincide on at least ten coordinates. We enumerate
-the possible restrictions to this agreement block. Lemma~\ref{extend} characterizes their extensions
-by differences of equal-size subset sums. The search considers
-$15\,286$ inequivalent agreement blocks when $d=3$ and more than
-$160$ million when $d=5$. For $d\ge7$,
+the possible restrictions to this agreement block. Lemma~\ref{extend}
+characterizes their extensions by differences of equal-size subset sums.
+For $d\ge7$,
 \emph{every} pair is far apart even after complementation. Parity
 then forces five landmarks to be pairwise at distance eight. Walsh inversion gives
-three equivalence classes for these five rows. After a sixth row is
-added, 41 cases remain. A graph search covers all choices of the
-last three rows.
+three equivalence classes for these five rows. We extend each to
+six rows and use a graph search to test the last three rows jointly.
 
 Section~\ref{sec:exact} completes the proof of Theorem~\ref{thm:main}
 and counts unresolved pairs by the positions at which they differ.
@@ -1797,9 +1790,7 @@ which proves the lower bound. For the upper bound, append a $+1$ column
 to the ten-row certificate and duplicate its first row, changing the
 new entry to $-1$ in the copy. Subtraction recovers the new bit.
 This also recovers the bound in Hertz \cite[Table 2]{hertz2020}.
-If ten landmarks suffice, at least $42\,240$ unordered pairs at distance at most twelve must
-be distinguished by just one landmark (see the argument following Corollary~\ref{cover}).
-Moreover, the sign matrix admits no nontrivial symmetry of odd
+If ten landmarks suffice, their sign matrix admits no nontrivial symmetry of odd
 order (Theorem~\ref{thm:odd}).
 
 For comparison with \eqref{estimate}, the construction of
