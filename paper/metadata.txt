@@ -8,7 +8,7 @@ Abstract
 How many guesses, chosen in advance, identify a hidden binary string if each guess reveals only the number of mismatches? We improve the asymptotic lower bound on this number, the metric dimension of the hypercube, by a Fourier argument. Exactly nine guesses are needed for 14 and 15 bits and ten for 16, 17 and 18 bits. We bound the probability that two independent uniform strings give identical responses to every guess. A change of measure in the Fourier integral gives the lower bound 2n/(log_2 n+log_2(pi/4)+o(1)) for strings of length n, replacing the denominator constant log_2(pi e/8) from parity-conditioned entropy by log_2(pi/4). We prove that this constant is sharp for a single application of Jensen's inequality when the sampling law is chosen before the guesses are known. Even knowing all pairwise distances between guesses cannot improve the constant in the worst case within this class of tests. Our finite bounds improve on the rounded entropy bound in 999 of the 1,006 dimensions from 20 through 1,025. For 29 bits the lower bound rises from twelve guesses to thirteen. By considering the closest pair of guesses up to complementation, we rule out nine guesses for 16 bits. An explicit construction gives ten guesses for 18 bits. A covering argument bounds the number of indistinguishable pairs in larger cubes using those in smaller cubes.
 
 Comments
-38 pages. Includes a mathematical supplement, source code, certificates and verification instructions.
+38 pages. Includes ancillary source code, certificates and verification instructions.
 
 Suggested primary category
 math.CO (Combinatorics)

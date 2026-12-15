@@ -28,7 +28,7 @@ rustc --edition=2021 -O q19/odd.rs -o odd19
 ~~~
 
 These check the construction and recorded counts, the thirty support
-bounds in Appendix A, and the odd-order exclusion in Appendix C.
+bounds in Appendix A, and the odd-order exclusion in Appendix D.
 To repeat the ternary enumeration, extension tests and search for
 the minimum changes in the [supplement](supplement.md), run the longer command below.
 

@@ -4,7 +4,7 @@
 
 ## Fourier revision, 16 December 2026
 
-The main text ends on page 26, two pages later than in the preceding 40-page version. Theorems 4.4 and 4.5 concern a single Jensen estimate. Appendix E derives the common-law expansion, treats integration rules and proves the pairwise-distance obstruction. The paper has 38 pages. The [11-page supplement](calculations.pdf) contains numerical proofs, implementation details, verification scope and the random-matrix estimate. The build checks numbered references in both directions. The expansion coefficients through order four agree with a separate rational computation by Lagrange inversion. The asymptotic arguments are mathematical proofs outside the Lean checks.
+The 38-page PDF contains the complete paper and all mathematical appendices. The main text ends on page 21. Theorems 4.4 and 4.5 concern a single Jensen estimate. Appendix E includes all finite calculations. Appendix G derives the common-law expansion, treats integration rules, proves the pairwise-distance obstruction and estimates the excess for random matrices. The expansion coefficients through order four agree with a separate rational computation by Lagrange inversion. The asymptotic arguments are mathematical proofs outside the Lean checks.
 
 ## Earlier review, 14 December 2026
 

@@ -1,6 +1,6 @@
 # Priority and attribution for the hypercube manuscript
 
-Review dated 13 December 2026 (Asia/Jerusalem). This audit covers the exact-dimension, collision-bound, Fourier and construction results in the [combined paper](main.tex). Appendix C was added after the initial search. A targeted follow-up for that result is recorded separately below. The [Fourier and construction novelty audit](../preprint/NOVELTY.md) covers the analytic and ternary results. A negative search result is provisional. The manuscript states the theorems directly and avoids claims of first discovery.
+Review dated 13 December 2026 (Asia/Jerusalem). This audit covers the exact-dimension, collision-bound, Fourier and construction results in the [combined paper](main.tex). Appendix D was added after the initial search. A targeted follow-up for that result is recorded separately below. The [Fourier and construction novelty audit](../preprint/NOVELTY.md) covers the analytic and ternary results. A negative search result is provisional. The manuscript states the theorems directly and avoids claims of first discovery.
 
 ## Numerical results
 
@@ -32,9 +32,9 @@ The reverse implication from an arbitrary sign detector to a binary detector wit
 
 [Peng and Wu, Section 9](https://hexagonmath.org/pdf/2612.00866v1#page=21) test whether a new coordinate introduces a difference that cancels a difference between existing responses. In the hypercube proof, the closest pair determines two blocks, and the differences must balance separately in each block. The cancellation test itself has precedent.
 
-## Follow-up on Appendix C
+## Follow-up on Appendix D
 
-A targeted search for symmetry groups, stabilizers, cyclic constructions, and automorphisms of hypercube resolving sets and detecting matrices located [Nikolić, Čangalović and Grujičić](https://rfos.fon.bg.ac.rs/handle/123456789/1688). The abstract describes the use of hypercube symmetries in a greedy upper-bound heuristic. Appendix C concerns a different question, the possible stabilizer of a single hypothetical 10×19 matrix under signed row permutations acting on its column pairs. The search did not locate this restriction elsewhere. This was a narrower follow-up, with limited full-text coverage. No priority claim is made for group-based symmetry reduction, Cauchy's theorem, or the use of column orbits. The result leaves both possible values for Q₁₉ open.
+A targeted search for symmetry groups, stabilizers, cyclic constructions, and automorphisms of hypercube resolving sets and detecting matrices located [Nikolić, Čangalović and Grujičić](https://rfos.fon.bg.ac.rs/handle/123456789/1688). The abstract describes the use of hypercube symmetries in a greedy upper-bound heuristic. Appendix D concerns a different question, the possible stabilizer of a single hypothetical 10×19 matrix under signed row permutations acting on its column pairs. The search did not locate this restriction elsewhere. This was a narrower follow-up, with limited full-text coverage. No priority claim is made for group-based symmetry reduction, Cauchy's theorem, or the use of column orbits. The result leaves both possible values for Q₁₉ open.
 
 ## Evidence and limitations
 
@@ -50,6 +50,6 @@ The search is limited to records available at the review date, particularly for 
 
 ## Optimal sampling, 16 December 2026
 
-Section 4.4 and Appendix E concern one Jensen estimate. The finite symmetric-grid minimax identity was already in Section 5. The continuous reduction uses the classical [Gibbs variational principle, Lemma 23](https://www.jmlr.org/papers/volume25/23-1360/23-1360.pdf). [Gu, Theorems 1.2 and 3.3](https://arxiv.org/pdf/2610.26970#page=8) optimizes a quadratic-form formula in fixed dimension. Here the number of rows grows and the common sampling law can have arbitrary dependence. The additional result concerns one law chosen from the labelled row Gram matrix, even after short ternary relations are excluded. The comparison matrices have explicit longer relations. The result leaves open methods using the column patterns.
+Section 4.4 and Appendix G concern one Jensen estimate. The finite symmetric-grid minimax identity was already in Section 5. The continuous reduction uses the classical [Gibbs variational principle, Lemma 23](https://www.jmlr.org/papers/volume25/23-1360/23-1360.pdf). [Gu, Theorems 1.2 and 3.3](https://arxiv.org/pdf/2610.26970#page=8) optimizes a quadratic-form formula in fixed dimension. Here the number of rows grows and the common sampling law can have arbitrary dependence. The additional result concerns one law chosen from the labelled row Gram matrix, even after short ternary relations are excluded. The comparison matrices have explicit longer relations. The result leaves open methods using the column patterns.
 
-The expected excess in supplementary Section S4 is the sum in [Pad et al., Theorem 7](https://arxiv.org/pdf/0801.4706#page=12) minus the diagonal term. The appendix estimates its exponential rate and conditions on the absence of short relations. The search found no matching sharpness theorem for the two classes of sampling laws. This is a provisional comparison, with limited Semantic Scholar and Zenodo coverage.
+The expected excess in Appendix G.4 is the sum in [Pad et al., Theorem 7](https://arxiv.org/pdf/0801.4706#page=12) minus the diagonal term. The appendix estimates its exponential rate and conditions on the absence of short relations. The search found no matching sharpness theorem for the two classes of sampling laws. This is a provisional comparison, with limited Semantic Scholar and Zenodo coverage.

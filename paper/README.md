@@ -1,6 +1,6 @@
 # Fourier Lower Bounds and Exact Values for the Metric Dimension of Hypercubes
 
-[Paper](main.pdf) · [Mathematical supplement](calculations.pdf) · [Review checks](REVIEW.md) · [LaTeX](main.tex) · [Bibliography](references.bib) · [Source with proof files](arxiv.tar.gz) · [arXiv fields](metadata.txt)
+[Paper](main.pdf) · [Review checks](REVIEW.md) · [LaTeX](main.tex) · [Bibliography](references.bib) · [Source with proof files](arxiv.tar.gz) · [arXiv fields](metadata.txt)
 
 A **landmark** is a fixed guess. For example, the guess `0010` tells
 you that the hidden string `0111` differs from it in two positions.
@@ -32,14 +32,13 @@ every possible hidden string.
    dimensions 22 and 27.
 7. Section 7 discusses open problems, including dimension 19.
 
-Appendices A–C cover the ternary classification, earlier certificates
-and the symmetry restriction in dimension 19. Appendix D derives the
+Appendices A–D cover the ternary classification, earlier certificates,
+enumeration details and the symmetry restriction in dimension 19.
+Appendix E follows the four finite tests in Section 5 and derives the
 second-order constant for the paired entropy estimate of Pad et al.
-Appendix E proves the two limitations and gives the higher-order expansion.
-
-The [mathematical supplement](calculations.pdf) ([source](calculations.tex))
-contains the four finite Fourier calculations (S1), enumeration details
-(S2), verification scope (S3) and a random-matrix estimate (S4).
+Appendix F specifies the scope of verification. Appendix G proves the
+two limitations, derives the higher-order expansion and estimates the
+excess collision probability for random matrices.
 The [search notes](supplement.md) describe the 18-cube search and
 reproduce the four earlier certificates.
 
@@ -88,9 +87,9 @@ The included Lean files prove selected reductions and certificates.
 ## Build and replay
 
 From the repository root, run `./paper/build.sh`. This needs pdfLaTeX,
-BibTeX, the plainurl bibliography style, TikZ and the other packages named in the preamble, Rust 2021 on a 64-bit target,
+BibTeX, the plainurl bibliography style, titlesec, TikZ and the other packages named in the preamble, Rust 2021 on a 64-bit target,
 Python 3.10+, Lean 4.34.1 and Z3. The build checks a newly unpacked
-distribution before replacing both PDFs and the archive. Its quick checks include
+distribution before replacing the PDF and the archive. Its quick checks include
 the 64 saved partition records. The build also repeats the full odd-order
 symmetry exclusion for Q₁₉. [Preflight](preflight.py) checks
 archive paths, internal documentation links, reference keys, title, author and
@@ -98,9 +97,7 @@ abstract before generating the submission fields. Follow the [reproduction guide
 to regenerate the full computation.
 
 In an unpacked archive run `pdflatex main.tex` three times at the top level
-with the included bibliography. The supplement is included as
-`anc/calculations.pdf`. To regenerate it, run `pdflatex calculations.tex`
-three times in `anc`. From `anc` run `python3 check_matrices.py`, then follow
+with the included bibliography. From `anc` run `python3 check_matrices.py`, then follow
 the commands in the packaged `anc/README.md`. The Fourier scripts are under
 `anc/finite`, while the enumeration and Lean scripts are at the ancillary
 root or in their named subdirectories. The archive is a local build product.

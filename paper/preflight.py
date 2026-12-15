@@ -28,14 +28,10 @@ def inspect_bundle(archive):
             names.add(name.casefold())
             if member.isdir():
                 continue
-            if name == 'anc/calculations.pdf':
-                require(bundle.extractfile(member).read(5) == b'%PDF-', 'invalid supplement')
-                continue
-            require(name in root_files or name == 'anc/calculations.tex' or (name.startswith('anc/') and not
+            require(name in root_files or (name.startswith('anc/') and not
                     name.endswith(('.tex', '.bib', '.bbl'))), f'unexpected file {name}')
             files[name] = bundle.extractfile(member).read().decode('utf-8')
-    require('anc/calculations.pdf' in names, 'missing compiled supplement')
-    for name in ('anc/calculations.tex', 'main.tex', 'references.bib', 'anc/check_matrices.py'):
+    for name in ('main.tex', 'references.bib', 'anc/check_matrices.py'):
         require(files[name] == (HERE / Path(name).name).read_text(), f'stale {name}')
     for name, data in files.items():
         if name.endswith('.md'):
@@ -73,7 +69,7 @@ Abstract
 {abstract}
 
 Comments
-{pages} pages. Includes a mathematical supplement, source code, certificates and verification instructions.
+{pages} pages. Includes ancillary source code, certificates and verification instructions.
 
 Suggested primary category
 math.CO (Combinatorics)
@@ -82,15 +78,6 @@ math.CO (Combinatorics)
 
 if __name__ == '__main__':
     archive, log, output = map(Path, sys.argv[1:])
-    main = log.parent / 'main'
-    extra = log.parent / 'anc' / 'calculations'
-    for source, target in ((main, extra), (extra, main)):
-        labels = dict(re.findall(r'\\newlabel\{([^}]+)\}\{\{([^}]+)\}', target.with_suffix('.aux').read_text()))
-        refs = re.findall(r'\\external\{([^}]+)\}\{([^}]+)\}', source.with_suffix('.tex').read_text())
-        require(refs, f'missing external references in {source.name}')
-        for key, value in refs:
-            require(labels.get(key) == value, f'{source.name}: {key} expected {value}, got {labels.get(key)}')
-        print(f'{source.name}: {len(refs)} external references checked.')
     count = re.search(r'Output written on main\.pdf \((\d+) pages?', log.read_text())
     require(count, 'missing pdfLaTeX page count')
     output.write_text(metadata(inspect_bundle(archive), count[1]))

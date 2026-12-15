@@ -1,6 +1,6 @@
 # Metric dimension of hypercubes
 
-[Read the paper (PDF)](paper/main.pdf) · [Mathematical supplement](paper/calculations.pdf) · [Proof guide](paper/) · [Reproduce the results](REPRODUCIBILITY.md) · [Browse experiments](experiments/)
+[Read the paper (PDF)](paper/main.pdf) · [Proof guide](paper/) · [Reproduce the results](REPRODUCIBILITY.md) · [Browse experiments](experiments/)
 
 How many guesses do you need to identify a hidden binary string if you
 choose all your guesses in advance and learn only the number of mismatches

@@ -196,7 +196,7 @@ in `experiments/q16/reproduce.py`. The lower bound inherits whatever confidence 
   [Q₁₉ searches](experiments/q19/) rule out retaining any fourteen
   columns of that solution, up to symmetry. They also exclude ten-row
   detectors containing nine rows all at mutual projective distance nine.
-  [Appendix C](paper/main.pdf) further excludes any nonidentity symmetry
+  [Appendix D](paper/main.pdf) further excludes any nonidentity symmetry
   of odd order under signed row permutations preserving the columns up to
   sign. The [Rust replay](experiments/q19/odd.rs) covers orders 3 and 7.
   The order-5 case follows from the five-cycle argument and the small
