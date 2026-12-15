@@ -39,43 +39,39 @@
 \maketitle
 
 \begin{abstract}
-We improve the second-order term in the entropy lower bound for the
-metric dimension of the binary hypercube. We express the probability
-that two independent uniform vertices have identical distance vectors
-as a Fourier integral and bound it by a change of measure. In 999 of
-the 1,006 dimensions from 20 through 1,025, our finite estimates
-improve the integer lower bound given by parity-conditioned entropy.
-In dimension 29, adapting the measure to the landmarks raises this
-bound from twelve to thirteen.
+How many guesses, all chosen in advance, identify an unknown binary
+string if each guess reveals only the number of mismatches?
+We give a stronger lower bound on this number, the metric dimension
+of the hypercube, and determine it exactly for five consecutive
+string lengths.
 
-A second method bounds the number of pairs that the landmarks fail
-to distinguish. We find such pairs at small Hamming distance in
-lower-dimensional subcubes and use a covering argument to account
-for overlap. In dimension 18 this gives at least 768 unresolved
-pairs for every choice of nine landmarks.
+We use Fourier analysis to bound the probability that two random
+strings give identical responses to every guess. For strings of length $n$ our lower bound is
+$2n/(\log_2 n+\log_2(\pi/4)+o(1))$. The smaller denominator
+strengthens the parity-conditioned entropy bound, whose constant
+term is $\log_2(\pi e/8)$.
+Our finite bounds improve on the same entropy inequality after
+rounding in 999 of the 1,006 dimensions from 20 through 1,025.
+For 29 bits the lower bound rises from twelve guesses to thirteen.
 
-We determine the metric dimension exactly in five consecutive
-dimensions. It is nine in dimensions 14 and 15 and ten in dimensions
-16, 17 and 18. The proof combines an enumeration based on the closest
-pair of landmarks up to complementation with explicit constructions
-from detecting matrices.
+Exactly nine guesses are necessary and sufficient for 14 and 15 bits,
+and ten for 16, 17 and 18 bits. We prove necessity by organizing
+the search around the closest pair of guesses up to complementation.
+A covering argument then converts indistinguishable pairs in smaller
+cubes into lower bounds on their number in larger cubes.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
 
-Suppose we wish to identify an unknown binary string of length $n$.
-Each measurement tells us how many positions differ between the
-unknown string and a chosen string of length $n$, called a
-\emph{landmark}. How many landmarks must we choose in advance to
-identify every possible string?
-
-For example, the landmark $0010$ does not distinguish $0111$ from
+For a hidden binary string of length $n$, a guess, or \emph{landmark},
+reveals the number of positions in which the two strings differ. For example,
+the landmark $0010$ does not distinguish $0111$ from
 $1000$. Each differs from it in two positions. The landmark $0000$
 distinguishes this pair, since the two distances are three and one,
 respectively.
 
-The minimum number of landmarks is the \emph{metric dimension} of
-the binary hypercube $Q_n$, whose vertex set is $\bits^n$ and whose
+The minimum number of landmarks needed to distinguish every pair is
+the \emph{metric dimension} of the binary hypercube $Q_n$, whose vertex set is $\bits^n$ and whose
 graph distance is Hamming distance. More generally, for a connected
 graph $G$ with distance $d$ and an ordered set of landmarks
 $S=(v_1,\ldots,v_q)$, write
@@ -179,12 +175,6 @@ in dimensions 14 and 16 rely on exhaustive computations in Rust.
 Appendix~\ref{app:replay} specifies which steps are formalized in Lean.
 
 
-For $Q_{16}$ we choose two landmarks at minimum distance after allowing
-complements. If they differ in at most six positions, we give an exact
-test for completing the remaining landmarks from the coordinates of
-agreement. Otherwise, Walsh inversion leaves only three configurations
-of five mutually orthogonal sign rows up to symmetry.
-
 To see what changes, combine $\beta(Q_{15})=9$ with the constructions
 of Hertz \cite[Tables 1 and 2]{hertz2020}. These give
 \[
@@ -211,7 +201,18 @@ Appendix~\ref{app:paired} classifies the thirty extremal five-row
 ternary detectors up to signed row and column permutations and proves
 the obstruction to extending the paired construction.
 
-\subsection{Outline of the proof}
+\subsection{Outline of the proofs}
+\paragraph{Fourier bounds.}
+In the Fourier integral each coordinate contributes a factor between
+zero and one. A single small factor can make the product small.
+Near the origin all factors are close to one, but this region
+occupies little volume. We therefore sample more often where the
+product is large and account for the volume of the region sampled.
+The gain must outweigh the cost of concentrating the measure.
+In odd dimensions the correlations between landmarks tell us which
+directions to favour.
+
+\paragraph{Exact values.}
 Replacing a landmark $v$ by its complement changes $d(x,v)$ to
 $n-d(x,v)$ and hence preserves resolution. Among the nine landmarks
 of a putative resolving set for $Q_{16}$, choose two at minimum

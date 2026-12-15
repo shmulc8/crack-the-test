@@ -55,6 +55,8 @@ def metadata(source, pages):
     require(f'pdftitle={{{title}}}' in source and f'pdfauthor={{{author}}}' in source,
             'PDF title or author mismatch')
     abstract = ' '.join(source.split(r'\begin{abstract}')[1].split(r'\end{abstract}')[0].split())
+    # Keep the submission text readable without a math renderer.
+    abstract = abstract.replace(r'\log_2', 'log_2').replace(r'\pi', 'pi').replace('$', '')
     require(0 < len(abstract) <= 1920 and abstract.isascii() and '\\' not in abstract,
             'check arXiv abstract length and formatting')
     return f"""Title
