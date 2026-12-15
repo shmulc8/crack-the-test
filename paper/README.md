@@ -33,7 +33,8 @@ every possible hidden string.
 Appendices A–D cover the ternary classification, earlier certificates,
 enumeration details and the symmetry restriction in dimension 19.
 Appendix E follows Sections 5.1–5.4 in order, with the derivations, parameters and
-numerical error bounds for each method. Appendix F explains what
+numerical error bounds for each method. Appendix E.5 derives the second-order constant
+for the paired entropy estimate of Pad et al. Appendix F explains what
 the checks establish. The [supplement](supplement.md) describes the
 18-cube search and reproduces the four earlier certificates.
 

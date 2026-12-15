@@ -174,7 +174,11 @@ classical leading term $2n/\log_2 n$. They differ in the next term.
 \]
 The change of measure in the Fourier integral reduces the constant
 in the denominator by $\log_2(e/2)$, giving a larger lower bound
-for sufficiently large $n$.
+for sufficiently large $n$. To our knowledge, this is the strongest
+second-order asymptotic lower bound for the binary hypercube.
+Appendix~\ref{app:pairedentropy} shows that the paired entropy estimate
+of Pad et al.~\cite[Appendix~A]{padCdma} gives the same denominator
+constant as the parity estimate.
 
 The finite tests in Sections~\ref{sphere}--\ref{harmonic} improve
 the integer bound from this entropy inequality in $999$ of the
@@ -2826,6 +2830,55 @@ $q$ & $n$ & $D$ & $10^6R$ & $10^3\rho$ & $L$ & $\alpha$ & $t$ & $10^6$ gap, at l
 \end{tabular}
 \caption{Degree-four correction. The lower bound on $\ln(2^nP_W)$ holds in both eigenvalue cases, as checked by \texttt{harmonic.py}.}\label{tab:degree}
 \end{table}
+
+\subsection{Comparison with the paired entropy estimate}\label{app:pairedentropy}
+
+Pad et al.~\cite[Appendix~A]{padCdma} condition on the total input
+weight and bound the entropy of two subset counts at a time.
+We evaluate their maximized pair term asymptotically. The question
+is whether knowing the full weight reduces the entropy per measurement
+by a nonvanishing amount beyond the one bit already lost to parity.
+
+Use natural logarithms as in Section~4.1. For uniform binary input
+let $S$ be its weight, and let $U,V$ count ones in two subsets of
+the coordinates. With $H_n$ as in \eqref{entropy}, we claim that
+\[
+ \max H(U,V\mid S)=2(H_n-\ln 2)+o(1),
+\]
+where the maximum is over both subsets. Indeed, $2U-S$ has entropy
+$H_n$ and determines the parity of $S$. Hence
+$H(U\mid S)=H(2U-S\mid S)\le H_n-\ln 2$.
+The same holds for $V$, giving the upper bound by subadditivity.
+
+For the reverse bound choose the two subsets so that their four
+membership classes have sizes differing by at most one. Let
+$A,B,C,D$ be the independent counts of ones in these classes,
+with $U=A+B$ and $V=A+C$. By the binomial entropy asymptotic,
+\[
+ H(A,B,C,D)=4H_n-4\ln 2+o(1).
+\]
+Given $S,U,V$, only $A$ is needed to recover the four counts. Since
+\[
+ 4A=2U+2V-S+(A-B-C+D),
+\]
+the expected conditional variance of $A$ is at most $n/64$ by
+the law of total variance applied to $A-B-C+D$, whose variance is
+$n/4$. Adding independent uniform noise on $[-1/2,1/2]$ as in
+Section~4.1 and applying Jensen's inequality to the logarithm gives
+\[
+ H(A\mid S,U,V)\le\tfrac12\ln\bigl(2\pi e(n/64+1/12)\bigr)
+ =H_n-3\ln 2+o(1).
+\]
+Subtracting this conditional entropy and $H(S)=H_n$ from the
+four-count entropy proves the claim.
+
+Thus the paired estimate charges $H_n-\ln 2+o(1)$ per measurement.
+The total weight and a possible unpaired row cost only $O(\ln n)$
+in all. Since $q\sim 2n/\log_2 n$ at the optimum, this contributes
+$o(1)$ per row. The resulting denominator constant is
+$\log_2(\pi e/8)$. This comparison concerns the maximized pair
+term. It does not require a detecting matrix to attain the maximum
+for every pair simultaneously.
 
 \section{Scope of verification}\label{app:replay}
 See \texttt{anc/README.md} for reproduction commands. The minor

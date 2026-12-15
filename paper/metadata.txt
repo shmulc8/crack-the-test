@@ -8,7 +8,7 @@ Abstract
 We give a unified proof that the metric dimension of the binary hypercube is 9 in dimensions 14 and 15 and 10 in dimensions 16, 17 and 18. We partition the candidate resolving sets according to the minimum distance between two landmarks, allowing either landmark to be complemented. A computer-assisted enumeration rules out nine landmarks in dimension 16, while an explicit construction resolves the 18-dimensional cube with ten landmarks. For larger dimensions we express the probability of equal distance vectors for two independent uniform vertices as a Fourier integral. A change of measure improves the second-order term in the parity-conditioned entropy bound. Our finite lower bounds exceed the integer bound from the same entropy inequality in 999 of the 1,006 dimensions from 20 through 1,025. In dimension 29, adapting the sampling distribution to the landmarks shows that at least thirteen landmarks are necessary. We also exploit the connection between hypercube metric dimension and detecting matrices to construct resolving sets of sizes 12 and 14 in dimensions 22 and 27, respectively, and to determine the exact number of nonadaptive weighings required for 15 through 17 coins.
 
 Comments
-39 pages. Includes ancillary source code, certificates and verification instructions.
+40 pages. Includes ancillary source code, certificates and verification instructions.
 
 Suggested primary category
 math.CO (Combinatorics)
