@@ -139,11 +139,16 @@ Finally, we use a classification of extremal five-row ternary matrices
 to prove that no member of a specified family of Mow's paired
 constructions \cite{mow} extends from 17 to 18 columns.
 
-To settle dimensions 16 through 18, we exclude nine landmarks in
-$Q_{16}$ and exhibit ten that resolve $Q_{18}$. Indeed, fixing the
-last bit to zero makes its contribution to every distance known.
-Deleting that coordinate thus preserves resolution in one lower
-dimension, giving
+To see what changes, combine $\beta(Q_{15})=9$ with the constructions
+of Hertz \cite[Tables 1 and 2]{hertz2020}. These give
+\[
+ 9\le\beta(Q_{16})\le\beta(Q_{17})\le10,\qquad
+ 9\le\beta(Q_{18})\le11.
+\]
+Indeed, fixing the last bit to zero makes its contribution to every
+distance known, so deleting that coordinate preserves resolution.
+We raise the lower bound at dimension 16 to ten and reduce the upper
+bound at dimension 18 to ten. The same argument now gives
 \[
  10\le\beta(Q_{16})\le\beta(Q_{17})\le\beta(Q_{18})\le10.
 \]
@@ -157,18 +162,27 @@ these bounds to larger cubes (Corollary~\ref{cover}).
 Fourier analysis lets us bound the same count without enumerating
 the landmark sets. We express the probability that two
 independent uniform vertices have the same distance vector as a Fourier
-integral. A change of measure gives the asymptotic lower bound
+integral. Both the entropy estimate and our Fourier bound have the
+classical leading term $2n/\log_2 n$. They differ in the next term.
 \[
- \beta(Q_n)\ge\frac{2n}{\log_2 n+\log_2(\pi/4)+o(1)}.
+\begin{aligned}
+ \text{Parity-conditioned entropy \eqref{entropy}}\qquad
+ &\beta(Q_n)\ge \frac{2n}{\log_2 n+\log_2(\pi e/8)+o(1)},\\[5pt]
+ \text{Fourier bound (Theorem~\ref{binary})}\qquad
+ &\beta(Q_n)\ge \frac{2n}{\log_2 n+\log_2(\pi/4)+o(1)}.
+\end{aligned}
 \]
-The leading term is classical. The constant in the denominator improves
-on $\log_2(\pi e/8)$ from the entropy estimate conditioned on parity.
+The change of measure in the Fourier integral reduces the constant
+in the denominator by $\log_2(e/2)$, giving a larger lower bound
+for sufficiently large $n$.
+
 The finite tests in Sections~\ref{sphere}--\ref{harmonic} improve
 the integer bound from this entropy inequality in $999$ of the
-$1006$ dimensions from $20$ through $1025$. For example, two sign
-rows of odd length cannot be orthogonal. This observation yields the lower
-bound in $13\le\beta(Q_{29})\le15$ (Corollary~\ref{morepairs} and
-Appendix~\ref{app:certificates}).
+$1006$ dimensions from $20$ through $1025$. For $Q_{29}$ the entropy
+inequality gives twelve landmarks. The Fourier test rules out twelve,
+narrowing the interval from $[12,15]$ to $[13,15]$.
+Section~\ref{sec:comparison} gives both calculations, and
+Appendix~\ref{app:certificates} gives the upper bound.
 
 The constructions use matrices whose column subset sums are all
 distinct. We call such matrices \emph{detecting}. A landmark gives
@@ -631,11 +645,11 @@ sum to at least 127. For each candidate we check all row distances
 and the remaining comparisons on four and six columns.
 
 \paragraph{Enumeration results.}
-The search starts from $16\,557$ canonical lists of six columns.
-We number them from zero and assign list $j$ to part $j\bmod64$.
+A completion would give nine rows passing every test so far.
+The last column shows that no agreement block admits such a completion.
 The table counts agreement blocks before and after the row test
-in Section~\ref{sec:split}. The last column counts completions that
-pass all the tests, including the support limit.
+in Section~\ref{sec:split}. Each completion test uses the support limit
+described above.
 \begin{center}
 \begin{tabular}{rrrrr}
 \toprule
@@ -791,20 +805,10 @@ a column type occurring $a$ times, its count $c$ becomes $a-c$.
 Otherwise the count is unchanged. We retain the lexicographically
 least count vector in each orbit. Negating all five rows and restoring
 the first row also negates the sixth row.
-\begin{center}
-\begin{tabular}{rrrr}
-\toprule
-Types present & Frame symmetries & Count vectors & Orbits\\
-\midrule
-8 & 384 & 160 & 7\\
-12 & 96 & 447 & 23\\
-16 & 3840 & 2319 & 11\\
-\bottomrule
-\end{tabular}
-\end{center}
 
 \paragraph{Completion by three rows.}
-The three cases leave $7+23+11=41$ choices for the first six rows.
+Up to symmetry, only 41 choices for the first six rows remain
+(Table~\ref{tab:frames}).
 In Section~\ref{sec:split} the graph represented possible columns.
 Here we have fixed all sixteen columns of six rows, so the vertices
 of the graph represent additional \emph{rows}, up to negation. Each row must be at distance seven
@@ -812,9 +816,9 @@ through nine from all six fixed rows. Join two vertices when their
 rows also meet this distance condition. A choice of three further
 rows must be a triangle in this graph.
 
-Across the 41 graphs there are $41\,883$ vertices, $8\,531\,804$
-edges and $467\,587\,134$ triangles. Equivalent matrices can occur
-more than once. To rule out a triangle, it suffices to find a single
+A triangle guarantees that all pairwise distances are admissible.
+It may still leave two vertices with identical distance vectors.
+To rule out a triangle, it suffices to find a single
 relation shared by all nine rows.
 
 \paragraph{Detection test for a triangle.}
@@ -824,12 +828,10 @@ sets $P,N$ of equal size. For each fixed row, $P$ and $N$ must
 contain equally many positions with sign $+1$. These conditions
 are also sufficient. Interchanging $P,N$ just negates the relation.
 
-For each additional row, record one bit per relation, set to one
-if that row also gives equal sums on $P$ and $N$. A triangle fails
-whenever the three rows have a one in the same position. The
-\texttt{complete} mode of \texttt{frames.rs} checks up to the first
-$1024$ relations in parallel. Only $2342$ triangles require scanning
-further. Every triangle fails.
+Each relation describes a pair still tied after six measurements.
+A new row breaks the tie precisely when its sums on $P$ and $N$
+differ. Thus the three new rows must between them break every tie.
+Every triangle fails.
 
 As a separate check, the \texttt{scalar} mode groups all $65\,536$
 vertices of $Q_{16}$ by their distances from the six fixed landmarks.
@@ -1063,6 +1065,12 @@ finite inequalities that can be optimized uniformly over the unknown matrix.
 
 \subsection{A variational collision inequality}
 
+Two inputs give the same measurements precisely when every entry
+of $W(X-Y)$ vanishes. Fourier averaging tests these equalities
+simultaneously. For a nonzero difference the complex exponential makes one or more
+complete turns around the unit circle and averages to zero. A zero difference
+contributes the constant one.
+
 For an integer $k$, the average of $e^{2ikt}$ over $0\le t<\pi$
 equals one if $k=0$ and zero otherwise. Applying this identity to
 each entry of $W(X-Y)$ gives an integral with one factor per column.
@@ -1288,21 +1296,11 @@ the law of $R\sqrt q\,U$. Thus Lemma~\ref{variational} gives
 Only a one-dimensional expectation remains. Appendix~\ref{app:sphere}
 evaluates the entropy and bounds the error from truncating the
 Fourier series of the logarithm.
-For example, at $n=224$ the gap is at least $0.003725$ for
-$q=59$. Thus $\beta(Q_{224})\ge60$.
-\begin{center}
-\begin{tabular}{rrrrr}
-\toprule
-$q$ & $n$ & $D$ & $10^6R$ & $10^6$ times gap, at least\\
-\midrule
-59&224&376&852503&3725\\
-111&481&814&864307&1609\\
-150&688&1364&938940&4318\\
-161&748&1360&899911&3337\\
-185&881&1531&881137&2704\\
-\bottomrule
-\end{tabular}
-\end{center}
+For a resolving set,
+only identical inputs collide, so $2^nP_W=1$ and the logarithm is
+zero. At $n=224$ the bound is strictly positive for every choice
+of 59 rows. Hence $\beta(Q_{224})\ge60$. Table~\ref{tab:project}
+gives the parameters for all five applications.
 
 \subsection{Discrete measures and the role of odd inner products}\label{sec:grid}
 A sphere treats all directions alike. In odd dimensions, however,
@@ -1487,21 +1485,12 @@ Appendix~\ref{app:ellipsoid} bounds the two costs and chooses
 the magnitudes. Minimizing over the possible block sizes gives a
 lower bound $J$ on $\ln(2^nP_W)$ independent of the matrix.
 
-\begin{center}
-\begin{tabular}{rrrrrr}
-\toprule
-$q$ & $n$ & $D$ & $10^6R$ & $10^3\rho$ & $10^6 J$, at least\\
-\midrule
-12&29&57&883907&210&8925\\
-21&61&108&855078&190&11599\\
-62&238&399&852700&170&17637\\
-90&374&628&858431&160&333\\
-140&634&1065&863636&157&6583\\
-\bottomrule
-\end{tabular}
-\end{center}
-
-The first row improves the bound of Corollary~\ref{gridpairs}.
+In dimension 29 the grid already excludes twelve landmarks.
+How many pairs must those landmarks leave unresolved? By
+\eqref{count-probability}, a larger lower bound on $P_W$ gives
+a larger lower bound on the pair count. The deformed sphere gives
+a stronger estimate here than the grid.
+Table~\ref{tab:deform} gives the values of $J$.
 \begin{corollary}\label{morepairs}
 Every twelve landmarks in $Q_{29}$ leave at least $2\,406\,510$
 unordered pairs unresolved.
@@ -1569,26 +1558,37 @@ $\E g=1$. For small $t$, the change in the expected log integrand
 has a linear term, while the entropy cost starts at order $t^2$.
 
 Appendix~\ref{app:harmonic} constructs $H$ from the column directions
-and bounds both terms. The table gives a gap valid in both eigenvalue
-cases, verified by \texttt{harmonic.py}. At $n=792$ we start with
-$A=0$, so the test applies even to mutually orthogonal rows.
-\begin{center}
-\begin{tabular}{rrrrrrrrr}
-\toprule
-$q$ & $n$ & $D$ & $10^6R$ & $10^3\rho$ & $L$ & $\alpha$ & $t$ & $10^6$ gap, at least\\
-\midrule
-89&369&620&858564&150&1.33&0.190&0.039&824\\
-91&379&637&858974&190&1.313&0.190&0.043&104\\
-128&570&958&862917&140&1.37&0.205&0.040&12697\\
-159&737&1238&864915&138&1.33&0.195&0.046&2362\\
-169&792&1331&865710&0&1.30&0.220&0.050&3225\\
-\bottomrule
-\end{tabular}
-\end{center}
+and bounds both terms. In dimension 792 the correction alone
+excludes 169 landmarks, even when all rows are mutually orthogonal.
+Thus the fourth powers distinguish directions in a case where the
+squares give no information. Table~\ref{tab:degree} gives the five
+applications.
 
-\subsection{Comparison with parity entropy}
-To compare two lower bounds after rounding, we ask whether the entropy
-inequality still permits a row count that the Fourier test excludes.
+\newpage
+\subsection{Comparison with parity entropy}\label{sec:comparison}
+Consider $Q_{29}$. A single distance has the same distribution as
+the number of heads in 29 fair coin tosses. In bits its entropy is
+\[
+ H_{29}^{(2)}=-\sum_{k=0}^{29}p_k\log_2 p_k\simeq 3.47593,
+ \qquad p_k=2^{-29}\binom{29}{k}.
+\]
+Since $d(x,v)\equiv |x|+|v|\pmod 2$, every distance reveals the
+same bit, the parity of $|x|$.
+Counting that bit only once, \eqref{entropy} requires
+\[
+ q\ge\left\lceil\frac{29-1}{H_{29}^{(2)}-1}\right\rceil
+   =\lceil 11.30887\ldots\rceil=12.
+\]
+Thus the entropy test leaves twelve landmarks possible. For those
+same twelve landmarks the Fourier test in Table~\ref{tab:deform} gives
+\[
+  2^{29}P_W\ge \exp(0.008925)>1.
+\]
+The excess over one comes from distinct vertices with equal distance
+vectors. Thus we obtain $\beta(Q_{29})\ge13$, one more than the entropy
+bound gives. Whether thirteen suffice remains open.
+
+We make the same comparison across dimensions.
 For each $20\le n\le1025$ let $L_n$ be one plus the greatest excluded
 row count among the 218 tests of width at most $n$. Put $H_n^{(2)}=H_n/\ln 2$. In 999 of these
 1006 dimensions we certify a strict improvement over the integer
@@ -1710,9 +1710,11 @@ denoting unit entries.
 \end{verbatim}
 \end{minipage}
 \end{center}
-Starting with the singleton set $\{0\}$, replace the set by its union
-with its translate by each successive column. The final sizes, computed
-in \texttt{lift.py}, are $2048$ and $16384$.
+Each column doubles the number of subset sums if the sums obtained
+by including it are disjoint from those obtained by omitting it.
+Starting with $\{0\}$, the check in \texttt{lift.py} gives all
+$2^{11}$ and $2^{14}$ distinct sums, respectively. Thus both
+matrices are detecting.
 
 The small sign capacities we need are $E(5)=6$, $E(6)=8$ and
 $E(8)\ge13$. Appendix~\ref{app:small} gives direct checks.
@@ -2037,7 +2039,7 @@ Dimension $n$ & Comparison bound & Certified upper bound\\
 \end{tabular}
 \end{center}
 
-\section{Exact integer encodings for the enumeration}\label{app:encoding}
+\section{Implementation of the enumeration}\label{app:encoding}
 
 The searches compare many short integer vectors. To see why the
 implementation can safely compare integers instead, encode a vector
@@ -2071,6 +2073,36 @@ magnitude at most $\lfloor m/2\rfloor+\lfloor d/2\rfloor\le8$.
 For six columns it tests the smaller support limit explicitly.
 Both programs compare the full encoded integers when two entries
 share a hash-table location.
+
+\paragraph{Search counts.}
+For the agreement blocks the search starts from $16\,557$ canonical lists of six columns.
+We number them from zero and assign list $j$ to part $j\bmod64$.
+
+For the distant case, Table~\ref{tab:frames} gives the reduction to
+41 choices of six rows. Across the 41 graphs there are $41\,883$ vertices, $8\,531\,804$
+edges and $467\,587\,134$ triangles. Equivalent matrices can occur
+more than once.
+
+For each additional row, the program records one bit per relation, set to one
+if that row also gives equal sums on $P$ and $N$. A triangle fails
+whenever the three rows have a one in the same position. The
+\texttt{complete} mode of \texttt{frames.rs} checks up to the first
+$1024$ relations in parallel. Only $2342$ triangles require scanning
+further.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{rrrr}
+\toprule
+Types present & Frame symmetries & Count vectors & Orbits\\
+\midrule
+8 & 384 & 160 & 7\\
+12 & 96 & 447 & 23\\
+16 & 3840 & 2319 & 11\\
+\bottomrule
+\end{tabular}
+\caption{Choices of the sixth row for each of the three five-row frames. The final column counts inequivalent choices.}\label{tab:frames}
+\end{table}
 
 \section{A symmetry restriction in dimension nineteen}\label{app:odd}
 
@@ -2281,8 +2313,24 @@ vanish at the endpoints. Integrate by parts $2j$ times to get
 $|\phi_k|\le A_j/(2kR\sqrt q)^{2j}$, then use the integral test.
 \end{proof}
 
+\begin{table}[htbp]
+\centering
+\begin{tabular}{rrrrr}
+\toprule
+$q$ & $n$ & $D$ & $10^6R$ & $10^6$ times gap, at least\\
+\midrule
+59&224&376&852503&3725\\
+111&481&814&864307&1609\\
+150&688&1364&938940&4318\\
+161&748&1360&899911&3337\\
+185&881&1531&881137&2704\\
+\bottomrule
+\end{tabular}
+\caption{Projected spheres. The gap is a lower bound on $\ln(2^nP_W)$ for every matrix with $q$ rows and $n$ columns.}\label{tab:project}
+\end{table}
+
 \paragraph{Numerical evaluation.}
-For the table in Section~\ref{sphere} take $K=48$ and $j=8$.
+For Table~\ref{tab:project} take $K=48$ and $j=8$.
 In \texttt{ball.py} the terms of \eqref{cf} are summed as fractions
 until magnitudes decrease below $2^{-100}$. The alternating remainder
 and rounding to that mesh together cost at most $2^{-99}$.
@@ -2485,6 +2533,22 @@ $K\gamma(hB-\gamma P/2)/q$. Write $J$ for $J_0$ plus the minimum of
 the sum of these gains over the possible block sizes. A singleton
 block contributes zero.
 
+\begin{table}[htbp]
+\centering
+\begin{tabular}{rrrrrr}
+\toprule
+$q$ & $n$ & $D$ & $10^6R$ & $10^3\rho$ & $10^6 J$, at least\\
+\midrule
+12&29&57&883907&210&8925\\
+21&61&108&855078&190&11599\\
+62&238&399&852700&170&17637\\
+90&374&628&858431&160&333\\
+140&634&1065&863636&157&6583\\
+\bottomrule
+\end{tabular}
+\caption{Deformed spheres. Each positive value of $J$ excludes $q$ landmarks in dimension $n$.}\label{tab:deform}
+\end{table}
+
 \paragraph{Computing the quadratic lower bound.}
 In \eqref{logcos} replace $q$ in the argument by $qz$, $z=1-y$.
 Take $K=22$, $j=10$ in Lemma~\ref{tail} and charge the tail at
@@ -2505,8 +2569,8 @@ less $2\ln2$ and both tail costs. The implementation is
 
 Use the notation of the ellipsoid test. Put $S=(I-A)^{1/2}$ and write
 $Sw_j=\sqrt{qz_j}\,v_j$ with $v_j$ a unit vector in the first
-$q$ coordinates and $z_j=1-y_j$. The deformation parameter is $\rho$ in the
-table of Section~\ref{harmonic}, with $A=0$ if $\rho=0$. Obtain the polynomial lower envelope
+$q$ coordinates and $z_j=1-y_j$. Table~\ref{tab:degree} gives the deformation parameter $\rho$.
+Take $A=0$ when $\rho=0$. Obtain the polynomial lower envelope
 $f(y)\ge a+By-cy^2$ on the wider interval $|y|\le\rho+\alpha(1-\rho)$.
 Use this same envelope for the choice of the blocks of $A$ and for
 their gain. Write $J_0$ for the undeformed baseline with constant $a$,
@@ -2746,6 +2810,22 @@ all higher-order absolute contributions after factoring out $y^2$
 is nonpositive. For $b_l(z)/z$ divide the polynomial exactly by $1-y$
 and divide its error by $1-\rho$. Square roots for $N$ are rounded
 down to multiples of $10^{-10}$ by integer square root.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{rrrrrrrrr}
+\toprule
+$q$ & $n$ & $D$ & $10^6R$ & $10^3\rho$ & $L$ & $\alpha$ & $t$ & $10^6$ gap, at least\\
+\midrule
+89&369&620&858564&150&1.33&0.190&0.039&824\\
+91&379&637&858974&190&1.313&0.190&0.043&104\\
+128&570&958&862917&140&1.37&0.205&0.040&12697\\
+159&737&1238&864915&138&1.33&0.195&0.046&2362\\
+169&792&1331&865710&0&1.30&0.220&0.050&3225\\
+\bottomrule
+\end{tabular}
+\caption{Degree-four correction. The lower bound on $\ln(2^nP_W)$ holds in both eigenvalue cases, as checked by \texttt{harmonic.py}.}\label{tab:degree}
+\end{table}
 
 \section{Scope of verification}\label{app:replay}
 See \texttt{anc/README.md} for reproduction commands. The minor

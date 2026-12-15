@@ -17,20 +17,22 @@ every possible hidden string.
 3. Section 3 proves the exact values through dimension 18. Figure 2
    (p. 6) shows which argument applies for each closest-pair distance.
    For distant pairs, Walsh inversion leaves three cases. Section 3.5
-   gives the covering argument. Page 13 explains why some pairs in dimension 18
-   are distinguished by just one landmark. Page 14 transfers the collision
-   bounds to coin weighing.
+   gives the covering argument. Page 14 explains why some pairs in dimension 18
+   are distinguished by just one landmark and transfers the collision bounds
+   to coin weighing.
 4. Section 4 derives the Fourier integral and the asymptotic lower bound.
 5. Section 5 gives finite lower bounds using projections of spheres,
    discrete measures, deformations and a degree-four harmonic correction.
    Figure 3 (p. 21) compares the three tests for twelve landmarks in dimension 29.
+   Section 5.5 (p. 22) shows why parity entropy gives a lower bound of 12
+   and the Fourier test raises it to 13 for the same dimension.
 6. Section 6 uses ternary matrices to construct resolving sets for
    dimensions 22 and 27.
 7. Section 7 discusses open problems, including dimension 19.
 
 Appendices A–D cover the ternary classification, earlier certificates,
-integer encodings and the symmetry restriction in dimension 19.
-Appendix E follows Sections 5.1–5.4 in order, with the derivations and
+enumeration details and the symmetry restriction in dimension 19.
+Appendix E follows Sections 5.1–5.4 in order, with the derivations, parameters and
 numerical error bounds for each method. Appendix F explains what
 the checks establish. The [supplement](supplement.md) describes the
 18-cube search and reproduces the four earlier certificates.
