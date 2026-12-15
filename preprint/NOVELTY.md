@@ -1,16 +1,15 @@
-# What survives the comparison with Mow?
+# Fourier bounds and comparison with Mow
 
-**Assessment as of 13 December 2026.** Lead with the collision bound and the
-strict separation of two Jensen optimizations at 12×29, together with the degree-four harmonic test. The construction
-section is useful as an application of known theory to explicit seeds.
-Avoid calling the recursion, the use of ternary entries, the Fourier identity
-or the benchmark counts new.
+**Assessment as of 13 December 2026.** The analytic results include the
+collision bound, the strict separation of two Jensen optimizations at
+12×29 and the degree-four harmonic test. The constructions apply known
+recursions to explicit seeds. The paper makes no priority claim for the
+recursions, ternary entries, the Fourier identity or the benchmark counts.
 
 ## Corrections and scope
 
-The earlier submission contained an invalid Lindström reference to
-Studia Scientiarum Mathematicarum Hungarica 4 (1969), 119–124. Do not
-use it. The revised arguments derive the needed implications and cite
+The preliminary manuscript cited an invalid Lindström reference. The
+combined paper derives the required implications directly and cites
 [Mow](https://doi.org/10.1109/TIT.2008.2008139) for the augmentation.
 The shifted Lu–Ye bounds and M(14) = 8 are prior results. See the
 [combined manuscript](../paper/) for the corrected comparisons.
@@ -25,7 +24,7 @@ Mow alone cannot establish priority for the classification.
 
 | Claim in this project | What the evidence supports |
 |---|---|
-| The three rules in Lemma 10 | All three are special cases on p. 96 of Mow. The revised lemma credits his theorems explicitly. |
+| The three rules in Lemma 6.1 | All three are special cases on p. 96 of Mow. The revised lemma credits his theorems explicitly. |
 | Alternating sign and ternary constructions | Mow describes combining transformations on p. 97 and in Figure 1. The program optimizes over splits within that framework. |
 | Ternary detectors with 5 rows and 11 columns, or 6 rows and 14 columns | Neither size is given as a detector in Mow. Each exceeds his explicit all-height formula by one. The two matrices give 2,048 and 16,384 distinct subset sums. This is a strict improvement over a specified construction. Priority against all published constructions is unestablished. |
 | β(Q₂₂) ≤ 12 and β(Q₂₇) ≤ 14 | Both follow immediately from Mow's Theorem 8 **once the 6×14 seed is supplied**. Both improve the classical formula and the shifted Lu–Ye comparison. The 5×11 seed is unnecessary for these two bounds. |
@@ -67,7 +66,7 @@ comparison a ≥ b ≥ 1.
 
 ## Can a different split recover the seeds?
 
-Starting from a single entry, and using **only the three rules in Lemma 10**,
+Starting from a single entry, and using **only the three rules in Lemma 6.1**,
 the optimal sign and ternary widths are exactly B(q)+1 and B(q)+q.
 [Graham's inequality, as stated by Allouche and Stipulanti, Theorem 3.1](https://arxiv.org/pdf/2311.16806#page=3)
 gives B(a+b) ≥ B(a)+B(b)+b. Substitution proves closure, while balanced

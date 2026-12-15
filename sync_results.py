@@ -36,9 +36,9 @@ def render(data):
         f"As of **{data['as_of']}**. Exact β(Q_n) for n=1..{len(exact)}: "
         f"`[{values}]` (index n starts at 1).",
         "",
-        "The following are certificate-backed upper bounds; each gives a "
-        "strategy using q fixed landmark queries and one deduced final submission "
-        "(q+1 attempts). Their optimality is not established:",
+        "Each certificate gives an upper bound. In the quiz interpretation, a "
+        "strategy uses q fixed guesses and one deduced final submission "
+        "(q+1 attempts). These bounds may not be optimal.",
         "",
         "| n | bound from the cited literature | certified statement | certificate | guaranteed attempts |",
         "|---:|---|---|---|---:|",
@@ -47,7 +47,7 @@ def render(data):
         lines.append(
             f"| {bound['n']} | {bound['previous_published_q']} ({bound['previous_sources']}) | "
             f"`beta(Q_{bound['n']}) <= {bound['q']}` | "
-            f"[`{bound['certificate']}`]({bound['certificate']}) | "
+            f"[Matrix]({bound['certificate']}) | "
             f"{bound['q'] + 1} |"
         )
     m14 = data["coin_weighing"]["M(14)"]
@@ -75,9 +75,10 @@ def render(data):
         f"through Q{max(improved)}. The [coupled sign and ternary table]({finite['table']}) "
         f"raises that count to **{finite['shifted_table4_gains']}** over the same range. See the [prior-art audit](preprint/NOVELTY.md).",
         "",
-        f"The [9×16 exclusion]({data['beta']['exclusion_9x16']}) and "
-        f"[10×18 certificate]({data['beta']['certificate_10x18']}) give "
-        f"**E(9) = {extremal['E(9)']}** and **D(8) = {extremal['D(8)']}**. "
+        f"The [9×16 exclusion]({data['beta']['exclusion_9x16']}) and the "
+        f"[14-coin certificate]({m14['certificate']}) determine the maximum widths "
+        f"of a nine-row sign matrix (**E(9) = {extremal['E(9)']}**) and an eight-row "
+        f"binary matrix (**D(8) = {extremal['D(8)']}**) with distinct subset sums. "
         f"The weighing numbers [M(15)]({binary['M(15)']['certificate']}), "
         f"[M(16)]({binary['M(16)']['certificate']}) and [M(17)]({binary['M(17)']['certificate']}) are all {binary['M(17)']['value']}.",
         END,
