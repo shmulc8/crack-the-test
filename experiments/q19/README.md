@@ -7,7 +7,7 @@ ten-row solutions. They leave other families unexamined.
 
 ## Odd-order row symmetries
 
-[Appendix D](../../paper/main.pdf) proves a necessary condition on all
+[Appendix C](../../paper/main.pdf) proves a necessary condition on all
 10×19 solutions. A symmetry is a signed permutation of the rows preserving
 the set of columns up to individual signs. **The symmetry group must have
 order a power of two.** This includes groups of order one. It does not

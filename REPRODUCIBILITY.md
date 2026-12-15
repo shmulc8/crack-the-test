@@ -110,7 +110,7 @@ McKay's dataset. The dataset is external and its SHA-256 is recorded in
 ## Restricted Q₁₉ searches
 
 The [Q₁₉ instructions](experiments/q19/) reproduce the retained-column
-and orthogonal-row exclusions and the symmetry restriction in Appendix D.
+and orthogonal-row exclusions and the symmetry restriction in Appendix C.
 The latter is reproduced by `cargo run --locked --release --bin odd19`.
 These searches are independent of the exact values through dimension 18.
 The quick suite checks the scalar comparison for the tenth-row filter. Run the full commands separately to cover every puncture.

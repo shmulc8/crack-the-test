@@ -1,6 +1,6 @@
 # Fourier Lower Bounds and Exact Values for the Metric Dimension of Hypercubes
 
-[PDF](main.pdf) · [Review checks](REVIEW.md) · [LaTeX](main.tex) · [Bibliography](references.bib) · [Source with proof files](arxiv.tar.gz) · [arXiv fields](metadata.txt)
+[Paper](main.pdf) · [Mathematical supplement](calculations.pdf) · [Review checks](REVIEW.md) · [LaTeX](main.tex) · [Bibliography](references.bib) · [Source with proof files](arxiv.tar.gz) · [arXiv fields](metadata.txt)
 
 A **landmark** is a fixed guess. For example, the guess `0010` tells
 you that the hidden string `0111` differs from it in two positions.
@@ -10,33 +10,38 @@ every possible hidden string.
 ## Reading the proof
 
 1. Section 1 compares the Fourier and entropy bounds, explains the covering
-   argument and states the five exact values on page 2. Figure 1 (p. 3) shows how two distances
+   argument and states the five exact values. Figure 1 shows how two distances
    recover the mismatch counts in two blocks.
 2. Section 2 converts landmarks to sign matrices, counts unresolved pairs
    by the support of a relation and gives the weighing certificates.
 3. Section 3 proves the exact values through dimension 18. Figure 2
-   (p. 6) shows which argument applies for each closest-pair distance.
+   shows which argument applies for each closest-pair distance.
    For distant pairs, Walsh inversion leaves three cases. Section 3.5
-   gives the covering argument. Page 14 explains why some pairs in dimension 18
+   gives the covering argument. The end of Section 3 explains why some pairs in dimension 18
    are distinguished by just one landmark and transfers the collision bounds
    to coin weighing.
 4. Section 4 derives the Fourier integral and the asymptotic lower bound.
+   It also shows why a single Jensen estimate based on a common sampling
+   law or on pairwise landmark distances cannot improve the denominator constant.
 5. Section 5 gives finite lower bounds using projections of spheres,
    discrete measures, deformations and a degree-four harmonic correction.
-   Figure 3 (p. 21) compares the three tests for twelve landmarks in dimension 29.
-   Section 5.5 (p. 22) shows why parity entropy gives a lower bound of 12
+   Figure 3 compares the three tests for twelve landmarks in dimension 29.
+   Section 5.5 shows why parity entropy gives a lower bound of 12
    and the Fourier test raises it to 13 for the same dimension.
 6. Section 6 uses ternary matrices to construct resolving sets for
    dimensions 22 and 27.
 7. Section 7 discusses open problems, including dimension 19.
 
-Appendices A–D cover the ternary classification, earlier certificates,
-enumeration details and the symmetry restriction in dimension 19.
-Appendix E follows Sections 5.1–5.4 in order, with the derivations, parameters and
-numerical error bounds for each method. Appendix E.5 derives the second-order constant
-for the paired entropy estimate of Pad et al. Appendix F explains what
-the checks establish. The [supplement](supplement.md) describes the
-18-cube search and reproduces the four earlier certificates.
+Appendices A–C cover the ternary classification, earlier certificates
+and the symmetry restriction in dimension 19. Appendix D derives the
+second-order constant for the paired entropy estimate of Pad et al.
+Appendix E proves the two limitations and gives the higher-order expansion.
+
+The [mathematical supplement](calculations.pdf) ([source](calculations.tex))
+contains the four finite Fourier calculations (S1), enumeration details
+(S2), verification scope (S3) and a random-matrix estimate (S4).
+The [search notes](supplement.md) describe the 18-cube search and
+reproduce the four earlier certificates.
 
 The [Lean files](../experiments/q16/lean/) check upper-bound certificates
 and selected reductions. The global exclusion and finite Fourier
@@ -85,7 +90,7 @@ The included Lean files prove selected reductions and certificates.
 From the repository root, run `./paper/build.sh`. This needs pdfLaTeX,
 BibTeX, the plainurl bibliography style, TikZ and the other packages named in the preamble, Rust 2021 on a 64-bit target,
 Python 3.10+, Lean 4.34.1 and Z3. The build checks a newly unpacked
-distribution before replacing the PDF and archive. Its quick checks include
+distribution before replacing both PDFs and the archive. Its quick checks include
 the 64 saved partition records. The build also repeats the full odd-order
 symmetry exclusion for Q₁₉. [Preflight](preflight.py) checks
 archive paths, internal documentation links, reference keys, title, author and
@@ -93,7 +98,9 @@ abstract before generating the submission fields. Follow the [reproduction guide
 to regenerate the full computation.
 
 In an unpacked archive run `pdflatex main.tex` three times at the top level
-with the included bibliography. From `anc` run `python3 check_matrices.py`, then follow
+with the included bibliography. The supplement is included as
+`anc/calculations.pdf`. To regenerate it, run `pdflatex calculations.tex`
+three times in `anc`. From `anc` run `python3 check_matrices.py`, then follow
 the commands in the packaged `anc/README.md`. The Fourier scripts are under
 `anc/finite`, while the enumeration and Lean scripts are at the ancillary
 root or in their named subdirectories. The archive is a local build product.

@@ -1,8 +1,16 @@
-# Pre-review checks, 14 December 2026
+# Manuscript checks
 
 [Reading copy](main.pdf) · [Submission source](arxiv.tar.gz) · [Proof guide](README.md) · [Prior work](LITERATURE.md)
 
-## How to read the claims
+## Fourier revision, 16 December 2026
+
+The main text ends on page 26, two pages later than in the preceding 40-page version. Theorems 4.4 and 4.5 concern a single Jensen estimate. Appendix E derives the common-law expansion, treats integration rules and proves the pairwise-distance obstruction. The paper has 38 pages. The [11-page supplement](calculations.pdf) contains numerical proofs, implementation details, verification scope and the random-matrix estimate. The build checks numbered references in both directions. The expansion coefficients through order four agree with a separate rational computation by Lagrange inversion. The asymptotic arguments are mathematical proofs outside the Lean checks.
+
+## Earlier review, 14 December 2026
+
+The page and citation counts below refer to that earlier build.
+
+### How to read the claims
 
 The main result is Theorem 1.1. The exclusion of nine landmarks in dimension 16 and the ten-landmark construction in dimension 18 determine all three values from 16 through 18. The preliminary version established the two earlier values. Section 3 also counts pairs at distance at most twelve. Section 4 uses a Fourier integral to estimate the total collision probability. The integral identity explains the connection. The exclusion in dimension 16 still depends on enumeration.
 

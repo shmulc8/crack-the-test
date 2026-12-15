@@ -13,6 +13,17 @@ for file in verify.py fourier.py orbit.py ball.py ellipsoid.py harmonic.py lift.
     witnesses.csv ternary_5x11.txt ternary_6x14.txt; do
   cp "../experiments/finite-bounds/$file" "$anc/finite/"
 done
+cp calculations.tex "$anc/"
+(cd "$anc"
+  for pass in 1 2 3; do
+    pdflatex -halt-on-error -interaction=nonstopmode calculations.tex >calculations.build || {
+      tail -30 calculations.build; exit 1;
+    }
+  done
+  if grep -E 'Warning|Overfull' calculations.build; then exit 1; fi
+  grep 'Output written' calculations.build
+  rm calculations.build calculations.log calculations.out calculations.aux
+)
 cp main.tex references.bib "$temp/source/"
 cp check_matrices.py supplement.md ../LICENSE "$anc/"
 cp "$q16"/*.rs "$q16"/*.py "$q16"/six.csv "$anc/"
@@ -55,6 +66,12 @@ find "$anc" -name .DS_Store -delete
   if grep -E 'Warning|Overfull|undefined references|undefined citations' build.log; then exit 1; fi
   grep 'Output written' build.log
   cd anc
+  for pass in 1 2 3; do
+    pdflatex -halt-on-error -interaction=nonstopmode calculations.tex >calculations.build || {
+      tail -30 calculations.build; exit 1;
+    }
+  done
+  if grep -E 'Warning|Overfull' calculations.build; then exit 1; fi
   python3 check_matrices.py
   (cd finite && python3 test_fourier.py && python3 verify.py)
   rustc --edition=2021 -O verify.rs -o verify
@@ -72,6 +89,7 @@ find "$anc" -name .DS_Store -delete
   python3 q18/blockers.py --lean --z3
 )
 python3 preflight.py "$temp/arxiv.tar.gz" "$temp/check/build.log" "$temp/metadata.txt"
+cp "$anc/calculations.pdf" calculations.pdf
 cp "$temp/metadata.txt" metadata.txt
 cp "$temp/check/main.pdf" main.pdf
 cp "$temp/arxiv.tar.gz" arxiv.tar.gz
