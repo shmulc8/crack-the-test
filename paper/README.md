@@ -9,14 +9,16 @@ every possible hidden string.
 
 ## Reading the proof
 
-1. Section 1 states the five exact values. Figure 1 (p. 3) shows how two distances recover the mismatch counts in two blocks.
+1. Section 1 states the five exact values and summarizes the main
+   contributions on page 2. Figure 1 (p. 3) shows how two distances
+   recover the mismatch counts in two blocks.
 2. Section 2 converts landmarks to sign matrices, counts unresolved pairs
    by the support of a relation and gives the weighing certificates.
 3. Section 3 proves the exact values through dimension 18. Figure 2
    (p. 6) shows which argument applies for each closest-pair distance.
    For distant pairs, Walsh inversion leaves three cases. Section 3.5
-   gives the covering argument. Page 13 shows that at least 7,680 pairs
-   depend on a single landmark in dimension 18. Page 14 transfers the
+   gives the covering argument. Page 14 shows that at least 7,680 pairs
+   depend on a single landmark in dimension 18 and transfers the
    collision bounds to coin weighing.
 4. Section 4 derives the Fourier integral and the asymptotic lower bound.
 5. Section 5 gives finite lower bounds using projections of spheres,
