@@ -17,9 +17,9 @@ every possible hidden string.
 3. Section 3 proves the exact values through dimension 18. Figure 2
    (p. 6) shows which argument applies for each closest-pair distance.
    For distant pairs, Walsh inversion leaves three cases. Section 3.5
-   gives the covering argument. Page 14 shows that at least 7,680 pairs
-   depend on a single landmark in dimension 18 and transfers the
-   collision bounds to coin weighing.
+   gives the covering argument. Page 13 explains why some pairs in dimension 18
+   are distinguished by just one landmark. Page 14 transfers the collision
+   bounds to coin weighing.
 4. Section 4 derives the Fourier integral and the asymptotic lower bound.
 5. Section 5 gives finite lower bounds using projections of spheres,
    discrete measures, deformations and a degree-four harmonic correction.
