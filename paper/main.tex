@@ -2,6 +2,9 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
+\usepackage{tikz}
+\definecolor{inkblue}{RGB}{26,71,114}
+\definecolor{inkrust}{RGB}{145,62,20}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{microtype}
@@ -120,18 +123,16 @@ eight landmarks in $Q_{14}$ by a different enumeration. The exclusions
 in dimensions 14 and 16 rely on exhaustive computations in Rust.
 Appendix~\ref{app:replay} specifies which steps are formalized in Lean.
 
-For the remaining three equalities it suffices to exclude nine
-landmarks in $Q_{16}$ and construct ten in $Q_{18}$. Deleting a
-coordinate from every landmark preserves resolution, since extending
-two vertices by the same bit adds equal contributions to their
-distances from each landmark. Hence
+To settle dimensions 16 through 18, we exclude nine landmarks in
+$Q_{16}$ and exhibit ten that resolve $Q_{18}$. Indeed, fixing the
+last bit to zero makes its contribution to every distance known.
+Deleting that coordinate thus preserves resolution in one lower
+dimension, giving
 \[
  10\le\beta(Q_{16})\le\beta(Q_{17})\le\beta(Q_{18})\le10.
 \]
 
-A single unresolved pair suffices to rule out a proposed resolving
-set. We obtain lower bounds on the number of such pairs.
-By Theorem~\ref{short}, any nine landmarks in $Q_{16}$ leave a pair
+We can also quantify the failure of smaller sets. By Theorem~\ref{short}, any nine landmarks in $Q_{16}$ leave a pair
 $x,y$ unresolved with $d(x,y)\le12$. Changing the common bits of
 $x$ and $y$ in the same way preserves equality of their distance
 vectors. Since the strings agree in at least four positions, this
@@ -160,8 +161,10 @@ at least $2\,406\,510$ pairs unresolved (Corollary~\ref{morepairs}).
 Together with the upper bound in Appendix~\ref{app:certificates}, this
 gives $13\le\beta(Q_{29})\le15$.
 
-The results also concern detecting matrices. A matrix is
-\emph{detecting} if its column subset sums are distinct. We prove
+In the matrix formulation of Section~\ref{sec:reduction}, each row
+represents a landmark and each column a coordinate. Resolution means
+that all column subset sums are distinct. We call such a matrix
+\emph{detecting}. We prove
 that a binary detecting matrix with eight rows has at most fourteen
 columns, and we construct one with nine rows and seventeen columns.
 These results determine the minimum number of nonadaptive weighings
@@ -189,26 +192,59 @@ landmarks are
 \[
  r_1=a+b,\qquad r_2=a+d-b.
 \]
-Thus the two measurements determine both $a$ and $b$. For instance,
-if $d=3$, the values $r_1=5$ and $r_2=6$ imply $a=4$ and $b=1$.
-It follows that any unresolved pair must have equal mismatch counts
-in each block separately.
+Adding the distances gives $2a+d$, so both $a$ and $b$ are known.
+Figure~\ref{fig:split} illustrates this recovery. Two vertices that
+remain indistinguishable must have the same mismatch counts in
+each block separately.
 
-This observation leads to two complementary enumerations.
-For $d\le6$, we first enumerate the possible restrictions to the
-agreement block. Lemma~\ref{extend} characterizes their extensions
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.43cm,y=.46cm,font=\small]
+ \fill[inkblue!7] (-.5,-.5) rectangle (12.5,2.5);
+ \fill[inkrust!11] (12.85,-.5) rectangle (15.85,2.5);
+ \node[inkblue] at (6,3.05) {Agree on 13 positions};
+ \node[inkrust] at (14.35,3.05) {Differ on 3};
+ \node[anchor=east] at (-.65,2) {Landmark $v_1$};
+ \node[anchor=east] at (-.65,1) {Landmark $v_2$};
+ \node[anchor=east] at (-.65,0) {Unknown $x$};
+ \foreach \i in {0,...,12}{
+   \node at (\i,2) {0}; \node at (\i,1) {0};
+ }
+ \foreach \i in {1,4,7,11}
+   \node[circle,fill=inkblue,text=white,inner sep=1.25pt] at (\i,0) {1};
+ \foreach \i in {0,2,3,5,6,8,9,10,12} \node at (\i,0) {0};
+ \foreach \i in {13.35,14.35,15.35}{
+    \node at (\i,2) {0}; \node at (\i,1) {1};
+ }
+ \node at (13.35,0) {0}; \node at (15.35,0) {0};
+ \node[circle,fill=inkrust,text=white,inner sep=1.25pt] at (14.35,0) {1};
+ \node[anchor=west] at (16.2,2) {$r_1=4+1=5$};
+ \node[anchor=west] at (16.2,1) {$r_2=4+2=6$};
+ \node[inkblue] at (6,-1.05) {$a=4$};
+ \node[inkrust] at (14.35,-1.05) {$b=1$};
+\end{tikzpicture}
+\caption{The circled bits differ from $v_1$. In the second block the
+two landmarks are complements, so the distances there sum to three.}
+\label{fig:split}
+\end{figure}
+
+The minimum distance determines which search to use. For $d\le6$, the
+two landmarks coincide on at least ten coordinates. We enumerate
+the possible restrictions to this agreement block. Lemma~\ref{extend} characterizes their extensions
 by differences of equal-size subset sums. The search considers
 $15\,286$ inequivalent agreement blocks when $d=3$ and more than
-$160$ million when $d=5$. For $d\ge7$, parity forces five of the
-landmarks to be pairwise at distance eight. Walsh inversion gives
+$160$ million when $d=5$. For $d\ge7$,
+\emph{every} pair is far apart even after complementation. Parity
+then forces five landmarks to be pairwise at distance eight. Walsh inversion gives
 three equivalence classes for these five rows. After a sixth row is
 added, 41 cases remain. A graph search covers all choices of the
 last three rows.
 
-The enumeration in Section~\ref{sec:exact} counts unresolved pairs
-by the positions at which they differ. Sections~\ref{sec:fourier}
-and~\ref{sec:finite} bound the same count by Fourier analysis.
-Section~\ref{upper} returns to constructions.
+Section~\ref{sec:exact} completes the proof of Theorem~\ref{thm:main}
+and counts unresolved pairs by the positions at which they differ.
+Sections~\ref{sec:fourier} and~\ref{sec:finite} give a second approach
+to counting these pairs, independent of the enumeration.
+Section~\ref{upper} constructs resolving sets from ternary matrices.
 
 \section{Detecting matrices and collision counts}\label{sec:reduction}
 \subsection{The sign representation}
@@ -220,11 +256,9 @@ binary vector $x$, the product $Wx$ is the sum of the columns indexed
 by the nonzero coordinates of $x$. Thus $W$ is detecting if and only
 if $x\mapsto Wx$ is injective on $\bits^n$.
 
-We distinguish binary matrices, with entries in $\bits$, sign
-matrices, with entries in $\signs$, and ternary matrices, with
-entries in $\ternary$. In each case the inputs are binary and the
-sums are taken over the integers. We refer to a detecting matrix
-as a detector.
+Binary, sign and ternary matrices have entries in $\bits$, $\signs$
+and $\ternary$, respectively. In each case we use binary inputs and take sums over the integers.
+We call a detecting matrix a \emph{detector}.
 
 For instance, the landmark $0010$ gives the sign row $(1,1,-1,1)$.
 Its distance from $x$ is $x_1+x_2+(1-x_3)+x_4$. The constant
@@ -352,9 +386,8 @@ Lemma~\ref{augment} gives nine landmarks in $Q_{15}$ and ten
 in $Q_{18}$. Deleting columns gives the other three upper bounds.
 
 \paragraph{Verification by a nonsingular minor.}
-A second verification of $B_{17}$ reduces the computation to
-$3^8$ assignments. In any relation, the coefficients of nine
-linearly independent columns are determined by the other eight. In $B_{17}$ take columns $1,3,5,7,9,11,12,14,15$ (numbered from one) as a square block $P$,
+For $B_{17}$, nine independent columns allow us to reduce the check
+to $3^8$ assignments on the remaining columns. In $B_{17}$ take columns $1,3,5,7,9,11,12,14,15$ (numbered from one) as a square block $P$,
 and let $F$ consist of the other columns in increasing order. We have
 $\det P=-100$. For a ternary relation $Pu+Fv=0$ write
 $R=\operatorname{adj}(P)F$. Multiplying by the adjugate of $P$ gives $100u=Rv$.
@@ -369,13 +402,10 @@ A ternary $u$ has $\|100u\|_\infty\le100$, so all 60 fail.
 The remaining choice $v=0$ forces $u=0$.
 To obtain $R_{ij}$, replace column $i$
 of $P$ by column $j$ of $F$ and take the determinant.
-The script \texttt{q18/minor.py} computes this histogram, checked by
-\texttt{q18/verify.py}. The file \texttt{lean/Upper18.lean} verifies the
-linear identities, the exclusion of all nonzero ternary assignments
-and the implication for the ten sign rows.
-These checks do not depend on the lower-bound search.
-
-Appendix~\ref{app:certificates} displays the corresponding ten landmarks.
+The scripts \texttt{q18/minor.py} and \texttt{q18/verify.py} compute
+and check this histogram. Independently, \texttt{lean/Upper18.lean}
+verifies the identities, the exclusion of nonzero ternary relations
+and the resulting ten landmarks in Appendix~\ref{app:certificates}.
 
 \section{Exact metric dimensions through dimension 18}\label{sec:exact}
 \subsection{Decomposition with respect to a closest pair}\label{sec:split}
@@ -388,7 +418,27 @@ A row and its negative represent complementary landmarks. For two
 rows at Hamming distance $r$, the smallest distance we can obtain
 by negating either row is $\min(r,16-r)$. We call this the
 \emph{projective distance}. Let $d$ be its minimum over the 36 pairs
-of rows. Thus $0\le d\le8$.
+of rows. Thus $0\le d\le8$. Figure~\ref{fig:cases} shows how
+this single number determines which exclusion argument applies.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=stealth]
+ \node (top) at (0,0) {Minimum projective distance $d$ among nine rows};
+ \draw[black!65] (top.south) -- (0,-.45) (-4.55,-.45) -- (4.55,-.45);
+ \foreach \x/\case/\clr in {-4.55/{0\le d\le2}/inkblue,0/{3\le d\le6}/inkblue,4.55/{7\le d\le8}/inkrust}{
+   \draw[->,black!65] (\x,-.45) -- (\x,-.78);
+   \node[fill=\clr!9,text=\clr,minimum width=4.2cm] at (\x,-1.08) {$\case$};
+ }
+ \node[align=center] at (-4.55,-2.10) {Two rows agree on\\at least 14 coordinates.\\Apply Lemma~\ref{fourteen}.};
+ \node[align=center] at (0,-2.10) {List agreement blocks.\\Test all completions\\(Section~\ref{sec:bases}).};
+ \node[align=center] at (4.55,-2.10) {Five rows are orthogonal.\\Test all three frame types\\(Section~\ref{sec:far}).};
+\end{tikzpicture}
+\caption{The three cases for $Q_{16}$ after complementing one of the
+two closest rows if necessary. Each frame consists of five mutually
+orthogonal rows.}
+\label{fig:cases}
+\end{figure}
 
 Choose a pair attaining $d$. Negate one row if needed so that the
 two disagree in precisely $d$ positions. By negating and permuting
@@ -402,8 +452,8 @@ first. With $m=16-d$, the sign matrix now has the form
  \end{pmatrix},
  \qquad A\in\bits^{7\times m},\quad B\in\bits^{7\times d}.
 \]
-We call $A$ the \emph{agreement block} and $B$ the
-\emph{disagreement block}. They record the other seven landmarks.
+The \emph{agreement block} $A$ and \emph{disagreement block} $B$
+record the other seven landmarks on these two sets of coordinates.
 For the underlying symmetries see Miller \cite[slides 11 and 19]{miller}.
 
 \paragraph{Balanced differences.}
@@ -418,6 +468,10 @@ These are exactly the differences between sums of equally many
 columns. A nonzero balanced $z$ with $Cz=0$ is a \emph{balanced
 relation}. It means that two distinct subsets of the same size have
 the same sum.
+
+Since the first two landmarks determine the number of ones in
+each block, a collision requires balanced differences in the two
+blocks that cancel each other.
 
 \begin{lemma}\label{extend}
 The displayed matrix $W$ is detecting if and only if both conditions hold.
@@ -884,8 +938,10 @@ In each case the relation gives at least $2^{16-12}=16$ collisions.
 We do not know the unrestricted minimum of $C(W)$ for nine landmarks
 in dimension sixteen.
 
-We give a general way of passing from short relations in a fixed
-dimension to counts of unresolved pairs in larger dimensions.
+For nine landmarks in $Q_{18}$, deleting any two coordinates leaves sixteen with a
+relation on at most twelve positions. Thus every deleted pair lies
+outside some support, and a single support can account for many
+deleted pairs. We quantify the overlap by a covering number.
 Let $K(n,b,t)$ be the least number of $b$-subsets of an $n$-set
 needed to contain every $t$-subset, with $K(n,b,0)=1$.
 
@@ -920,8 +976,7 @@ $t$-sets, so the original cost was at least $K(n,n-k,t)$.
 \end{proof}
 
 \begin{corollary}\label{cover}
-The following lower bounds count only unresolved unordered pairs
-at distance at most twelve.
+We count unresolved unordered pairs at distance at most twelve.
 \[
 \begin{array}{c|rrr|rrrr}
  \text{landmarks}&8&8&8&9&9&9&9\\
@@ -933,9 +988,8 @@ at distance at most twelve.
 \begin{proof}
 Apply Lemma~\ref{lem:transfer} with $k=12$ and either $r=14$
 (Lemma~\ref{fourteen}) or $r=16$ (Theorem~\ref{short}).
-Repeated rows in a restriction cause no difficulty, since one may
-add distinct landmarks to the set of remaining rows and a relation
-for the enlarged set still holds for the original rows.
+If a restriction repeats rows, add distinct landmarks to restore
+the count. Any relation for the enlarged set still applies.
 For $t>0$ the Sch\"onheim bound \cite[Theorem I]{schonheim} gives
 \[
  K(n,b,t)\ge\left\lceil\frac nb K(n-1,b-1,t-1)\right\rceil .
@@ -947,37 +1001,29 @@ and $1,4,12,33$ for nine rows. Multiplication by $2^{n-12}$
 gives the table.
 \end{proof}
 
-In every minimum resolving set of $Q_{18}$, at least $7\,680$
-unordered pairs at distance at most twelve are distinguished by
-exactly one landmark. Indeed, deleting any one of the ten landmarks
-leaves at least $768$ such pairs unresolved by Corollary~\ref{cover}.
-Each of these pairs was distinguished only by the deleted landmark,
-so the ten collections are disjoint. If ten landmarks resolve $Q_{19}$,
-the same argument gives at least $10\cdot4\,224=42\,240$ such pairs.
+Deleting one landmark from a minimum resolving set of $Q_{18}$ leaves
+at least $768$ pairs at distance at most twelve unresolved. Only
+the deleted landmark distinguished them, so different deletions give
+disjoint collections. Thus at least $10\cdot768=7\,680$ pairs depend
+on a single landmark. If ten landmarks resolve $Q_{19}$, the same
+argument gives at least $10\cdot4\,224=42\,240$ such pairs.
 
 \paragraph{Indistinguishable coin configurations.}
 For a binary weighing matrix $B$, let $N_j$ count unordered pairs of
 distinct configurations $x,y$ with $Bx=By$ and $\bigl||x|-|y|\bigr|=j$.
-The sign matrix $W$ constructed in Lemma~\ref{augment} satisfies
-\[
- C(W)=2N_0+N_1
-\]
-even when $B$ is not detecting. Indeed, the outputs agree exactly when $Bx=By$
-and $t+|x|=u+|y|$ for the two extra bits $t,u$. If $x=y$ this forces
-identical inputs. Otherwise there are two choices for $(t,u)$ when
-$j=0$, one when $j=1$, and none when $j\ge2$.
-Thus $N_0+N_1\ge C(W)/2$. By Corollary~\ref{cover}, eight fixed
-weighings of $15$, $16$ or $17$ coins leave at least $8$, $64$ or
-$384$ indistinguishable pairs, respectively, in which the numbers of
-heavy coins differ by at most one. In each of these pairs the configurations
-differ in at most twelve positions, since deleting the extra bit cannot
-increase their distance.
+For the sign matrix $W$ of Lemma~\ref{augment}, we have
+$C(W)=2N_0+N_1$ even when $B$ is not detecting. Indeed, equality
+of the outputs also requires $t+|x|=u+|y|$. The extra bits $t,u$
+can agree in two ways for $j=0$, are forced for $j=1$, and cannot
+compensate for $j\ge2$. If $x=y$, then $t=u$.
 
-For eleven fixed weighings of
-$28$ coins, the Fourier bound in
-Corollary~\ref{morepairs} below gives at least $1\,203\,255$
-indistinguishable pairs whose numbers of heavy coins differ by at most
-one, without the restriction on distance.
+Thus $N_0+N_1\ge C(W)/2$. For eight weighings of $15$, $16$ or
+$17$ coins, Corollary~\ref{cover} gives at least $8$, $64$ or $384$
+indistinguishable pairs, respectively, whose heavy-coin counts differ
+by at most one. These configurations differ in at most twelve positions
+since deleting the extra bit cannot increase distance. For eleven fixed
+weighings of $28$ coins, Corollary~\ref{morepairs} below gives at least
+$1\,203\,255$ such pairs without the distance restriction.
 
 \section{Fourier bounds and asymptotic estimates}\label{sec:fourier}
 Section~\ref{sec:count} counted pairs by the support of their
@@ -988,9 +1034,10 @@ twice. Hence
 \begin{equation}\label{count-probability}
  \Pr(WX=WY)=2^{-n}+2\,4^{-n}C(W).
 \end{equation}
-A lower bound strictly greater than $2^{-n}$ therefore excludes
-detection. We first state the bounds for binary inputs and then
-derive the integral representation for arbitrary alphabet size.
+The term $2^{-n}$ is the probability that $X=Y$. To rule out
+$q$ landmarks, it suffices to show that the probability on the left
+exceeds this threshold for every $q$-row sign matrix $W$. We first
+compare the resulting bound with the entropy estimate.
 
 \subsection{Comparison with the entropy bound}
 Pad et al.\ \cite[Theorem 6 and Appendix A]{padCdma} use entropy
@@ -1023,7 +1070,12 @@ finite inequalities that can be optimized uniformly over the unknown matrix.
 
 \subsection{A variational collision inequality}
 
-Let the input alphabet be $\{0,\ldots,d-1\}$, $d\ge2$, and take
+For an integer $k$, the average of $e^{2ikt}$ over $0\le t<\pi$
+equals one if $k=0$ and zero otherwise. Applying this identity to
+each entry of $W(X-Y)$ gives an integral with one factor per column.
+
+In this section $d$ denotes the alphabet size. Let the input alphabet
+be $\{0,\ldots,d-1\}$, $d\ge2$, and take
 independent uniform inputs $X,Y$ of length $n$. A sign matrix
 $W\in\signs^{q\times n}$ detects this alphabet if $x\mapsto Wx$ is
 injective on $\{0,\ldots,d-1\}^n$. Only $d=2$ is needed for the
@@ -1068,7 +1120,11 @@ squared-cosine integral. For bounded nonnegative integer vectors see
 Costa, Dalai and Della Fiore \cite[Theorem 2.5]{costa} and the Gaussian
 kernel bound of Gu \cite[Theorem 1.2]{guDistinctSums}. Here the number
 of rows may grow with $n$. Integration gives the exact lattice collision
-probability. We use a Gaussian as a test distribution.
+probability.
+
+A distribution concentrated where $F$ is large raises the expected
+logarithm of $F$ but may have low entropy. The next lemma balances
+these terms. Sign symmetry gives the same bound for all matrices.
 
 \begin{lemma}\label{variational}
 Let $W\in\signs^{q\times n}$ and let $T$ have a density on the torus, differential entropy $h(T)$, and
@@ -1092,6 +1148,9 @@ $-\infty$.
 \end{proof}
 
 \subsection{A uniform expansion for larger alphabets}
+Near zero, $\ln K_d(z)$ has leading term $-(d^2-1)z^2/3$.
+This suggests a Gaussian test distribution. We carry out the expansion
+for all $d$ and then specialize to $d=2$ to prove Theorem~\ref{binary}.
 \begin{theorem}\label{general}
 Suppose the sign matrix $W\in\signs^{q\times n}$ detects the $d$-symbol alphabet. Put
 \[
@@ -1160,10 +1219,10 @@ $2^n\le(n+1)^q$. Divide \eqref{estimate} by $q/2$ and convert to bits.
 \end{proof}
 
 \section{Finite lower bounds}\label{sec:finite}
-For finite $n$ we choose test distributions in Lemma~\ref{variational}
-for which the error terms can be bounded explicitly. We use a projected
-sphere when only the column lengths matter, and a discrete distribution
-when the parity of row inner products gives additional information.
+We return to binary inputs. For fixed $q$ and $n$, our aim is to
+prove that $\ln(2^nP_W)>0$ for every $q\times n$ sign matrix $W$.
+We call a certified lower bound on this logarithm the \emph{gap}.
+A positive gap excludes $q$ landmarks and gives $\beta(Q_n)\ge q+1$.
 Appendix~\ref{app:numeric} gives the rounding and truncation bounds.
 
 \begin{theorem}\label{finite}
@@ -1175,12 +1234,14 @@ The following are lower bounds on the number of landmarks.
 \end{array}
 \]
 \end{theorem}
-At width $29$ the inner product of any two sign rows is odd.
-A product distribution does not exploit this constraint. We choose a distribution
-depending on these inner products, then bound its gain uniformly over
-their signs. The last five entries use rotational symmetry. In
-Sections~\ref{ellipsoid} and~\ref{harmonic} we develop two further
-tests and obtain the following additional bounds:
+The five entries from $224$ onwards follow from rotational symmetry
+(Section~\ref{sphere}). For the first five we use a discrete grid
+(Section~\ref{sec:grid}). Dimension $29$ illustrates why the choice
+of distribution matters. On the grid used there, no single
+distribution in the Jensen bound excludes all twelve-row matrices.
+Allowing the distribution to depend on the signs of the row inner
+products suffices. Sections~\ref{ellipsoid}
+and~\ref{harmonic} refine the spherical test and give further bounds:
 \[
 \begin{array}{c|rrrrrrrrr}
  n&61&238&369&374&379&570&634&737&792\\\hline
@@ -1198,7 +1259,9 @@ already follow from the product bound and the tables of Lu and Ye
 as detailed in Appendix~\ref{app:certificates}.
 
 \subsection{A finite bound from projections of spheres}\label{sphere}
-Here and below $d=2$. Let $T$ be the first $q$ coordinates of a point
+Every sign column has length $\sqrt q$. With a rotationally
+invariant distribution, all projections onto these columns therefore
+have the same law. Let $T$ be the first $q$ coordinates of a point
 uniform on the radius-$R$ sphere in $\R^D$, where $0<R\le1$ and
 $D>q+2$. The shortest nonzero even shift on the torus has length
 $\pi/\sqrt2>2R$, so the supports in Lemma~\ref{variational} are disjoint.
@@ -1256,9 +1319,9 @@ vanish at the endpoints. Integrate by parts $2j$ times to get
 $|\phi_k|\le A_j/(2kR\sqrt q)^{2j}$, then use the integral test.
 \end{proof}
 
-Define the \emph{gap} as the right side of \eqref{var} plus $n\ln2$.
-A positive gap implies $P_W>2^{-n}$ and contradicts detection.
-The following rational lower bounds use $K=48$ and $j=8$.
+Adding $n\ln2$ to the right side of \eqref{var} gives the gap.
+For example, the first line below excludes $59$ landmarks in $Q_{224}$
+and hence gives $\beta(Q_{224})\ge60$. We use $K=48$ and $j=8$.
 \begin{center}
 \begin{tabular}{rrrrr}
 \toprule
@@ -1318,10 +1381,10 @@ positive denominator, and charges every omitted term the first omitted
 weight bound and the worst possible log at an odd residue.
 
 \paragraph{The best matrix-independent Jensen test.}
-A natural optimization problem is to maximize the guaranteed bound over
-\emph{all} probability laws on a fixed grid, including dependent laws.
-The next result identifies this optimum. In particular it gives a way
-to certify that further optimization within this class cannot help.
+Could dependence among the coordinates improve the product test?
+We first allow any joint law on a fixed grid, subject to choosing it
+before $W$ is known. The next theorem gives the best lower bound
+obtainable by Jensen's inequality in this order of choice.
 
 \begin{theorem}\label{minimax}
 Let $G$ be a finite grid invariant under coordinate sign changes, on
@@ -1348,13 +1411,12 @@ under coordinate sign changes. For this law every matrix gives the
 same expected logarithm, and equality holds in Jensen.
 \end{proof}
 
-This is a limit on a single common choice of $P$ in the displayed
-optimization problem. A law chosen after seeing $W$ can do better,
-even if the final guarantee must hold for every matrix. We now give
-a concrete instance of strict inequality between the two orders of
-optimization.
-
 \paragraph{A change of measure on signs.}
+We now choose the law after seeing $W$. We keep the magnitudes
+of the grid coordinates fixed and adjust the probabilities of their
+signs. For odd $n$ each row inner product has absolute value at
+least one. The next lemma uses this fact to bound the gain uniformly in $W$.
+
 For a fixed magnitude vector $x=(x_i)$, let $\sigma_i$ be independent
 uniform signs. Given a real even function $f$ on the relevant signed sums,
 write
@@ -1569,14 +1631,42 @@ Put $x=8925/10^6$. As in Corollary~\ref{gridpairs}, the count is at least
 $2^{28}(e^x-1)\ge2^{28}\sum_{k=1}^6 x^k/k!>2\,406\,509$.
 \end{proof}
 
+Figure~\ref{fig:threshold} compares the two grid tests with the
+deformed sphere. The latter gives the stronger pair count because
+$2^nP_W-1$ is proportional to $C(W)$ by \eqref{count-probability}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=2.9cm,y=.55cm,font=\small]
+ \draw[black!65,dashed] (0,-.4) -- (0,3.05);
+ \node[above] at (0,3.05) {Detection threshold};
+ \foreach \pos/\name in {2/{Common grid law},1/{Adaptive grid law},0/{Deformed sphere}}{
+   \node[anchor=east] at (-1.33,\pos) {\name};
+ }
+ \draw[inkrust,line width=1.5pt] (0,2) -- (-1.01505,2);
+ \draw[inkrust,fill=white,line width=.9pt] (-1.01505,2) circle (2.4pt);
+ \node[anchor=south,inkrust] at (-.67,2) {$-1.015\%$};
+ \foreach \pos/\val/\pct in {1/.36477/0.365,0/.89649/0.896}{
+   \draw[inkblue,line width=1.5pt] (0,\pos) -- (\val,\pos);
+   \fill[inkblue] (\val,\pos) circle (2.4pt);
+   \node[anchor=west,inkblue] at (\val+.05,\pos) {$+\pct\%$};
+ }
+\end{tikzpicture}
+\caption{Twelve landmarks in $Q_{29}$. Each test is compared with
+$2^{-29}$, shown as zero relative change. The open circle bounds the best common-law Jensen estimate from
+above. The filled circles give certified lower bounds on $P_W$.
+Percentages are rounded.}
+\label{fig:threshold}
+\end{figure}
+
 \subsection{A degree-four harmonic correction}\label{harmonic}
-When every pair of rows is orthogonal, estimates using only pair
-correlations give no gain. Instead we bias the sphere toward directions
-with large log collision integrand, using a polynomial of degree four.
-For the last row of the table $A=0$ in the initial test.
-The program \texttt{harmonic.py} certifies a lower bound on
-$\ln(2^nP_W)$ for each row of the table. Each positive gap excludes
-$q$ landmarks and hence proves $\beta(Q_n)\ge q+1$.
+Orthogonal rows give no gain from pair correlations. We therefore
+consider two cases after the deformation of Section~\ref{ellipsoid}.
+If the transformed columns concentrate along one direction, we
+shrink the ellipsoid further in that direction. Otherwise a bound on
+the largest eigenvalue controls the cost of biasing the distribution
+by a polynomial of degree four. The program \texttt{harmonic.py}
+certifies the following gaps. At $n=792$ we start with $A=0$.
 \begin{center}
 \begin{tabular}{rrrrrrrrr}
 \toprule
@@ -1828,10 +1918,14 @@ $L_n-1$ rows. This comparison uses only the specified entropy bound
 and does not count priority claims.
 
 \section{Constructions and upper bounds}\label{upper}
-We turn from excluding resolving sets to constructing them.
-The five-row ternary matrix below attains the maximum in
-Theorem~\ref{tern}. The six-row matrix supplies the upper bounds
-at dimensions 22 and 27. Let $E(q)$ and $T(q)$ be the
+For upper bounds we fix the number of landmarks and ask how many
+coordinates they can resolve. Ternary matrices enter because half
+the difference of two sign rows has entries in $\ternary$.
+Conversely, we can encode a ternary row by a pair of sign rows.
+This is the step that turns the six-row matrix below into constructions
+for dimensions 22 and 27.
+
+Let $E(q)$ and $T(q)$ be the
 largest widths of binary-input detectors with $q$ rows and entries
 in $\signs$ and $\{-1,0,1\}$, respectively. Mow calls sign matrices \emph{bipolar}
 and reserves \emph{binary} for zero-one entries. The next three rules
@@ -1983,9 +2077,10 @@ We found the two matrices by simulated annealing. Their verification
 uses only the displayed entries.
 
 \section{Conclusions and open problems}\label{sec:conclusion}
-The proof for nine landmarks in $Q_{16}$ finds a collision at
-distance at most twelve. Can the Fourier method alone prove that
-a collision must occur, even without this distance constraint?
+In $Q_{16}$ the closest-pair argument finds two vertices at distance
+at most twelve that nine given landmarks fail to distinguish. The Fourier
+method bounds the number of unresolved pairs without locating them. Can it alone
+exclude nine landmarks in $Q_{16}$?
 
 We obtain $10\le\beta(Q_{19})\le11$. Deleting one column
 from any detector for $Q_{19}$ gives a detector for $Q_{18}$,
@@ -2006,6 +2101,7 @@ $q/2+O(2^j)$ ones up to $q-1$, so $B(q)=\tfrac q2\log_2 q+O(q)$.
 Since $B(q)-B(q-1)=O(\log q)$, $2n/q=\log_2 q+O(1)$ and
 $q=\Theta(n/\log n)$. The difference between the two denominators
 therefore grows like $\log_2\log_2 n$.
+
 Can higher-degree harmonics improve the finite bounds, in particular
 the interval $13\le\beta(Q_{29})\le15$? The degree-four calculation
 at width $792$ gives a gain even when all rows are orthogonal.

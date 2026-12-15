@@ -9,18 +9,19 @@ every possible hidden string.
 
 ## Reading the proof
 
-1. Section 1 introduces the identification problem and states the five exact values.
+1. Section 1 states the five exact values. Figure 1 (p. 3) shows how two distances recover the mismatch counts in two blocks.
 2. Section 2 converts landmarks to sign matrices, counts unresolved pairs
    by the support of a relation and gives the weighing certificates.
-3. Section 3 proves the exact values through dimension 18. The closest
-   pair splits the coordinates into agreement and disagreement blocks.
+3. Section 3 proves the exact values through dimension 18. Figure 2
+   (p. 6) shows which argument applies for each closest-pair distance.
    For distant pairs, Walsh inversion leaves three cases. Section 3.5
    gives the covering argument. Page 13 shows that at least 7,680 pairs
-   depend on a single landmark in dimension 18 and transfers collision
-   bounds to coin weighing.
+   depend on a single landmark in dimension 18. Page 14 transfers the
+   collision bounds to coin weighing.
 4. Section 4 derives the Fourier integral and the asymptotic lower bound.
 5. Section 5 gives finite lower bounds using projections of spheres,
    discrete measures, deformations and a degree-four harmonic correction.
+   Figure 3 (p. 22) compares the three tests for twelve landmarks in dimension 29.
 6. Section 6 uses ternary matrices to construct resolving sets for
    dimensions 22 and 27.
 7. Section 7 discusses open problems, including dimension 19.
@@ -76,7 +77,7 @@ The included Lean files prove selected reductions and certificates.
 ## Build and replay
 
 From the repository root, run `./paper/build.sh`. This needs pdfLaTeX,
-BibTeX, the plainurl bibliography style, the packages named in the preamble, Rust 2021 on a 64-bit target,
+BibTeX, the plainurl bibliography style, TikZ and the other packages named in the preamble, Rust 2021 on a 64-bit target,
 Python 3.10+, Lean 4.34.1 and Z3. The build checks a newly unpacked
 distribution before replacing the PDF and archive. Its quick checks include
 the 64 saved partition records. The build also repeats the full odd-order

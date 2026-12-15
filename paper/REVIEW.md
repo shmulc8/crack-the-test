@@ -8,7 +8,7 @@ The main result is Theorem 1.1. The exclusion of nine landmarks in dimension 16 
 
 For a critical reading, the most consequential questions are whether the two searches in Sections 3.2 and 3.3 exhaust the normalized cases, whether the growing-dimension expansion in Section 4 has a closer precedent, and whether the uniform numerical inequalities in Sections 5.2–5.4 are sufficiently explicit to reproduce independently.
 
-## Checks on this revision
+## Checks on the 14 December revision
 
 - **Printed constructions.** The nine matrices in the paper and supplement agree with the verifier inputs. A separate check extracted the two binary matrices and the ten sign rows from the typeset PDF. It verified all 16,384 and 131,072 binary subset sums respectively and counted distinct distance lists for every vertex in dimensions 14 through 18. All four older matrices matched [the preliminary PDF](https://oeis.org/A303735/a303735.pdf).
 - **Collision examples.** Direct Hamming-distance counts reproduced 544 pairs for the restricted nine-row example, and 368 pairs for the unrestricted example. The latter has 356 classes of size two and four of size three. The covering recurrence gives 4, 40, 320 for eight rows and 16, 128, 768, 4,224 for nine. The last number implies a necessary condition for ten landmarks in dimension 19. It does not resolve that dimension.
@@ -27,7 +27,7 @@ The review checked the bibliographic entries against available records and exami
 
 ## Files reviewed
 
-SHA-256 digests of the actual files in this revision, before any local rebuild.
+These SHA-256 digests identify the [audited revision](https://github.com/shmulc8/crack-the-test/tree/837700d/paper). Later revisions added the coin-weighing and single-landmark consequences and three explanatory figures. The current PDF and source archive therefore have different digests.
 
 ~~~text
 8b5dce4fdd56ed9d2657f0802a80b55f7a73459cc8689739bbde631fc67ae9bd  main.pdf
