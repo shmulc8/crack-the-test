@@ -1,6 +1,10 @@
 # Finite lower and upper bounds for binary hypercubes
 
-[The table](bounds.csv) covers every n from 16 through 1025. Each row gives
+For the strongest bounds in this repository from 20 through 1025, see
+the [combined table](../column-entropy/improved.csv), which adds the
+[sequential entropy estimates](../column-entropy/).
+
+[The Fourier baseline](bounds.csv) covers every n from 16 through 1025. Each row gives
 a lower and upper bound on the **number of fixed landmarks** β(Qₙ).
 A score-only test needs one more attempt for the deduced answer.
 We make no claim of worldwide priority or optimality.
@@ -137,8 +141,8 @@ adds lower bounds of 22, 63, 91 and 141 at widths 61, 238, 374 and
 pairs to **2,406,510**.
 
 A [spherical harmonic of degree four](HARMONIC.md) gives lower bounds
-of 90, 92, 129, 160 and 170 at widths 369, 379, 570, 737 and 792. The last case can
-have all row inner products zero. Together the 218 certificates improve
+of 90, 92, 129, 160, 170 and 191 at widths 369, 379, 570, 737, 792 and 909. Width 792 can
+have all row inner products zero. Together the 219 certificates improve
 on parity entropy in 999 of the 1,006 dimensions from 20 through 1025.
 
 ## Upper bounds from coupled sign and ternary constructions

@@ -43,7 +43,7 @@ def certificates():
     check(deformed == [(12,29,8925), (21,61,11599), (62,238,17637),
                        (90,374,333), (140,634,6583)], "ellipsoid certificates changed")
     check(quartic == [(89,369,824), (91,379,104), (128,570,12697),
-                      (159,737,2362), (169,792,3225)],
+                      (159,737,2362), (169,792,3225), (190,909,1558)],
           "harmonic certificates changed")
     # A truncated exponential series gives a lower bound at positive x.
     x = F(deformed[0][2], 10**6)
@@ -61,9 +61,20 @@ if __name__ == "__main__":
     for n, value in [(20, 10), (24, 11), (26, 12), (29, 13), (93, 30), (224, 60),
                      (61, 22), (238, 63), (369, 90), (374, 91), (481, 112), (570, 129),
                      (379, 92), (634, 141), (688, 151), (737, 160),
-                     (792, 170), (748, 162), (881, 186)]:
+                     (792, 170), (748, 162), (881, 186), (909, 191)]:
         check(lower[n] == value, f"unexpected result at n={n}")
         print(f"beta(Q_{n}) >= {value}")
+    # In the submission bundle, check every reference lower bound against
+    # the freshly evaluated Fourier witnesses before counting improvements.
+    ref = Path(__file__).resolve().parent.parent
+    for folder in ("entropy", "column-entropy"):
+        snapshot = ref / folder / "reference.csv"
+        if snapshot.exists():
+            rows = csv.DictReader(snapshot.read_text().splitlines())
+            baseline = {int(x["n"]): int(x["beta_lower"]) for x in rows if int(x["n"])>=20}
+            check(baseline == lower, "sequential comparison baseline differs")
+            print("All 1006 Fourier reference bounds reproduced.")
+            break
     gains = sum((value-1)*(fourier.entropy_lower(n)-fourier.UNIT) >= (n-1)*fourier.UNIT
                 for n, value in lower.items())
     check(gains == 999, "entropy comparison changed")

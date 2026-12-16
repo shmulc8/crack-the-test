@@ -43,11 +43,20 @@ the commands, [recorded checks](paper/REVIEW.md) for their scope and
 
 ## Bounds and constructions
 
+Section 4.5 of the [paper](paper/main.pdf) chooses a distribution on hidden
+strings one bit at a time, using all the fixed guesses. This gives the lower
+bound **2n / (log₂ n + log₂(π/8) + o(1))**, reducing the Fourier denominator
+constant by one bit. The [combined table](experiments/column-entropy/improved.csv)
+improves the Fourier lower bound in 877 of the 1,006 dimensions from 20
+through 1,025. For example, the bound rises from 24 to 25 at dimension 72
+and from 211 to 215 at dimension 1,025.
+[Reproduce the comparisons](experiments/column-entropy/).
+
 The [Fourier argument](preprint/FOURIER.md) bounds the probability that
 two strings have the same distance vector. In dimension 29, any twelve
 landmarks leave at least 2,406,510 unordered pairs unresolved, so at least
-thirteen landmarks are necessary. The [table of lower and upper bounds](experiments/finite-bounds/bounds.csv)
-covers dimensions 16 through 1,025.
+thirteen landmarks are necessary. The [Fourier baseline and construction upper bounds](experiments/finite-bounds/bounds.csv)
+cover dimensions 16 through 1,025.
 
 <!-- CURRENT_RESULTS:BEGIN -->
 As of **2026-12-13**. Exact β(Q_n) for n=1..18: `[1, 2, 3, 4, 4, 5, 6, 6, 7, 7, 8, 8, 8, 9, 9, 10, 10, 10]` (index n starts at 1).

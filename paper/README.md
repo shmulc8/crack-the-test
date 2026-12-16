@@ -1,4 +1,4 @@
-# Fourier Lower Bounds and Exact Values for the Metric Dimension of Hypercubes
+# Entropy Bounds and Exact Values for the Metric Dimension of Hypercubes
 
 [Paper](main.pdf) · [Review checks](REVIEW.md) · [LaTeX](main.tex) · [Bibliography](references.bib) · [Source with proof files](arxiv.tar.gz) · [arXiv fields](metadata.txt)
 
@@ -20,9 +20,11 @@ every possible hidden string.
    gives the covering argument. The end of Section 3 explains why some pairs in dimension 18
    are distinguished by just one landmark and transfers the collision bounds
    to coin weighing.
-4. Section 4 derives the Fourier integral and the asymptotic lower bound.
+4. Section 4 derives the Fourier integral and two asymptotic lower bounds.
    It also shows why a single Jensen estimate based on a common sampling
-   law or on pairwise landmark distances cannot improve the denominator constant.
+   law or on pairwise landmark distances cannot improve the Fourier constant.
+   Section 4.5 uses the columns of the guess matrix to choose an input law,
+   saving one more bit in the denominator.
 5. Section 5 gives finite lower bounds using projections of spheres,
    discrete measures, deformations and a degree-four harmonic correction.
    Figure 3 compares the three tests for twelve landmarks in dimension 29.
@@ -38,7 +40,10 @@ Appendix E follows the four finite tests in Section 5 and derives the
 second-order constant for the paired entropy estimate of Pad et al.
 Appendix F specifies the scope of verification. Appendix G proves the
 two limitations, derives the higher-order expansion and estimates the
-excess collision probability for random matrices.
+excess collision probability for random matrices. Appendix H proves the
+finite entropy estimates. Run `python3 entropy/spectral.py` from the
+extracted archive's `anc` directory to check the rational inequalities
+and the [combined table](../experiments/column-entropy/improved.csv).
 The [search notes](supplement.md) describe the 18-cube search and
 reproduce the four earlier certificates.
 

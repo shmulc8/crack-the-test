@@ -8,7 +8,9 @@ q16=../experiments/q16
 q18=../experiments/q18
 anc="$temp/source/anc"
 mkdir -p "$anc/lean" "$anc/q18" "$anc/verification" "$temp/check"
-mkdir -p "$anc/finite"
+mkdir -p "$anc/finite" "$anc/entropy"
+cp ../experiments/column-entropy/*.py ../experiments/column-entropy/*.csv "$anc/entropy/"
+cmp "$anc/entropy/reference.csv" ../experiments/finite-bounds/bounds.csv
 for file in verify.py fourier.py orbit.py ball.py ellipsoid.py harmonic.py lift.py test_fourier.py \
     witnesses.csv ternary_5x11.txt ternary_6x14.txt; do
   cp "../experiments/finite-bounds/$file" "$anc/finite/"
@@ -57,6 +59,7 @@ find "$anc" -name .DS_Store -delete
   cd anc
   python3 check_matrices.py
   (cd finite && python3 test_fourier.py && python3 verify.py)
+  python3 entropy/spectral.py
   rustc --edition=2021 -O verify.rs -o verify
   for matrix in certificates/beta_Q*.txt certificates/M*.txt; do
     ./verify "$matrix"

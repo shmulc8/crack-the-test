@@ -1,4 +1,4 @@
-\documentclass[11pt]{article}
+\documentclass[10pt]{article}
 \usepackage[a4paper,hmargin=0.82in,vmargin=0.79in,footskip=24pt]{geometry}
 \usepackage[compact]{titlesec}
 \usepackage{amsmath,amssymb,amsthm}
@@ -12,7 +12,7 @@
 \usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{
-  pdftitle={Fourier Lower Bounds and Exact Values for the Metric Dimension of Hypercubes},
+  pdftitle={Entropy Bounds and Exact Values for the Metric Dimension of Hypercubes},
   pdfauthor={Shmulik Cohen},
   pdfkeywords={metric dimension, hypercube, detecting matrix, coin weighing}
 }
@@ -31,12 +31,14 @@
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\R}{\mathbb R}
 \newcommand{\T}{\mathbb T}
+\newcommand{\norm}[1]{\lVert #1\rVert_{S^{-1}}}
+\DeclareMathOperator{\tr}{tr}
 \DeclareMathOperator{\Var}{Var}
-\title{Fourier Lower Bounds and Exact Values\\for the Metric Dimension of Hypercubes}
+\title{Entropy Bounds and Exact Values\\for the Metric Dimension of Hypercubes}
 \author{Shmulik Cohen\\\normalsize Tel Aviv University, Tel Aviv, Israel\\\normalsize\href{mailto:shmulikcohen@mail.tau.ac.il}{\texttt{shmulikcohen@mail.tau.ac.il}}}
 \date{December 2026}
 
-\linespread{0.97}
+\linespread{1.01}
 \begin{document}
 \setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
 \setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
@@ -44,29 +46,24 @@
 
 \begin{abstract}
 How many guesses, chosen in advance, identify a hidden binary string
-if each guess reveals only the number of mismatches? We improve the
-asymptotic lower bound on this number, the metric dimension of the
-hypercube, by a Fourier argument. Exactly nine guesses are needed for 14 and 15 bits
-and ten for 16, 17 and 18 bits.
+if each guess reveals only the number of mismatches? We prove that the
+metric dimension of the binary hypercube is at least
+$2n/(\log_2 n+\log_2(\pi/8)+o(1))$. This reduces the denominator
+constant in the parity-conditioned entropy bound by $\log_2 e$.
+We also determine five exact values. Nine guesses are necessary and
+sufficient for 14 and 15 bits, and ten for 16, 17 and 18 bits.
 
-We bound the probability that two independent uniform strings give
-identical responses to every guess. A change of measure in the Fourier
-integral gives the lower bound $2n/(\log_2 n+\log_2(\pi/4)+o(1))$
-for strings of length $n$, replacing the denominator constant
-$\log_2(\pi e/8)$ from parity-conditioned entropy by $\log_2(\pi/4)$.
-We prove that this constant is sharp for a single application of
-Jensen's inequality when the sampling law is chosen before the guesses
-are known. Even knowing all pairwise distances between guesses cannot
-improve the constant in the worst case within this class of tests.
+The central observation is that identification must preserve entropy
+for every distribution of the hidden string. We choose its bits
+sequentially, using the fixed guesses to concentrate the responses
+while controlling the entropy lost at each step. A finite version
+improves our Fourier lower bounds in 877 of the 1,006 dimensions
+from 20 through 1,025. In dimension 1,025 the lower bound rises
+from 211 to 215.
 
-Our finite bounds improve on the rounded entropy bound in 999 of the
-1,006 dimensions from 20 through 1,025. For 29 bits the lower bound
-rises from twelve guesses to thirteen.
-
-By considering the closest pair of guesses up to complementation,
-we rule out nine guesses for 16 bits. An explicit construction gives
-ten guesses for 18 bits. A covering argument bounds the number of
-indistinguishable pairs in larger cubes using those in smaller cubes.
+For the exact values we organize the search around a closest pair
+of guesses up to complementation. This rules out nine guesses
+for 16 bits. An explicit construction gives ten guesses for 18 bits.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -114,49 +111,48 @@ in \cite{cohen}, and left open whether nine landmarks suffice
 for $Q_{16}$.
 
 \subsection{Main results}
-We obtain lower bounds by counting unresolved pairs in two ways.
-A positive count for every set of $q$ landmarks proves that at
-least $q+1$ are necessary.
+\paragraph{Choosing the distribution of the hidden string.}
+A successful set of landmarks preserves all the information in the
+hidden string, whatever distribution we give it. The usual entropy
+argument takes the bits to be independent and fair. We instead choose
+a distribution tailored to the landmarks. For example, if earlier
+bits have made many distances unusually large, we can favour a next
+bit that brings them closer to their means. The difficulty is to
+keep the input entropy high while concentrating the distance vectors.
 
-\paragraph{Fourier lower bounds.}
-Two independent uniform vertices have the same distance vector
-with probability at least $2^{-n}$, since they may coincide.
-Any excess over $2^{-n}$ comes from unresolved pairs. We express
-this probability as a Fourier integral and choose a measure that
-concentrates where the integrand is large.
-Both the entropy estimate and our Fourier bound have the
-classical leading term $2n/\log_2 n$. They differ in the next term.
+The three bounds below have the same leading term. To compare them,
+write $\beta(Q_n)\ge 2n/(\log_2 n+c+o(1))$. A smaller $c$ gives a
+stronger lower bound.
 \[
-\begin{aligned}
- \text{Parity-conditioned entropy \eqref{entropy}}\qquad
- &\beta(Q_n)\ge \frac{2n}{\log_2 n+\log_2(\pi e/8)+o(1)},\\[5pt]
- \text{Fourier bound (Theorem~\ref{binary})}\qquad
- &\beta(Q_n)\ge \frac{2n}{\log_2 n+\log_2(\pi/4)+o(1)}.
-\end{aligned}
+\begin{array}{lr}
+ \text{Parity-conditioned entropy \eqref{entropy}} & c=\log_2(\pi e/8)\\
+ \text{Fourier estimate (Theorem~\ref{binary})} & c=\log_2(\pi/4)\\
+ \text{Sequential entropy (Theorem~\ref{sequential})} & c=\log_2(\pi/8)
+\end{array}
 \]
-The change of measure in the Fourier integral reduces the constant
-in the denominator by $\log_2(e/2)$, giving a larger lower bound
-for sufficiently large $n$. To our knowledge, this is the strongest
-second-order asymptotic lower bound for the binary hypercube.
-Appendix~\ref{app:pairedentropy} shows that the paired entropy estimate
-of Pad et al.~\cite[Appendix~A]{padCdma} gives the same denominator
-constant as the parity estimate.
+The sequential argument saves one further bit in the denominator
+over our Fourier estimate. Appendix~\ref{app:pairedentropy} shows
+that the paired entropy estimate of Pad et al.~\cite[Appendix~A]{padCdma}
+gives the same constant as conditioning on parity.
 
-\paragraph{How much can the choice of measure improve the bound?}
-A different sampling law could concentrate more mass where the
-integrand is large. The difficulty is that these regions depend on
-the landmarks. We optimize over all laws chosen before the landmarks
-are known, allowing arbitrary dependence among the sampling coordinates.
-Theorem~\ref{thm:common} shows that the Gaussian calculation already
-attains the best denominator constant available from one application
-of Jensen's inequality. Theorem~\ref{thm:gram} gives the same limitation
-even when the law may depend on every labelled pairwise distance.
-Whether the constant is sharp for the metric dimension itself remains open.
+\paragraph{Counting indistinguishable pairs.}
+The Fourier argument bounds the probability that two independent
+uniform strings have identical distance vectors. Any excess over
+$2^{-n}$ implies a collision between distinct strings. This method
+also counts such pairs and gives useful bounds in small dimensions.
+Theorems~\ref{thm:common} and~\ref{thm:gram} delimit what one
+application of Jensen's inequality in this integral can certify
+when the sampling law is fixed in advance or chosen from pairwise
+landmark distances. The sequential argument instead uses the
+individual columns of the matrix of guesses.
 
 \paragraph{Finite dimensions.}
 The finite tests in Sections~\ref{sphere}--\ref{harmonic} improve
-the integer bound from this entropy inequality in $999$ of the
-$1006$ dimensions from $20$ through $1025$. For $Q_{29}$ the entropy
+the integer bound from parity-conditioned entropy in $999$ of the
+$1006$ dimensions from $20$ through $1025$. The finite sequential bound
+(Theorem~\ref{spectral}) improves the resulting Fourier table in
+$877$ dimensions, beginning at $n=72$. The gain is between one and
+four landmarks. For $Q_{29}$ the entropy
 inequality gives twelve landmarks. The Fourier test rules out twelve,
 narrowing the interval from $[12,15]$ to $[13,15]$.
 Section~\ref{sec:comparison} gives both calculations, and
@@ -224,6 +220,13 @@ ternary detectors up to signed row and column permutations and proves
 the obstruction to extending the paired construction.
 
 \subsection{Outline of the proofs}
+\paragraph{Sequential entropy.}
+Each column records the guesses at one position. When choosing the
+next bit, we take account of which directions the remaining columns
+can still correct. This leads to a sum of quadratic costs that we
+can evaluate by a determinant identity. Only the probability law
+used in the proof is sequential. All guesses remain fixed.
+
 \paragraph{Fourier bounds.}
 In the Fourier integral each coordinate contributes a factor between
 zero and one. A single small factor can make the product small.
@@ -296,8 +299,9 @@ six rows and use a graph search to test the last three rows jointly.
 
 Section~\ref{sec:exact} completes the proof of Theorem~\ref{thm:main}
 and counts unresolved pairs by the positions at which they differ.
-Sections~\ref{sec:fourier} and~\ref{sec:finite} give a second approach
-to counting these pairs, independent of the enumeration.
+Section~\ref{sec:fourier} derives the Fourier and sequential entropy
+bounds. Section~\ref{sec:finite} develops the finite Fourier estimates,
+which also count unresolved pairs.
 Section~\ref{upper} constructs resolving sets from ternary matrices.
 
 \section{Detecting matrices and collision counts}\label{sec:reduction}
@@ -1057,7 +1061,7 @@ since deleting the extra bit cannot increase distance. For eleven fixed
 weighings of $28$ coins, Corollary~\ref{morepairs} below gives at least
 $1\,203\,255$ such pairs without the distance restriction.
 
-\section{Fourier bounds and asymptotic estimates}\label{sec:fourier}
+\section{Entropy and Fourier bounds}\label{sec:fourier}
 Section~\ref{sec:count} counted pairs by the support of their
 difference. We now count the same pairs by averaging over the input.
 For independent uniform $X,Y\in\bits^n$, each of the $2^n$ equal
@@ -1069,7 +1073,8 @@ twice. Hence
 The term $2^{-n}$ is the probability that $X=Y$. To rule out
 $q$ landmarks, it suffices to show that the probability on the left
 exceeds this threshold for every $q$-row sign matrix $W$. We first
-compare the resulting bound with the entropy estimate.
+compare this approach with parity conditioning. Section~\ref{sec:sequential}
+then derives a stronger bound by changing the input distribution.
 
 \subsection{Comparison with the entropy bound}
 Pad et al.\ \cite[Theorem 6 and Appendix A]{padCdma} use entropy
@@ -1258,7 +1263,7 @@ $q\le 3n/\log_2 n$, where $r=o(1)$ and $q\to\infty$ by
 $2^n\le(n+1)^q$. Divide \eqref{estimate} by $q/2$ and convert to bits.
 \end{proof}
 
-\subsection{The limit of a single change of measure}\label{sec:limit}
+\subsection{Sampling with limited information about the landmarks}\label{sec:limit}
 Return to binary inputs and write $F_W$ for the integrand in
 \eqref{collision}. Let $\mu$ be uniform probability on $\T^q$.
 For a density $p$ relative to $\mu$, Jensen's inequality gives
@@ -1318,7 +1323,214 @@ procedure that recognizes and discards these blocks can escape this
 argument. Appendix~\ref{app:limit} proves both theorems and extends
 the upper estimates to discrete integration rules.
 
-\section{Finite lower bounds}\label{sec:finite}
+\subsection{Choosing the input law column by column}\label{sec:sequential}
+The preceding estimates change the measure in a Fourier integral.
+We now change the distribution of the hidden string itself. Use
+sign inputs $X\in\signs^n$ in place of binary inputs, an affine
+change that preserves injectivity. If $W$ detects, then
+$H(WX)=H(X)$ for every input law. We construct one for which this
+equality imposes a stronger restriction on the number of rows.
+
+\begin{theorem}\label{sequential}
+Let $1\le q\le n$ and $W\in\{-1,1\}^{q\times n}$. If $x\mapsto Wx$
+is injective on $\{-1,1\}^n$, then uniformly as $q/n\to0$,
+\[
+ n\ln2\le\ln2+\frac q2\ln\frac{\pi n}{8}
+                   +O\big(q\sqrt{q/n}\big).
+\]
+Consequently the metric dimension satisfies
+\[
+ \beta(Q_n)\ge \frac{2n}{\log_2 n+\log_2(\pi/8)+O(1/\sqrt{\log n})}.
+\]
+\end{theorem}
+
+\begin{proof}
+\textit{A bound for the output.}
+Let $X$ have any law on the sign cube. Put $A=WW^\top$. For any
+positive definite $S$ write $\norm{y}^2=y^\top S^{-1}y$.
+Changing one sign changes the output by twice a sign column,
+congruent modulo four to $2\mathbf1$. Thus $WX$ lies in the union
+of two translates of $4\mathbb Z^q$. Let $C$ identify its translate
+and add independent noise $U$ uniform on $[-2,2]^q$. Conditional on
+$C$, the translated noise cubes have disjoint interiors. Hence
+\[
+ H(WX)=H(C)+h(WX+U\mid C)-q\ln4 .
+\]
+Comparing each conditional density with the density of $N(0,S)$
+by nonnegativity of relative entropy and using $\E UU^\top=4I/3$ gives
+\begin{equation}\label{out}
+ H(WX)\le \ln2+\tfrac q2\ln(\pi/8)+\tfrac12\ln\det S+
+ \tfrac12\E\norm{WX}^2+\tfrac23\tr S^{-1}.
+\end{equation}
+Here $H$ and $h$ denote discrete and differential entropy respectively.
+No independence of the coordinates of $X$ is assumed.
+
+\textit{Choosing the input.}
+If the remaining columns can easily correct an imbalance in some
+direction, there is little reason to spend entropy correcting it now.
+The inverse matrix $M_j$ therefore gives such directions less weight.
+
+At the step when we choose sign $j$, the remaining columns are
+$w_{j+1},\ldots,w_n$. Set $t=\sqrt{q/n}$ and $S=t(nI+A)$. Define
+\[
+ M_j=\left(S+\sum_{k>j}w_kw_k^\top\right)^{-1}\quad(0\le j\le n),
+ \qquad h_j=w_j^\top M_j w_j\quad(1\le j\le n).
+\]
+In particular $M_n=S^{-1}$, $M_0=(S+A)^{-1}$, and
+$0<h_j\le q/(tn)=t$ because a column has squared length $q$.
+The rank-one inverse and determinant identities give
+\begin{align}
+ M_jw_jw_j^\top M_j&=(1+h_j)(M_j-M_{j-1}),\label{tel}\\
+ \sum_j\ln(1+h_j)&=\ln\det(S+A)-\ln\det S.\label{det}
+\end{align}
+Cauchy--Schwarz gives $h_j^2\le q\|M_jw_j\|_2^2$. Taking traces in
+\eqref{tel} and summing therefore yields
+\begin{equation}\label{sq}
+ \sum_j h_j^2\le q(1+t)\tr S^{-1}\le q(1+t)t .
+\end{equation}
+The last inequality uses $\tr S^{-1}\le q/(tn)=t$.
+This estimate controls the accumulated error from replacing each
+$\ln(1+h_j)$ by $h_j$.
+
+For $i=1,\ldots,n$ choose the conditional law given $X_1,\ldots,X_{i-1}$ by
+\[
+ u_i=-\sum_{j<i}w_i^\top M_jw_j\,\xi_j,\quad
+ m_i=\max(-1,\min(1,u_i)),
+\]
+\[
+ \Pr(X_i=1\mid X_1,\ldots,X_{i-1})=(1+m_i)/2,\quad
+ \xi_i=X_i-m_i .
+\]
+Here $u_i$ is the desired bias, $m_i$ is the closest admissible bias,
+and $\xi_i$ is the part of the sign that was unpredictable given
+the earlier signs. These differences, called innovations, have zero conditional mean, conditional
+variance $1-m_i^2\le1$, and conditional range of length at most two.
+In particular different innovations are uncorrelated. Hoeffding's
+lemma applied conditionally, one sign at a time, gives
+$\E e^{a u_i}\le e^{a^2 v_i/2}$ for every real $a$, where
+\[
+ v_i=\sum_{j<i}(w_i^\top M_j w_j)^2
+ \le(1+t)w_i^\top(M_{i-1}-M_0)w_i
+ \le(1+t)h_i .
+\]
+This uses \eqref{tel} and $M_{i-1}\preceq M_i$.
+For completeness, the conditional log moment generating function
+of $\xi_i$ has value and derivative zero at zero. Its second derivative
+is the variance under exponential tilting, at most one since the support
+has diameter two. Integrating twice gives the stated conditional bound.
+
+\textit{Cost of choosing the signs.}
+For $|m|\le1$ the entropy deficit of a sign of mean $m$ satisfies
+\[
+ d(m)=\tfrac12[(1+m)\ln(1+m)+(1-m)\ln(1-m)]
+ =\sum_{k\ge1}\frac{m^{2k}}{2k(2k-1)}
+ \le \tfrac12m^2+(\ln2-\tfrac12)m^4 .
+\]
+The series extends to the endpoints by continuity. Integrating
+$\Pr(|u_i|>x)\le2e^{-x^2/(2v_i)}$ gives $\E u_i^4\le16v_i^2$
+(with the zero case immediate). Thus by the entropy chain rule and
+\eqref{sq},
+\begin{equation}\label{cost}
+ n\ln2-H(X)=\sum_i\E d(m_i)
+ \le\tfrac12\sum_i\E u_i^2+O(qt).
+\end{equation}
+
+\textit{Cost of the residual sum.}
+If the desired biases were all admissible, the input would be
+$Y=\xi+u$. In general write $X=Y+e$ with $e=m-u$. The
+coefficient of $\xi_j$ in $WY$ is
+\[
+ w_j-\sum_{i>j}w_iw_i^\top M_jw_j=SM_jw_j.
+\]
+By orthogonality of the innovations,
+\begin{align}
+ \sum_i\E u_i^2+\E\norm{WY}^2
+ &=\sum_j\E\xi_j^2\, w_j^\top M_j
+ \left(\sum_{i>j} w_iw_i^\top+S\right)M_j w_j
+ =\sum_j\E\xi_j^2 h_j\le\sum_j h_j .\label{ideal}
+\end{align}
+Also $\E\norm{WY}^2\le\sum_j w_j^\top M_jSM_jw_j
+\le(1+t)\tr(S(M_n-M_0))\le(1+t)q$ by \eqref{tel}.
+
+For the error caused by clipping, set $v=t(1+t)$. Integration of
+the same tail bound gives
+\[
+ \E e_i^2=\E(|u_i|-1)_+^2
+ \le\int_1^\infty 4x e^{-x^2/(2v)}\,dx=4v e^{-1/(2v)} .
+\]
+Since $S\succeq tWW^\top$, the squared operator norm of
+$S^{-1/2}W$ is at most $1/t$. Consequently
+\[
+ D:=\E\norm{We}^2\le4nv e^{-1/(2v)}/t=o(qt^2)
+\]
+using $n=q/t^2$. Cauchy--Schwarz bounds the increase in terminal
+energy by $2\sqrt{(1+t)qD}+D=o(qt)$. This controls the cross term
+without assuming independence of the clipping errors.
+
+\textit{Combining the costs.}
+By \eqref{cost} and \eqref{ideal},
+\[
+ n\ln2-H(X)+\tfrac12\E\norm{WX}^2
+ \le\tfrac12\sum_j h_j+O(qt)
+ \le\tfrac12\ln\frac{\det(S+A)}{\det S}+O(qt),
+\]
+where $h-\ln(1+h)\le h^2/2$ for $h\ge0$ and we used
+\eqref{sq} and \eqref{det}. For a detector $H(X)=H(WX)$.
+Adding \eqref{out} cancels both the energy and $\ln\det S$.
+The arithmetic--geometric mean inequality on the eigenvalues gives
+\[
+ (\det(S+A))^{1/q}\le\tr(S+A)/q=n(1+2t).
+\]
+This proves the first assertion. For the second, it suffices to
+consider $q\le3n/\log_2 n$. The counting inequality
+$2^n\le(n+1)^q$ then gives $1/q=o(t)$. Divide by $q/2$ and
+convert to bits. \end{proof}
+
+
+\paragraph{A finite test.}
+For specific dimensions, a single bound on the size of every correction
+loses too much. We retain the contribution of the initial inverse $M_0$
+and use a larger smoothing variance only in directions where
+$WW^\top$ has a large eigenvalue. The resulting test involves just
+one real variable, an eigenvalue of $WW^\top/n$.
+\begin{theorem}\label{spectral}
+Let $r=q/n$, $a>0$, $d=r/a\le0.45$, $b=0.3$, and set
+\[
+ c=0.81,\quad k=(1-d)/2,\quad C=r(1/4+d/12),\quad
+ f(v)=\max(0,c(v_+)^2-kd v_+),\quad v_+=\max(v,0).
+\]
+For $\lambda\in[0,q]$, define
+\[
+ s=\max(a,b\lambda),\quad T=s+\lambda,\quad
+ L(\lambda)=\tfrac12\ln T+C(1/s-1/T)
+       +\frac{\lambda}{r}f\left(d-\frac{(1+d)r}{T}\right).
+\]
+For a detecting sign matrix $W$ with eigenvalues $\lambda_j$ of $WW^\top/n$,
+\[
+ \frac{(n-1)\ln2}{q}-\tfrac12\ln(\pi n/8)-\frac2{3an}
+ \le \frac1q\sum_{j=1}^q L(\lambda_j).
+\]
+In particular, if an affine function majorizes $L$ on $[0,q]$ and
+its value at one is strictly less than the left side, then
+$\beta(Q_n)\ge q+1$.
+\end{theorem}
+
+The average eigenvalue is one, so the entire spectrum can be handled
+by a single straight line. The proof and the check of these lines are in
+Appendix~\ref{app:sequential}. For example, at $n=1025$, $q=214$
+we take $a=0.64$ and slope $0.407$. The strict inequality excludes
+214 rows, giving $\beta(Q_{1025})\ge215$. Some comparisons are
+\[
+\begin{array}{l|rrrrrr}
+n&72&100&500&909&1024&1025\\\hline
+\text{Fourier lower bound (Section~\ref{sec:finite})}&24&31&115&191&211&211\\
+\text{With sequential entropy}&25&32&117&194&214&215
+\end{array}
+\]
+Every dimension from 244 through 1025 gains at least one landmark.
+For smaller dimensions, we retain the Fourier bound whenever the new test gives no gain.
+
+\section{Finite Fourier bounds}\label{sec:finite}
 We return to binary inputs. Even a perfect set of landmarks gives
 the same distance vector twice when we draw the same vertex twice.
 This happens with probability $2^{-n}$. Any excess over this value
@@ -1353,9 +1565,9 @@ Allowing the distribution to depend on the signs of the row inner
 products suffices. Sections~\ref{ellipsoid}
 and~\ref{harmonic} refine the spherical test and give further bounds:
 \[
-\begin{array}{c|rrrrrrrrr}
- n&61&238&369&374&379&570&634&737&792\\\hline
- \beta(Q_n)\ \ge&22&63&90&91&92&129&141&160&170
+\begin{array}{c|rrrrrrrrrr}
+ n&61&238&369&374&379&570&634&737&792&909\\\hline
+ \beta(Q_n)\ \ge&22&63&90&91&92&129&141&160&170&191
 \end{array}
 \]
 The tests apply to all sign matrices, including those with repeated
@@ -1660,7 +1872,7 @@ Appendix~\ref{app:harmonic} constructs $H$ from the column directions
 and bounds both terms. In dimension 792 the correction alone
 excludes 169 landmarks, even when all rows are mutually orthogonal.
 Thus the fourth powers distinguish directions in a case where the
-squares give no information. Table~\ref{tab:degree} gives the five
+squares give no information. Table~\ref{tab:degree} gives the six
 applications.
 
 \newpage
@@ -1689,7 +1901,7 @@ bound gives. Whether thirteen suffice remains open.
 
 We make the same comparison across dimensions.
 For each $20\le n\le1025$ let $L_n$ be one plus the greatest excluded
-row count among the 218 tests of width at most $n$. Put $H_n^{(2)}=H_n/\ln 2$. In 999 of these
+row count among the 219 tests of width at most $n$. Put $H_n^{(2)}=H_n/\ln 2$. In 999 of these
 1006 dimensions we certify a strict improvement over the integer
 bound from the first inequality in \eqref{entropy}. Specifically,
 \[
@@ -1838,16 +2050,16 @@ exceeds the classical width $B(b2^k)+1$ by $2^k-1$ columns.
 We found the two starting matrices by simulated annealing. Their
 verification uses only the displayed entries.
 
-\paragraph{Comparison with the Fourier lower bound.}
-To compare the classical construction with \eqref{estimate},
+\paragraph{Comparison with the sequential lower bound.}
+To compare the classical construction with Theorem~\ref{sequential},
 express both bounds in terms of the number of columns per row.
 The construction of width $B(q)+1$ gives
 $2n/q=\log_2 n-\log_2\log_2 n+O(1)$ for the least $q$ with
 $B(q)+1\ge n$. Each bit position $j$ contributes
 $q/2+O(2^j)$ ones up to $q-1$, so $B(q)=\tfrac q2\log_2 q+O(q)$.
 Since $B(q)-B(q-1)=O(\log q)$, $2n/q=\log_2 q+O(1)$ and
-$q=\Theta(n/\log n)$. In this range \eqref{estimate} gives
-$2n/q\le\log_2 n+\log_2(\pi/4)+o(1)$. The gap between these estimates
+$q=\Theta(n/\log n)$. In this range Theorem~\ref{sequential} gives
+$2n/q\le\log_2 n+\log_2(\pi/8)+o(1)$. The gap between these estimates
 therefore grows like $\log_2\log_2 n$.
 
 \section{Conclusions and open problems}\label{sec:conclusion}
@@ -1864,13 +2076,13 @@ giving $\beta(Q_{19})\le11$ as in Hertz \cite[Table 2]{hertz2020}.
 If ten landmarks suffice, their sign matrix admits no nontrivial symmetry of odd
 order (Theorem~\ref{thm:odd}).
 
-\paragraph{How far can the Fourier method go?}
-Can a sampling law using the full column patterns improve the
-denominator constant in Theorem~\ref{binary}? Theorem~\ref{thm:gram}
-shows why pairwise distances alone cannot achieve this with one
-Jensen estimate.
+\paragraph{Can one close the asymptotic gap?}
+Theorem~\ref{sequential} leaves a gap of order $\log_2\log_2 n$
+in the denominator compared with the construction in
+Section~\ref{upper}. Can one reduce this gap by exploiting
+dependencies among the columns, or by constructing larger detectors?
 
-
+\paragraph{Finite Fourier bounds.}
 In $Q_{16}$ the closest-pair argument finds two vertices at distance
 at most twelve that nine given landmarks fail to distinguish. The Fourier
 method bounds the number of unresolved pairs without locating them. Can it alone
@@ -1884,7 +2096,6 @@ at width $792$ gives a gain even when all rows are orthogonal.
 The author thanks Victor S. Miller for discussions of how small row supports reduce the search and for sharing independent MaxSAT data on smaller hypercubes, and Noga Alon and Shahar Maoz for their advice regarding the submission of this work.
 
 \appendix
-\small
 \small
 \section{Ternary detecting matrices and a nonextension theorem}\label{app:paired}
 
@@ -2928,6 +3139,7 @@ $q$ & $n$ & $D$ & $10^6R$ & $10^3\rho$ & $L$ & $\alpha$ & $t$ & $10^6$ gap, at l
 128&570&958&862917&140&1.37&0.205&0.040&12697\\
 159&737&1238&864915&138&1.33&0.195&0.046&2362\\
 169&792&1331&865710&0&1.30&0.220&0.050&3225\\
+190&909&1527&866632&145&1.32&0.190&0.050&1558\\
 \bottomrule
 \end{tabular}
 \caption{Degree-four correction. The lower bound on $\ln(2^nP_W)$ holds in both eigenvalue cases, as checked by \texttt{harmonic.py}.}\label{tab:degree}
@@ -3407,6 +3619,151 @@ via a uniform excess over the collision threshold must be sensitive
 to exponentially small relative excesses in $q$. This does not rule
 out a structural argument. Even a tiny positive excess would suffice.
 
+\section{Finite estimates for the sequential input law}\label{app:sequential}
+\begin{proof}[Proof of Theorem~\ref{spectral}]
+Use the sequential rule of Theorem~\ref{sequential} with $A=WW^\top$.
+The identities \eqref{tel}, \eqref{det} and \eqref{ideal} hold for
+every positive definite $S$, as their derivations show.
+Take $S$ diagonal in an orthonormal eigenbasis of $A$ with eigenvalues
+$n\max(a,b\lambda_j)$. Thus $S\succeq anI$ and $S\succeq bA$.
+We have $h_i\le d$. Write $\ell_i=w_i^\top M_0 w_i$.
+Keeping the initial term in \eqref{tel} gives
+\[
+ v_i=\sum_{j<i}(w_i^\top M_j w_j)^2
+ \le(1+d)\left(\frac{h_i}{1+h_i}-\ell_i\right)
+ \le V_i:=d-(1+d)\ell_i\le d .
+\]
+Here $w_i^\top M_{i-1}w_i=h_i/(1+h_i)$.
+The martingale differences are orthogonal, so
+$\E u_i^2\le v_i$ and $\E m_i^2\le v_i\le d$.
+Using $\E\xi_j^2=1-\E m_j^2$ also gives $\E u_i^2\ge(1-d)v_i$.
+
+Write $D$ for the one-sign entropy deficit function previously
+denoted by $d(m)$.
+The clipping error $e_i$ is determined before sign $i$ is drawn.
+Since $WY=\sum_j SM_jw_j\xi_j$, conditioning gives
+\[
+ \E (WY)^\top S^{-1}We
+ =\sum_i\E\left[e_i\sum_{j<i} w_i^\top M_jw_j\,\xi_j\right]
+ =-\sum_i\E e_i u_i .
+\]
+Also $\E\xi_i^2=1-\E m_i^2$. Keeping this equality in
+\eqref{ideal} and using $\norm{We}^2\le b^{-1}\|e\|_2^2$, we get
+\[
+ n\ln2-H(X)+\tfrac12\E\norm{WX}^2
+ \le\tfrac12\sum_i h_i+\sum_i\E R_i,\qquad
+ R_i=D(m_i)-\tfrac{1+h_i}2m_i^2+\tfrac{1+b^{-1}}2 e_i^2 .
+\]
+Indeed $-u_i^2/2-e_i u_i=-m_i^2/2+e_i^2/2$.
+
+For $x\ge0$ write $y=\min(x,1)$ and set
+\[
+ g(x)=D(y)-y^2/2+\tfrac9{40}(x^2-y^2)+\tfrac{13}6(x-y)^2,\quad x\ge0 .
+\]
+The joint error $R_i$ above satisfies $R_i\le g(|u_i|)-h_i u_i^2/2$
+by $h_i\le0.45$. The scalar estimate proved below applies since
+$\E e^{z u_i}\le e^{z^2v_i/2}$ for all real $z$. It gives
+$\E g(|u_i|)\le c v_i^2$. Thus $\E R_i\le c v_i^2-kh_i v_i$.
+
+At fixed $\ell=\ell_i$, put $H(v)=(1-\ell-v/(1+d))^{-1}-1$.
+We have $h_i\ge H(v_i)$ and $H(V_i)=d$.
+On $[0,V_i]$ the second derivative of $cv^2-kvH(v)$ is
+\[
+ 2c-\frac{(1-d)(1-\ell)}{(1+d)(1-\ell-v/(1+d))^3}
+ \ge 2c-(1-d)(1+d)^2>0.
+\]
+The maximum is at an endpoint, giving $\E R_i\le f(V_i)$.
+
+Let $p_{ij}$ be the squared projection of $w_i$ on eigenvector $j$
+divided by $q$. Then $\sum_j p_{ij}=1$, $\sum_i p_{ij}=\lambda_j/r$
+and $\ell_i=\sum_j p_{ij}r/T_j$. Convexity of $f$ on the whole line
+therefore gives
+\[
+ \sum_i\E R_i\le\sum_j\frac{\lambda_j}{r}
+ f\left(d-\frac{(1+d)r}{T_j}\right).
+\]
+For the determinant remainder use
+$(1+h)(h-\ln(1+h))/2\le h^2(1/4+h/12)$ for $h\ge0$.
+This follows by expanding to third order with nonpositive fourth
+derivative. Since $h_i^2\le q\|M_iw_i\|^2$, \eqref{tel} yields
+\[
+ \tfrac12\sum_i (h_i-\ln(1+h_i))
+ \le q(1/4+d/12)\tr(S^{-1}-M_0)
+ = C\sum_j(1/s_j-1/T_j).
+\]
+Combine the joint error identity with \eqref{out} and \eqref{det},
+using $\tr S^{-1}\le q/(an)$. Finally $\sum_j\lambda_j=q$
+and all eigenvalues are nonnegative, proving the affine criterion.
+\end{proof}
+
+\paragraph{Scalar estimate.}
+Suppose $\E e^{zU}\le e^{vz^2/2}$ for all real $z$, $0\le v\le0.45$.
+We prove $\E g(|U|)\le0.81v^2$. The case $v=0$ is immediate.
+For $0<v\le0.08$, put $t=x/\sqrt v$.
+For $x\le1$, $g(x)\le x^4/12+0.11x^6$ by the entropy series.
+The terms of degrees four and six of $\cosh(2t)-1$
+alone give
+\[
+ g(x)/v^2\le0.81(\cosh(2t)-1)/(e^2-1).
+\]
+For $x>1$, $g(x)/x^4\le0.1932+0.225/4+(13/6)/16<0.386$
+by maximizing $(x^2-1)/x^4$ and $(x-1)^2/x^4$ separately.
+Use powers four through twelve in the same inequality and
+$t^2\ge12.5$. Expectations give the claim.
+
+For larger $v$, choose $K$ according to the interval $[l,u]$
+containing $v$. The triples $(100l,100u,K)$ are
+\[
+ (8,15,20),\ (15,18,13),\ (18,22,8),\ (22,27,6.5),\
+ (27,35,5.25),\ (35,45,4).
+\]
+On $[l,u]$, $(e^{Kv}-1)/v^2$ is convex by its power series.
+Bound it by the larger endpoint value $B$, rounding exponentials
+up by summing through degree 20 and adding twice term 21.
+The following rational checks prove $Bg(x)\le0.81(\cosh(\sqrt{2K}x)-1)$.
+Use $\ln2<0.6932$, retain the entropy series through power 28 and
+bound later terms by $x^{30}$ times the remaining coefficient sum
+for $x\le1$. This gives a nondecreasing upper bound $g_+$.
+Use the positive series for $\cosh-1$ through degree 24 on the right.
+Compare $g_+$ at the upper endpoint with the truncated series at
+the lower endpoint on intervals of length $1/500$ from $1/4$ to 3.
+Below $1/4$ use monotonicity of $g_+(x)/x^2$ and the quadratic term.
+Above 3 use $g(x)\le3x^2$ and monotonicity of the truncated series
+divided by $x^2$. The checks are in \texttt{finite\_scalar.py}.
+Taking expectations and using
+$\E\cosh(\sqrt{2K}U)\le e^{Kv}$ proves the estimate.
+
+\paragraph{Certifying an affine majorant.}
+For each row $(n,q,100a,1000m)$ in \texttt{witness.csv}, the verifier
+compares $L(\lambda)$ with the left side of the theorem plus
+$m(\lambda-1)$. It splits at $a/b$ if that point is interior.
+On either piece $\lambda f(d-(1+d)r/T)$ is convex.
+Indeed $f$ is a nondecreasing convex function, hence a supremum of
+affine minorants with nonnegative slopes. After multiplication by
+$\lambda$, each such term is convex since $\lambda/T$ is concave.
+Also $1/s$ is convex. On an interval of length $w$ with left endpoint
+value $T_0$ and slope $T'$, the remaining terms
+$\tfrac12\ln T-C/T$ exceed their chord by at most
+\[
+ (wT'/T_0)^2(1/16+C/(4T_0))
+\]
+by the second derivative bound. The verifier bisects until the slack
+at both endpoints exceeds this error.
+It uses $\pi<355/113$ and bounds logarithms after reduction to $[1,2]$,
+using odd powers through 23 in the series for twice the inverse
+hyperbolic tangent. Each tail is below $10^{-12}$.
+All final inequalities are checked with rational arithmetic.
+
+\paragraph{Reproduction.}
+Run \texttt{python3 spectral.py} in \path{anc/entropy} with
+assertions enabled. The reference lower bounds are those of Section~\ref{sec:finite}.
+A detector restricted to fewer columns remains a detector, so every
+exclusion also applies to larger widths at the same row count.
+The 191 certificates improve 877 of the 1006 reference entries
+for dimensions 20 through 1025. The first change is at 72, from
+24 to 25. At 1025 the lower bound rises from 211 to 215.
+The gains of one, two, three and four landmarks occur in 242, 298,
+283 and 54 dimensions, respectively.
 \section*{Statements and Declarations}
 
 \noindent\textbf{Funding.} No funding was received for conducting this study.

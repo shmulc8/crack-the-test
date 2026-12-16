@@ -4,6 +4,14 @@ Run these commands from the unpacked anc directory. Use Python 3.10 or
 later, a 64-bit Rust compiler with edition 2021 support, Lean 4.34.1
 and Z3. The Fourier checks require only the Python standard library.
 
+## Sequential entropy bound
+
+Run `python3 entropy/spectral.py` from this directory. It checks the
+scalar inequalities in Appendix H and 191 affine bounds by rational
+arithmetic, then reconstructs entropy/improved.csv. For comparison
+with the Fourier baseline run the finite checks below. These numerical
+checks rely on the probability and matrix arguments in the paper.
+
 ## Certificates and finite bounds
 
 ~~~sh

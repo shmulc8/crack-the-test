@@ -233,7 +233,11 @@ at n = 24, 26, or 29.
 ## 7. Two-sided table and Q₁₆
 
 The [finite-bounds experiment](experiments/finite-bounds/README.md) gives
-218 Fourier certificates and a table through n = 1025.
+219 Fourier certificates and a table through n = 1025.
+The [sequential entropy calculation](experiments/column-entropy/) raises
+877 of the 1,006 lower bounds for n = 20 through 1025 by one to four landmarks.
+The [combined table](experiments/column-entropy/improved.csv) retains the
+construction upper bounds and shows both lower bounds for each dimension.
 The [combined paper](paper/main.pdf) proves a uniform asymptotic bound and
 a strict separation between fixed and matrix-dependent laws on the same
 grid at Q₂₉. The lower bound there is 13, and a deformed sphere guarantees

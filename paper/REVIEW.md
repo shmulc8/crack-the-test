@@ -2,9 +2,18 @@
 
 [Reading copy](main.pdf) · [Submission source](arxiv.tar.gz) · [Proof guide](README.md) · [Prior work](LITERATURE.md)
 
-## Fourier revision, 16 December 2026
+## Entropy revision, 16 December 2026
 
-The 38-page PDF contains the complete paper and all mathematical appendices. The main text ends on page 21. Theorems 4.4 and 4.5 concern a single Jensen estimate. Appendix E includes all finite calculations. Appendix G derives the common-law expansion, treats integration rules, proves the pairwise-distance obstruction and estimates the excess for random matrices. The expansion coefficients through order four agree with a separate rational computation by Lagrange inversion. The asymptotic arguments are mathematical proofs outside the Lean checks.
+The 37-page PDF contains the complete paper and its mathematical appendices.
+Theorems 4.4 and 4.5 concern a single Jensen estimate under the stated
+information restrictions. Appendix G gives the proofs and the random
+matrix comparison. The expansion coefficients through order four agree
+with a separate rational computation by Lagrange inversion.
+
+Theorems 4.6 and 4.7 use the columns of the matrix to choose the input law.
+Appendix H derives the finite estimates. The exact arithmetic checks
+reconstruct all 1,006 rows of the combined table from the Fourier baseline
+and 191 entropy witnesses. The analytic arguments are outside the Lean checks.
 
 ## Earlier review, 14 December 2026
 

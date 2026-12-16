@@ -1,14 +1,14 @@
 Title
-Fourier Lower Bounds and Exact Values for the Metric Dimension of Hypercubes
+Entropy Bounds and Exact Values for the Metric Dimension of Hypercubes
 
 Authors
 Shmulik Cohen
 
 Abstract
-How many guesses, chosen in advance, identify a hidden binary string if each guess reveals only the number of mismatches? We improve the asymptotic lower bound on this number, the metric dimension of the hypercube, by a Fourier argument. Exactly nine guesses are needed for 14 and 15 bits and ten for 16, 17 and 18 bits. We bound the probability that two independent uniform strings give identical responses to every guess. A change of measure in the Fourier integral gives the lower bound 2n/(log_2 n+log_2(pi/4)+o(1)) for strings of length n, replacing the denominator constant log_2(pi e/8) from parity-conditioned entropy by log_2(pi/4). We prove that this constant is sharp for a single application of Jensen's inequality when the sampling law is chosen before the guesses are known. Even knowing all pairwise distances between guesses cannot improve the constant in the worst case within this class of tests. Our finite bounds improve on the rounded entropy bound in 999 of the 1,006 dimensions from 20 through 1,025. For 29 bits the lower bound rises from twelve guesses to thirteen. By considering the closest pair of guesses up to complementation, we rule out nine guesses for 16 bits. An explicit construction gives ten guesses for 18 bits. A covering argument bounds the number of indistinguishable pairs in larger cubes using those in smaller cubes.
+How many guesses, chosen in advance, identify a hidden binary string if each guess reveals only the number of mismatches? We prove that the metric dimension of the binary hypercube is at least 2n/(log_2 n+log_2(pi/8)+o(1)). This reduces the denominator constant in the parity-conditioned entropy bound by log_2 e. We also determine five exact values. Nine guesses are necessary and sufficient for 14 and 15 bits, and ten for 16, 17 and 18 bits. The central observation is that identification must preserve entropy for every distribution of the hidden string. We choose its bits sequentially, using the fixed guesses to concentrate the responses while controlling the entropy lost at each step. A finite version improves our Fourier lower bounds in 877 of the 1,006 dimensions from 20 through 1,025. In dimension 1,025 the lower bound rises from 211 to 215. For the exact values we organize the search around a closest pair of guesses up to complementation. This rules out nine guesses for 16 bits. An explicit construction gives ten guesses for 18 bits.
 
 Comments
-38 pages. Includes ancillary source code, certificates and verification instructions.
+37 pages. Includes ancillary source code, certificates and verification instructions.
 
 Suggested primary category
 math.CO (Combinatorics)

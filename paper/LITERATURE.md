@@ -53,3 +53,16 @@ The search is limited to records available at the review date, particularly for 
 Section 4.4 and Appendix G concern one Jensen estimate. The finite symmetric-grid minimax identity was already in Section 5. The continuous reduction uses the classical [Gibbs variational principle, Lemma 23](https://www.jmlr.org/papers/volume25/23-1360/23-1360.pdf). [Gu, Theorems 1.2 and 3.3](https://arxiv.org/pdf/2610.26970#page=8) optimizes a quadratic-form formula in fixed dimension. Here the number of rows grows and the common sampling law can have arbitrary dependence. The additional result concerns one law chosen from the labelled row Gram matrix, even after short ternary relations are excluded. The comparison matrices have explicit longer relations. The result leaves open methods using the column patterns.
 
 The expected excess in Appendix G.4 is the sum in [Pad et al., Theorem 7](https://arxiv.org/pdf/0801.4706#page=12) minus the diagonal term. The appendix estimates its exponential rate and conditions on the absence of short relations. The search found no matching sharpness theorem for the two classes of sampling laws. This is a provisional comparison, with limited Semantic Scholar and Zenodo coverage.
+
+## Sequential entropy comparison, 16 December 2026
+
+[Pad et al., Theorem 6 and Appendix A](https://arxiv.org/pdf/0801.4706)
+give the paired entropy comparison evaluated in Appendix E. Their
+Theorem 7 also supplies the random-matrix sum used in Appendix G.
+[Gu, Theorem 3.3](https://arxiv.org/pdf/2610.26970) optimizes a
+quadratic-form estimate in fixed dimension. In Section 4.5 the number
+of rows grows with the width and the input distribution depends on
+individual columns through conditional bit probabilities. The limitations
+in Section 4.4 apply only to the specified single Jensen estimates.
+The 877 improvements compare two tables in this paper. They do not
+establish priority over every published bound.

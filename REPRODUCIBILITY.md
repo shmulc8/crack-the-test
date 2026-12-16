@@ -16,6 +16,7 @@ target/release/verify matrices/beta_Q17_le_10.txt
 target/release/verify matrices/beta_Q18_le_10.txt
 target/release/verify matrices/M17_le_9.txt
 target/release/verify --count matrices/beta_Q15_le_9.txt
+python3 experiments/column-entropy/spectral.py
 ./test.sh
 ~~~
 
@@ -40,9 +41,9 @@ python3 paper/check_matrices.py
 
 The [paper directory](paper/) describes the TeX dependencies. The first
 command checks the displayed matrices against their source files. The build
-now packages both the exact-enumeration and Fourier-bound code, compiles the
+packages the enumeration, Fourier and sequential entropy code, compiles the
 combined manuscript, then checks the unpacked archive, certificates, saved
-proof records, finite Fourier witnesses, small controls and selected Lean
+proof records, finite Fourier witnesses, exact entropy inequalities, small controls and selected Lean
 proofs. It omits the long enumeration runs described below.
 
 ## Fresh 9×16 proof

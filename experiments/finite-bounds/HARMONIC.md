@@ -13,6 +13,7 @@ parity-based deformation.
 |128|570|958|0.862917|0.140|1.37|0.205|0.040|129|12697|
 |159|737|1238|0.864915|0.138|1.33|0.195|0.046|160|2362|
 |169|792|1331|0.865710|0|1.30|0.22|0.050|170|3225|
+|190|909|1527|0.866632|0.145|1.32|0.190|0.050|191|1558|
 
 Run **python3 experiments/finite-bounds/harmonic.py** to recompute the
 bounds using integers and rational arithmetic. Each gap bounds
@@ -23,7 +24,7 @@ The width-379 certificate also uses the [signed correction in Appendix E.4
 of the paper](../../paper/main.tex). At this width orienting rows to even
 weight forces each off-diagonal Gram entry to be −1 modulo four. Keeping
 the cubic determinant term and bounding the signed third moment gives
-the stronger tilt penalty specified there. The other four rows use the
+the stronger tilt penalty specified there. The other five rows use the
 estimates below directly.
 
 ## 1. An eigenvalue alternative
